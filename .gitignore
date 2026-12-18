@@ -1,0 +1,23 @@
+# Secrets — never commit
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Agent tooling
+.opencode/
+
+# Docker local volumes
+neo4j_data/
+neo4j_logs/
+
+# MLflow
+mlruns/
+
+# Personal study notes (lives only on my machine)
+docs/INTERVIEW_NOTES.md
