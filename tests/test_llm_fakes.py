@@ -1,4 +1,4 @@
-from govgraph.llm import FakeLLMClient, FakeEmbedder
+from govgraph.llm import FakeEmbedder, FakeLLMClient
 
 
 def test_fake_llm_echoes_last_user_message() -> None:
