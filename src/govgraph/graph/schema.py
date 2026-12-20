@@ -10,6 +10,12 @@ CONSTRAINTS = [
     "CREATE CONSTRAINT article_number IF NOT EXISTS FOR (a:Article) REQUIRE a.number IS UNIQUE",
     "CREATE CONSTRAINT annex_number IF NOT EXISTS FOR (x:Annex) REQUIRE x.number IS UNIQUE",
     "CREATE CONSTRAINT annex_point_id IF NOT EXISTS FOR (p:AnnexPoint) REQUIRE p.id IS UNIQUE",
+    "CREATE CONSTRAINT obligation_id IF NOT EXISTS FOR (o:Obligation) REQUIRE o.id IS UNIQUE",
+    "CREATE CONSTRAINT role_name IF NOT EXISTS FOR (r:Role) REQUIRE r.normalizedName IS UNIQUE",
+    (
+        "CREATE CONSTRAINT concept_name IF NOT EXISTS "
+        "FOR (c:Concept) REQUIRE c.normalizedName IS UNIQUE"
+    ),
 ]
 
 INDEXES = [
