@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "b1f313fe1d8049e7",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c0",
+    "text": "that AI system shall be considered to be high-risk where both of the following conditions are fulfilled",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I; the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I",
+    "concepts": [
+      "high-risk ai systems",
+      "safety component",
+      "conformity assessment"
+    ],
+    "normalized_concepts": [
+      "high-risk ai systems",
+      "safety component",
+      "conformity assessment"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "eefd5823d18b9459",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c0",
+    "text": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "high-risk ai systems",
+      "annex iii"
+    ],
+    "normalized_concepts": [
+      "high-risk ai systems",
+      "annex iii"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "af03a6c46fff0de4",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c1",
+    "text": "Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "where the AI system performs profiling of natural persons",
+    "concepts": [
+      "profiling",
+      "high-risk"
+    ],
+    "normalized_concepts": [
+      "profiling",
+      "high-risk"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "558abbb8fee7f090",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c1",
+    "text": "A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "documentation",
+      "assessment"
+    ],
+    "normalized_concepts": [
+      "documentation",
+      "assessment"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "8c7e15cfdcbe7b3c",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c1",
+    "text": "Such provider shall be subject to the registration obligation set out in Article 49(2).",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "registration"
+    ],
+    "normalized_concepts": [
+      "registration"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "bff9930f4fd1dca5",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c1",
+    "text": "Upon request of national competent authorities, the provider shall provide the documentation of the assessment.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "Upon request of national competent authorities",
+    "concepts": [
+      "documentation",
+      "assessment"
+    ],
+    "normalized_concepts": [
+      "documentation",
+      "assessment"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "43fb23c20b74d4ab",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c1",
+    "text": "The Commission shall, after consulting the European Artificial Intelligence Board (the ‘Board’), and no later than 2 February 2026, provide guidelines specifying the practical implementation of this Article in line with Article 96 together with a comprehensive list of practical examples of use cases of AI systems that are high-risk and not high-risk.",
+    "modality": "MUST",
+    "subject_role": "commission",
+    "normalized_role": "commission",
+    "condition": null,
+    "concepts": [
+      "guidelines",
+      "implementation",
+      "examples"
+    ],
+    "normalized_concepts": [
+      "guidelines",
+      "implementation",
+      "examples"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "5f8d7b634971e0e9",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c2",
+    "text": "The Commission shall adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by deleting any of the conditions laid down therein, where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by this Regulation.",
+    "modality": "MUST",
+    "subject_role": "commission",
+    "normalized_role": "commission",
+    "condition": "where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by this Regulation",
+    "concepts": [
+      "classification",
+      "high-risk ai systems",
+      "delegated acts"
+    ],
+    "normalized_concepts": [
+      "classification",
+      "high-risk ai systems",
+      "delegated acts"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "8ce4581e57bd39b3",
+    "source_type": "Article",
+    "source_key": "6",
+    "chunk_id": "art6:c2",
+    "text": "Any amendment to the conditions laid down in paragraph 3, second subparagraph, adopted in accordance with paragraphs 6 and 7 of this Article shall not decrease the overall level of protection of health, safety and fundamental rights provided for by this Regulation and shall ensure consistency with the delegated acts adopted pursuant to Article 7(1), and take account of market and technological developments.",
+    "modality": "MUST",
+    "subject_role": "commission",
+    "normalized_role": "commission",
+    "condition": null,
+    "concepts": [
+      "classification",
+      "high-risk ai systems",
+      "delegated acts"
+    ],
+    "normalized_concepts": [
+      "classification",
+      "high-risk ai systems",
+      "delegated acts"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "5e41d1668f3e627f",
+    "source_type": "Article",
+    "source_key": "8",
+    "chunk_id": "art8:c0",
+    "text": "High-risk AI systems shall comply with the requirements laid down in this Section, taking into account their intended purpose as well as the generally acknowledged state of the art on AI and AI-related technologies.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "compliance",
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "compliance",
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "892b77c66d0e8a10",
+    "source_type": "Article",
+    "source_key": "8",
+    "chunk_id": "art8:c0",
+    "text": "Where a product contains an AI system, to which the requirements of this Regulation as well as requirements of the Union harmonisation legislation listed in Section A of Annex I apply, providers shall be responsible for ensuring that their product is fully compliant with all applicable requirements under applicable Union harmonisation legislation.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "Where a product contains an AI system, to which the requirements of this Regulation as well as requirements of the Union harmonisation legislation listed in Section A of Annex I apply",
+    "concepts": [
+      "compliance",
+      "union harmonisation legislation",
+      "product"
+    ],
+    "normalized_concepts": [
+      "compliance",
+      "union harmonisation legislation",
+      "product"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "db1b3fec30a14175",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c0",
+    "text": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management system",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "risk management system",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "aff9f2cc857d547e",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c0",
+    "text": "The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management system",
+      "continuous iterative process",
+      "lifecycle"
+    ],
+    "normalized_concepts": [
+      "risk management system",
+      "continuous iterative process",
+      "lifecycle"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "df6c6a507929db1e",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c0",
+    "text": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk mitigation",
+      "risk elimination",
+      "development",
+      "design",
+      "technical information"
+    ],
+    "normalized_concepts": [
+      "risk mitigation",
+      "risk elimination",
+      "development",
+      "design",
+      "technical information"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "93b5c0900a6edb4d",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c1",
+    "text": "The risk management measures referred to in paragraph 2, point (d), shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements set out in this Section, with a view to minimising risks more effectively while achieving an appropriate balance in implementing the measures to fulfil those requirements.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "dc06350c78471516",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c1",
+    "text": "The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "37ea60df37d716e3",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c1",
+    "text": "In identifying the most appropriate risk management measures, the following shall be ensured: (a) elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system; (b) where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated; (c) provision of information required pursuant to Article 13 and, where appropriate, training to deployers.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "high-risk ai systems",
+      "training"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "high-risk ai systems",
+      "training"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "684cb25971e8ea09",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c1",
+    "text": "With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "high-risk ai systems",
+      "training"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "high-risk ai systems",
+      "training"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "ac09f9ec1b9f95dc",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c2",
+    "text": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "testing"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "testing"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "19d4fba05bb4ee18",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c2",
+    "text": "Testing shall ensure that high-risk AI systems perform consistently for their intended purpose and that they are in compliance with the requirements set out in this Section.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "testing"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "testing"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "fb3785c97299523e",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c2",
+    "text": "The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process, and, in any event, prior to their being placed on the market or put into service.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "testing"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "testing"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "0cd00678389c9950",
+    "source_type": "Article",
+    "source_key": "9",
+    "chunk_id": "art9:c2",
+    "text": "When implementing the risk management system as provided for in paragraphs 1 to 7, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "risk management",
+      "vulnerable groups"
+    ],
+    "normalized_concepts": [
+      "risk management",
+      "vulnerable groups"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "c73284bc3148f4e6",
+    "source_type": "Article",
+    "source_key": "10",
+    "chunk_id": "art10:c0",
+    "text": "High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5 whenever such data sets are used.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "data quality",
+      "training data",
+      "validation data",
+      "testing data"
+    ],
+    "normalized_concepts": [
+      "data quality",
+      "training data",
+      "validation data",
+      "testing data"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "d62443ac7a4488d4",
+    "source_type": "Article",
+    "source_key": "10",
+    "chunk_id": "art10:c0",
+    "text": "Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "data governance",
+      "data management"
+    ],
+    "normalized_concepts": [
+      "data governance",
+      "data management"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "7bff265d32032163",
+    "source_type": "Article",
+    "source_key": "10",
+    "chunk_id": "art10:c1",
+    "text": "Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "data quality",
+      "representativeness",
+      "error-free"
+    ],
+    "normalized_concepts": [
+      "data quality",
+      "representativeness",
+      "error-free"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "9fde77b1b15916a8",
+    "source_type": "Article",
+    "source_key": "10",
+    "chunk_id": "art10:c1",
+    "text": "Data sets shall take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "data characteristics",
+      "geographical setting",
+      "contextual setting"
+    ],
+    "normalized_concepts": [
+      "data characteristics",
+      "geographical setting",
+      "contextual setting"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "a10d52e41445db9b",
+    "source_type": "Article",
+    "source_key": "11",
+    "chunk_id": "art11:c0",
+    "text": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service and shall be kept up-to date.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "technical documentation",
+      "high-risk ai system"
+    ],
+    "normalized_concepts": [
+      "technical documentation",
+      "high-risk ai system"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "1a2d3e7359526036",
+    "source_type": "Article",
+    "source_key": "11",
+    "chunk_id": "art11:c0",
+    "text": "The technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "technical documentation",
+      "compliance",
+      "assessment"
+    ],
+    "normalized_concepts": [
+      "technical documentation",
+      "compliance",
+      "assessment"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "c7ff31870d49756a",
+    "source_type": "Article",
+    "source_key": "11",
+    "chunk_id": "art11:c0",
+    "text": "It shall contain, at a minimum, the elements set out in Annex IV.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "technical documentation",
+      "annex iv"
+    ],
+    "normalized_concepts": [
+      "technical documentation",
+      "annex iv"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "847fc3049fcb39f3",
+    "source_type": "Article",
+    "source_key": "11",
+    "chunk_id": "art11:c0",
+    "text": "Where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service, a single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "related to a product covered by the Union harmonisation legislation listed in Section A of Annex I",
+    "concepts": [
+      "technical documentation",
+      "union harmonisation legislation"
+    ],
+    "normalized_concepts": [
+      "technical documentation",
+      "union harmonisation legislation"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "461c6d08e4721b92",
+    "source_type": "Article",
+    "source_key": "12",
+    "chunk_id": "art12:c0",
+    "text": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "record-keeping",
+      "logs",
+      "traceability"
+    ],
+    "normalized_concepts": [
+      "record-keeping",
+      "logs",
+      "traceability"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "b555ff7812acada4",
+    "source_type": "Article",
+    "source_key": "12",
+    "chunk_id": "art12:c0",
+    "text": "Logging capabilities shall enable the recording of events relevant for: (a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification; (b) facilitating the post-market monitoring referred to in Article 72; and (c) monitoring the operation of high-risk AI systems referred to in Article 26(5).",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "record-keeping",
+      "risk management",
+      "monitoring"
+    ],
+    "normalized_concepts": [
+      "record-keeping",
+      "risk management",
+      "monitoring"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "d754806462e68c18",
+    "source_type": "Article",
+    "source_key": "12",
+    "chunk_id": "art12:c0",
+    "text": "For high-risk AI systems referred to in point 1 (a), of Annex III, the logging capabilities shall provide, at a minimum: (a) recording of the period of each use of the system (start date and time and end date and time of each use); (b) the reference database against which input data has been checked by the system; (c) the input data for which the search has led to a match; (d) the identification of the natural persons involved in the verification of the results, as referred to in Article 14(5).",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "For high-risk AI systems referred to in point 1 (a), of Annex III",
+    "concepts": [
+      "record-keeping",
+      "data management",
+      "verification"
+    ],
+    "normalized_concepts": [
+      "record-keeping",
+      "data management",
+      "verification"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "01e21b3395f6650b",
+    "source_type": "Article",
+    "source_key": "13",
+    "chunk_id": "art13:c0",
+    "text": "High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "transparency",
+      "high-risk AI systems"
+    ],
+    "normalized_concepts": [
+      "transparency",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "d93acab22ff7f1de",
+    "source_type": "Article",
+    "source_key": "13",
+    "chunk_id": "art13:c0",
+    "text": "High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise that include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "instructions for use",
+      "high-risk AI systems"
+    ],
+    "normalized_concepts": [
+      "instructions for use",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "b6aff6c717efee50",
+    "source_type": "Article",
+    "source_key": "14",
+    "chunk_id": "art14:c0",
+    "text": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "human oversight",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "human oversight",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "c43adaab7d6409e4",
+    "source_type": "Article",
+    "source_key": "14",
+    "chunk_id": "art14:c0",
+    "text": "Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, in particular where such risks persist despite the application of other requirements set out in this Section.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "human oversight",
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "human oversight",
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "8a13f78e604427d3",
+    "source_type": "Article",
+    "source_key": "14",
+    "chunk_id": "art14:c0",
+    "text": "The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system, and shall be ensured through either one or both of the following types of measures: (a) measures identified and built, when technically feasible, into the high-risk AI system by the provider before it is placed on the market or put into service; (b) measures identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "human oversight",
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "normalized_concepts": [
+      "human oversight",
+      "risk management",
+      "high-risk ai systems"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "f29faba0591a3d7f",
+    "source_type": "Article",
+    "source_key": "14",
+    "chunk_id": "art14:c1",
+    "text": "For high-risk AI systems referred to in point 1(a) of Annex III, the measures referred to in paragraph 3 of this Article shall be such as to ensure that, in addition, no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority.",
+    "modality": "MUST",
+    "subject_role": "deployer",
+    "normalized_role": "deployer",
+    "condition": "For high-risk AI systems referred to in point 1(a) of Annex III",
+    "concepts": [
+      "human oversight",
+      "verification",
+      "identification"
+    ],
+    "normalized_concepts": [
+      "human oversight",
+      "verification",
+      "identification"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "f3549deadb65c1ac",
+    "source_type": "Article",
+    "source_key": "14",
+    "chunk_id": "art14:c2",
+    "text": "The requirement for a separate verification by at least two natural persons shall not apply to high-risk AI systems used for the purposes of law enforcement, migration, border control or asylum, where Union or national law considers the application of this requirement to be disproportionate.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": "where Union or national law considers the application of this requirement to be disproportionate",
+    "concepts": [
+      "human oversight",
+      "high-risk ai systems",
+      "law enforcement"
+    ],
+    "normalized_concepts": [
+      "human oversight",
+      "high-risk ai systems",
+      "law enforcement"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "533e4ba7325e082e",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c0",
+    "text": "High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity, and that they perform consistently in those respects throughout their lifecycle.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "accuracy",
+      "robustness",
+      "cybersecurity"
+    ],
+    "normalized_concepts": [
+      "accuracy",
+      "robustness",
+      "cybersecurity"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "8639497894f2b2fb",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c0",
+    "text": "The Commission shall, in cooperation with relevant stakeholders and organisations such as metrology and benchmarking authorities, encourage, as appropriate, the development of benchmarks and measurement methodologies.",
+    "modality": "MUST",
+    "subject_role": "commission",
+    "normalized_role": "commission",
+    "condition": null,
+    "concepts": [
+      "benchmarks",
+      "measurement methodologies"
+    ],
+    "normalized_concepts": [
+      "benchmarks",
+      "measurement methodologies"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "5c21add174503cd2",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c0",
+    "text": "The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "accuracy",
+      "instructions of use"
+    ],
+    "normalized_concepts": [
+      "accuracy",
+      "instructions of use"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "0775a882422c1ae0",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c0",
+    "text": "High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due to their interaction with natural persons or other systems.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "resilience",
+      "errors",
+      "faults"
+    ],
+    "normalized_concepts": [
+      "resilience",
+      "errors",
+      "faults"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "f0b7ba043d82383b",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c1",
+    "text": "High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such a way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops), and as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "accuracy",
+      "robustness",
+      "cybersecurity",
+      "feedback loops"
+    ],
+    "normalized_concepts": [
+      "accuracy",
+      "robustness",
+      "cybersecurity",
+      "feedback loops"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "c53c70eeb1fedfcd",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c1",
+    "text": "High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "resilience",
+      "cybersecurity"
+    ],
+    "normalized_concepts": [
+      "resilience",
+      "cybersecurity"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "b5c70220b3ddd8bc",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c1",
+    "text": "The technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "cybersecurity"
+    ],
+    "normalized_concepts": [
+      "cybersecurity"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  },
+  {
+    "id": "cb682294519a9752",
+    "source_type": "Article",
+    "source_key": "15",
+    "chunk_id": "art15:c1",
+    "text": "The technical solutions to address AI specific vulnerabilities shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set (data poisoning), or pre-trained components used in training (model poisoning), inputs designed to cause the AI model to make a mistake (adversarial examples or model evasion), confidentiality attacks or model flaws.",
+    "modality": "MUST",
+    "subject_role": "provider",
+    "normalized_role": "provider",
+    "condition": null,
+    "concepts": [
+      "cybersecurity",
+      "data poisoning",
+      "model poisoning",
+      "adversarial examples",
+      "confidentiality attacks",
+      "model flaws"
+    ],
+    "normalized_concepts": [
+      "cybersecurity",
+      "data poisoning",
+      "model poisoning",
+      "adversarial examples",
+      "confidentiality attacks",
+      "model flaws"
+    ],
+    "source_document": "eu_ai_act_2024_1689_en.html",
+    "run_id": "b7c3bfcfa100",
+    "model_id": "eu.amazon.nova-lite-v1:0"
+  }
+]
