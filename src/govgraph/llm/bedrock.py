@@ -30,35 +30,36 @@ class BedrockLLMClient(LLMClient):
             config=Config(read_timeout=60, connect_timeout=10, retries={"max_attempts": 3}),
         )
 
-    def complete(self, messages: list[dict[str, str]], **kwargs) -> str:
-        # Convert our simple message format to Converse format
-        converse_messages = [
-            {"role": m["role"], "content": [{"text": m["content"]}]} for m in messages
-        ]
-        response = self._client.converse(
-            modelId=self._model_id,
-            messages=converse_messages,
-            inferenceConfig={
+    @property
+    def model_id(self) -> str:
+        return str(self._model_id)
+
+    def _request(self, messages: list[dict[str, str]], system: str | None, kwargs: dict) -> dict:
+        request: dict = {
+            "modelId": self._model_id,
+            "messages": [
+                {"role": m["role"], "content": [{"text": m["content"]}]} for m in messages
+            ],
+            "inferenceConfig": {
                 "maxTokens": kwargs.get("max_tokens", 1024),
                 "temperature": kwargs.get("temperature", 0.0),
                 "topP": kwargs.get("top_p", 1.0),
             },
-        )
+        }
+        if system:
+            request["system"] = [{"text": system}]
+        return request
+
+    def complete(
+        self, messages: list[dict[str, str]], *, system: str | None = None, **kwargs
+    ) -> str:
+        response = self._client.converse(**self._request(messages, system, kwargs))
         return response["output"]["message"]["content"][0]["text"]
 
-    def complete_stream(self, messages: list[dict[str, str]], **kwargs):
-        converse_messages = [
-            {"role": m["role"], "content": [{"text": m["content"]}]} for m in messages
-        ]
-        stream = self._client.converse_stream(
-            modelId=self._model_id,
-            messages=converse_messages,
-            inferenceConfig={
-                "maxTokens": kwargs.get("max_tokens", 1024),
-                "temperature": kwargs.get("temperature", 0.0),
-                "topP": kwargs.get("top_p", 1.0),
-            },
-        )
+    def complete_stream(
+        self, messages: list[dict[str, str]], *, system: str | None = None, **kwargs
+    ):
+        stream = self._client.converse_stream(**self._request(messages, system, kwargs))
         for event in stream["stream"]:
             if "contentBlockDelta" in event:
                 yield event["contentBlockDelta"]["delta"]["text"]

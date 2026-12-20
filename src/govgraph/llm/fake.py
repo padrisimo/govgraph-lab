@@ -4,10 +4,17 @@ from govgraph.llm.interfaces import Embedder, LLMClient
 class FakeLLMClient(LLMClient):
     """Deterministic fake LLM for unit tests; returns fixed response or echoes last user message."""
 
-    def __init__(self, fixed_response: str | None = None) -> None:
+    def __init__(self, fixed_response: str | None = None, model_id: str = "fake-model") -> None:
         self._fixed = fixed_response or "fake response"
+        self._model_id = model_id
 
-    def complete(self, messages: list[dict[str, str]], **kwargs) -> str:
+    @property
+    def model_id(self) -> str:
+        return self._model_id
+
+    def complete(
+        self, messages: list[dict[str, str]], *, system: str | None = None, **kwargs
+    ) -> str:
         # Echo last user message if no fixed response, so tests can assert on input
         if self._fixed == "fake response":
             for m in reversed(messages):
@@ -15,8 +22,10 @@ class FakeLLMClient(LLMClient):
                     return f"echo: {m['content']}"
         return self._fixed
 
-    def complete_stream(self, messages: list[dict[str, str]], **kwargs):
-        yield self.complete(messages, **kwargs)
+    def complete_stream(
+        self, messages: list[dict[str, str]], *, system: str | None = None, **kwargs
+    ):
+        yield self.complete(messages, system=system, **kwargs)
 
 
 class FakeEmbedder(Embedder):

@@ -20,5 +20,8 @@ neo4j_logs/
 # MLflow
 mlruns/
 
+# LLM response cache (derived; re-created on demand)
+data/cache/
+
 # Personal study notes (lives only on my machine)
 docs/INTERVIEW_NOTES.md
