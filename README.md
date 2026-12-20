@@ -16,8 +16,8 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | Phase | Scope | Status |
 |-------|-------|--------|
 | 0a | Repo skeleton: uv, ruff, pytest, Neo4j+APOC in Compose, Makefile, config, CI | **done** |
-| 0b | `LLMClient`/`Embedder` interfaces, Bedrock + fake, Bedrock smoke test | pending |
-| 1 | Graph fundamentals, EU AI Act parsed into Neo4j, Cypher | pending |
+| 0b | `LLMClient`/`Embedder` interfaces, Bedrock + fake, Bedrock smoke test | **done** |
+| 1 | Graph fundamentals: EU AI Act parsed into Neo4j, 18 Cypher queries | **done** |
 | 2 | Ontology + LLM KG extraction | pending |
 | 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | pending |
 | 4 | Tabular ML + Feast feature store | pending |
@@ -27,7 +27,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 8 | LangGraph agent | pending |
 | 9 | AWS deployment (optional) | pending |
 
-MLflow, Bedrock and AWS are not wired up yet.
+MLflow and AWS deployment are not wired up yet. Bedrock is wired via `make smoke` only (not used by tests).
 
 ## Quick start
 
@@ -37,9 +37,11 @@ Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), Docker + Docker Compos
 cp .env.example .env      # then set NEO4J_PASSWORD (>= 8 chars)
 uv sync
 make up                   # start Neo4j (+ APOC), wait until healthy
+make ingest               # parse data/raw EU AI Act -> Neo4j (idempotent)
 make test                 # unit tests, no Docker or LLM needed
-make test-int             # integration test against local Neo4j
+make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check
+make smoke                # optional: real Bedrock call (needs AWS credentials + model access)
 make down
 ```
 
