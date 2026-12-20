@@ -1,0 +1,238 @@
+@prefix gov: <https://govgraph-lab.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://govgraph-lab.example/ontology> a owl:Ontology ;
+    rdfs:label "GovGraph Lab ontology"@en ;
+    rdfs:comment "Educational ontology for a regulatory + operational knowledge graph. Not legal advice."@en .
+
+# ---------------------------------------------------------------------------
+# Classes: regulatory layer (from the EU AI Act text)
+# ---------------------------------------------------------------------------
+
+gov:Regulation a owl:Class ;
+    rdfs:label "Regulation"@en ;
+    rdfs:comment "A legal instrument, e.g. Regulation (EU) 2024/1689 (AI Act)."@en .
+
+gov:Chapter a owl:Class ;
+    rdfs:label "Chapter"@en ;
+    rdfs:comment "A numbered chapter of a regulation."@en .
+
+gov:Article a owl:Class ;
+    rdfs:label "Article"@en ;
+    rdfs:comment "A numbered article of a regulation."@en .
+
+gov:Recital a owl:Class ;
+    rdfs:label "Recital"@en ;
+    rdfs:comment "A recital explaining intent; not binding."@en .
+
+gov:Annex a owl:Class ;
+    rdfs:label "Annex"@en .
+
+gov:AnnexPoint a owl:Class ;
+    rdfs:label "Annex point"@en ;
+    rdfs:comment "A numbered area/item inside an annex (e.g. Annex III points 1-8)."@en .
+
+gov:Obligation a owl:Class ;
+    rdfs:label "Obligation"@en ;
+    rdfs:comment "A normative requirement extracted from article text, e.g. 'providers shall establish a quality management system'."@en .
+
+gov:Role a owl:Class ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "Actor a requirement addresses: provider, deployer, authority, data subject, ..."@en .
+
+gov:Concept a owl:Class ;
+    rdfs:label "Concept"@en ;
+    rdfs:comment "Topic addressed by an obligation: human oversight, bias, logging, ..."@en .
+
+gov:RiskCategory a owl:Class ;
+    rdfs:label "Risk category"@en ;
+    rdfs:comment "Prohibited, high-risk, limited-risk or minimal-risk AI practices."@en .
+
+gov:Evidence a owl:Class ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "Artifact supporting an obligation: fairness report, model card, test result, audit log, doc."@en .
+
+gov:Control a owl:Class ;
+    rdfs:label "Control"@en ;
+    rdfs:comment "Mitigating measure or process."@en .
+
+# ---------------------------------------------------------------------------
+# Classes: operational layer (our own ML system)
+# ---------------------------------------------------------------------------
+
+gov:AISystem a owl:Class ;
+    rdfs:label "AI system"@en .
+
+gov:ModelVersion a owl:Class ;
+    rdfs:label "Model version"@en .
+
+gov:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en .
+
+gov:Column a owl:Class ;
+    rdfs:label "Column"@en .
+
+gov:Feature a owl:Class ;
+    rdfs:label "Feature"@en .
+
+gov:FeatureView a owl:Class ;
+    rdfs:label "Feature view"@en .
+
+gov:DataClass a owl:Class ;
+    rdfs:label "Data class"@en ;
+    rdfs:comment "Data sensitivity classification, e.g. PERSONAL, SPECIAL_CATEGORY."@en .
+
+gov:Decision a owl:Class ;
+    rdfs:label "Decision"@en ;
+    rdfs:comment "An automated decision, e.g. a credit application outcome."@en .
+
+gov:Team a owl:Class ;
+    rdfs:label "Team"@en .
+
+gov:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "Owner or human reviewer (fictional in this lab)."@en .
+
+# ---------------------------------------------------------------------------
+# Object properties
+# ---------------------------------------------------------------------------
+
+gov:hasChapter a owl:ObjectProperty ;
+    rdfs:domain gov:Regulation ;
+    rdfs:range gov:Chapter .
+
+gov:hasArticle a owl:ObjectProperty ;
+    rdfs:domain gov:Chapter ;
+    rdfs:range gov:Article .
+
+gov:hasAnnex a owl:ObjectProperty ;
+    rdfs:domain gov:Regulation ;
+    rdfs:range gov:Annex .
+
+gov:hasPoint a owl:ObjectProperty ;
+    rdfs:domain gov:Annex ;
+    rdfs:range gov:AnnexPoint .
+
+gov:references a owl:ObjectProperty ;
+    rdfs:label "references"@en ;
+    rdfs:domain gov:Article ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( gov:Article gov:Annex )
+        ] .
+
+gov:defines a owl:ObjectProperty ;
+    rdfs:domain gov:Article ;
+    rdfs:range gov:Obligation .
+
+gov:hasSubjectRole a owl:ObjectProperty ;
+    rdfs:domain gov:Obligation ;
+    rdfs:range gov:Role .
+
+gov:addresses a owl:ObjectProperty ;
+    rdfs:domain gov:Obligation ;
+    rdfs:range gov:Concept .
+
+gov:appliesTo a owl:ObjectProperty ;
+    rdfs:domain gov:Obligation ;
+    rdfs:range gov:RiskCategory .
+
+gov:classifiedAs a owl:ObjectProperty ;
+    rdfs:domain gov:AISystem ;
+    rdfs:range gov:RiskCategory .
+
+gov:versionOf a owl:ObjectProperty ;
+    rdfs:domain gov:ModelVersion ;
+    rdfs:range gov:AISystem .
+
+gov:trainedOn a owl:ObjectProperty ;
+    rdfs:domain gov:ModelVersion ;
+    rdfs:range gov:Dataset .
+
+gov:usesFeature a owl:ObjectProperty ;
+    rdfs:domain gov:ModelVersion ;
+    rdfs:range gov:Feature .
+
+gov:derivedFrom a owl:ObjectProperty ;
+    rdfs:domain gov:Feature ;
+    rdfs:range gov:Column .
+
+gov:inDataset a owl:ObjectProperty ;
+    rdfs:domain gov:Column ;
+    rdfs:range gov:Dataset .
+
+gov:ownedBy a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( gov:Dataset gov:Feature gov:ModelVersion )
+        ] ;
+    rdfs:range gov:Team .
+
+gov:classifiedDataAs a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( gov:Column gov:Feature )
+        ] ;
+    rdfs:range gov:DataClass .
+
+gov:satisfies a owl:ObjectProperty ;
+    rdfs:domain gov:Evidence ;
+    rdfs:range gov:Obligation .
+
+gov:about a owl:ObjectProperty ;
+    rdfs:domain gov:Evidence ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( gov:ModelVersion gov:Dataset )
+        ] .
+
+gov:madeBy a owl:ObjectProperty ;
+    rdfs:domain gov:Decision ;
+    rdfs:range gov:ModelVersion .
+
+gov:reviewedBy a owl:ObjectProperty ;
+    rdfs:domain gov:Decision ;
+    rdfs:range gov:Person .
+
+# ---------------------------------------------------------------------------
+# Datatype properties
+# ---------------------------------------------------------------------------
+
+gov:number a owl:DatatypeProperty ;
+    rdfs:comment "Article/Annex point number (integer) or chapter/annex numeral (string, roman)."@en ;
+    rdfs:range xsd:string .
+
+gov:title a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gov:text a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gov:modality a owl:DatatypeProperty ;
+    rdfs:comment "Obligation strength: MUST or SHOULD."@en ;
+    rdfs:domain gov:Obligation ;
+    rdfs:range xsd:string .
+
+gov:condition a owl:DatatypeProperty ;
+    rdfs:comment "Optional condition under which the obligation applies."@en ;
+    rdfs:domain gov:Obligation ;
+    rdfs:range xsd:string .
+
+gov:normalizedName a owl:DatatypeProperty ;
+    rdfs:comment "Normalized key used to deduplicate roles and concepts."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( gov:Role gov:Concept )
+        ] ;
+    rdfs:range xsd:string .
+
+# Provenance (on extracted nodes and relationships)
+gov:sourceDocument a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gov:chunkId a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gov:runId a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gov:modelId a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
