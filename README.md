@@ -18,7 +18,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 0a | Repo skeleton: uv, ruff, pytest, Neo4j+APOC in Compose, Makefile, config, CI | **done** |
 | 0b | `LLMClient`/`Embedder` interfaces, Bedrock + fake, Bedrock smoke test | **done** |
 | 1 | Graph fundamentals: EU AI Act parsed into Neo4j, 18 Cypher queries | **done** |
-| 2 | Ontology + LLM KG extraction | pending |
+| 2 | Ontology + LLM KG extraction (48 grounded obligations, roles, concepts) | **done** |
 | 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | pending |
 | 4 | Tabular ML + Feast feature store | pending |
 | 5 | Catalog & lineage in the graph | pending |
@@ -27,7 +27,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 8 | LangGraph agent | pending |
 | 9 | AWS deployment (optional) | pending |
 
-MLflow and AWS deployment are not wired up yet. Bedrock is wired via `make smoke` only (not used by tests).
+MLflow and AWS deployment are not wired up yet. Bedrock is used by `make extract` (cached) and `make smoke`; tests never call Bedrock.
 
 ## Quick start
 
@@ -38,6 +38,7 @@ cp .env.example .env      # then set NEO4J_PASSWORD (>= 8 chars)
 uv sync
 make up                   # start Neo4j (+ APOC), wait until healthy
 make ingest               # parse data/raw EU AI Act -> Neo4j (idempotent)
+make extract              # Bedrock obligation extraction (cached) -> data/processed + Neo4j
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

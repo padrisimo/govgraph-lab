@@ -178,3 +178,91 @@ SHOW CONSTRAINTS; SHOW INDEXES; CALL db.awaitIndexes(30);
 # Explore in browser: http://localhost:7474 (neo4j / NEO4J_PASSWORD)
 # Reload: make ingest
 ```
+
+## Phase 2 — Ontology + LLM knowledge-graph extraction (2026-12-20)
+
+### Concepts
+
+- **Ontology vs schema vs taxonomy**: the ontology (`ontology/govgraph.ttl`, OWL/Turtle) is the
+  conceptual model and constraints; the schema is what we store/enforce in Neo4j (labels,
+  relationship types, uniqueness constraints, indexes); a taxonomy is only a category hierarchy
+  (e.g. risk categories). Neo4j does not enforce OWL, so the ontology-to-label mapping is a
+  documented convention (`ontology/README.md`) checked by code/tests.
+- **OWL in Turtle**: classes (`owl:Class`), object properties with `rdfs:domain`/`rdfs:range`
+  (`gov:hasArticle`, `gov:defines`), datatype properties (`gov:modality`), prefixes.
+  Validated by parsing with `rdflib` in a throwaway `uv run --with rdflib` command (not a project
+  dependency): 27 classes, 21 object properties, 10 datatype properties.
+- **Schema-constrained LLM output**: put `ExtractionResult.model_json_schema()` (pydantic) in the
+  system prompt, ask for JSON only, parse with `model_validate_json`, strip markdown fences, and
+  retry once with the validation error if invalid.
+- **Grounding guard (the important part)**: the model must copy a contiguous verbatim span from
+  the source. We normalise whitespace/typographic quotes and drop any obligation that is not a
+  literal substring of its chunk. `modality` is derived from the quoted text (`shall`/`must` →
+  MUST, `should` → SHOULD), not trusted from the model. Without this, Nova Lite *invented*
+  obligations from descriptive Annex III titles.
+- **Deterministic pre-filter**: only chunks containing `shall|must|should` are sent to the LLM.
+  Annex III points are descriptive category labels, so they produce zero extraction units — the
+  normative requirements are in the articles.
+- **Provenance everywhere**: extracted `Obligation` nodes and all derived relationships carry
+  `sourceDocument`, `chunkId`, `runId`, `modelId` (also `article` on the node). Relationships
+  `DEFINES`, `HAS_SUBJECT_ROLE`, `ADDRESSES` each repeat provenance so an edge can be audited.
+- **Entity resolution**: normalise role/concept names to a lower-case collapsed key, with a small
+  role alias map (`Providers` → `provider`, `authorized representative` → `authorised
+  representative`); MERGE on `normalizedName` so roles/concepts deduplicate across obligations.
+- **Disk LLM cache**: `CachedLLMClient` hashes `model_id + system + messages + kwargs` (SHA-256)
+  and stores the response under `data/cache/llm/<hash>.json` (gitignored). Re-running
+  `make extract` costs nothing; changing the prompt/model produces a new key (new calls).
+- **Derived vs source layers**: `Article`/`Chapter` come from deterministic parsing (Phase 1);
+  `Obligation`/`Role`/`Concept` are derived from the current prompt+model, so `make extract`
+  deletes the derived layer before loading the fresh JSON.
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| Scope: Articles 6 and 8–15; Annex III excluded as obligation source | Annex III points are descriptive headings without normative language; forcing extraction produced invented obligations |
+| Prompt v2 requires verbatim quote + 1–3 concepts + an actor list | The model paraphrased and over-labelled concepts; verbatim quotes also make grounding checkable |
+| Drop ungrounded / non-normative model output in code, not just in prompt | Small models ignore "do not invent" rules; code enforcement is deterministic |
+| `data/processed/obligations.json` committed (48 records) | Reproducible artifact for review and Phase 3 without LLM calls; inputs are public |
+| `make extract` replaces the derived layer (`_CLEAR_EXTRACTED`) | Avoids stale obligations when prompt/model changes; Phase 1 nodes preserved |
+| One retry on invalid JSON only | One repair turn is enough; repeated invalid output fails loudly |
+
+### Mistakes / gotchas
+
+- **v1 hallucination incident**: first extraction (prompt v1, 30 units incl. Annex III) produced
+  94 obligations, 7 of them completely invented for Annex III headings ("Education and
+  vocational training providers must ensure that their training programs include modules on the
+  ethical use of AI"). Discarded entirely; fixed with the normative pre-filter + verbatim
+  grounding guard; v2 produced 48 grounded obligations (all 48 pass substring check).
+- `str.format` on the prompt template crashed on JSON `{...}` braces — use `replace("{schema}", ...)`.
+- Nova Lite mislabels modality on a few "should"/"may" sentences; deriving modality from the
+  text fixed it deterministically (in-scope articles contain 0 "should", so all 48 are MUST).
+- Role attribution is the weakest point: passive "High-risk AI systems shall…" duties were
+  labelled `provider` (correct in Chapter III Section 2), but classification/scope rules in
+  Art. 6/9 were also labelled `provider` (4 of 30 sampled marked partial). See
+  `docs/obligation_review.md`.
+- `make test-int` wipes the graph in fixtures (`test_queries.py` leaves only Phase 1 nodes);
+  re-run `make ingest && make extract` (cached) afterwards if you want the full graph loaded.
+- `.env.example` used on-demand Nova IDs (`amazon.nova-lite-v1:0`); in EU regions the working ID
+  is the inference profile `eu.amazon.nova-lite-v1:0`. Fixed in `.env.example`.
+
+### Phase 2 precision check (details in `docs/obligation_review.md`)
+
+- 30 of 48 obligations sampled with `random.Random(42)`: 30/30 verbatim quotes, **26/30 (86.7%)
+  fully correct**, 4/30 partial (classification/scope rules with inferred role), 0 fabricated.
+- 48 obligations → 3 roles (43 provider, 4 commission, 1 deployer), 68 concepts (noisy; curate
+  in Phase 3). `make extract` re-run hits cache (48 rows, semantic idempotence).
+
+```cypher
+// Obligations of an article with provenance and subject role
+MATCH (a:Article {number: 14})-[:DEFINES]->(o:Obligation)-[:HAS_SUBJECT_ROLE]->(r:Role)
+RETURN o.id, o.modality, r.name, o.chunkId, o.runId, o.modelId, o.text;
+
+// Counts per article and role
+MATCH (a:Article)-[:DEFINES]->(o:Obligation)-[:HAS_SUBJECT_ROLE]->(r:Role)
+RETURN a.number AS article, r.name AS role, count(*) AS obligations ORDER BY article, role;
+
+// Concepts linked to obligations (with shared concept counts)
+MATCH (o:Obligation)-[:ADDRESSES]->(c:Concept)
+RETURN c.name, count(o) AS obligations ORDER BY obligations DESC LIMIT 10;
+```
