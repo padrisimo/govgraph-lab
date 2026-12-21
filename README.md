@@ -19,7 +19,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 0b | `LLMClient`/`Embedder` interfaces, Bedrock + fake, Bedrock smoke test | **done** |
 | 1 | Graph fundamentals: EU AI Act parsed into Neo4j, 18 Cypher queries | **done** |
 | 2 | Ontology + LLM KG extraction (48 grounded obligations, roles, concepts) | **done** |
-| 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | pending |
+| 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | **done** |
 | 4 | Tabular ML + Feast feature store | pending |
 | 5 | Catalog & lineage in the graph | pending |
 | 6 | Fairness, SHAP, model card | pending |
@@ -27,7 +27,25 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 8 | LangGraph agent | pending |
 | 9 | AWS deployment (optional) | pending |
 
-MLflow and AWS deployment are not wired up yet. Bedrock is used by `make extract` (cached) and `make smoke`; tests never call Bedrock.
+MLflow and AWS deployment are not wired up yet. Bedrock is used by `make extract` (cached), `make embed` (cached), `make eval` and `make smoke`; tests never call Bedrock.
+
+## Retrieval evaluation (Phase 3)
+
+`make eval` compares four strategies on `evals/golden.yaml` (32 questions: 14 single-hop, 8 multi-hop, 6 aggregation, 4 global) and writes a timestamped report to `evals/results/`. Last saved run (`eval-20261221T132916Z`, k=5):
+
+| strategy | recall@5 | MRR | faithful | relevant |
+|---|---|---|---|---|
+| vector | 0.554 | 0.706 | 0.969 | 0.656 |
+| hybrid (vector + BM25, RRF) | **0.660** | 0.698 | 0.938 | 0.656 |
+| graphrag (vector seed + REFERENCES/concept expansion) | 0.479 | 0.628 | 0.969 | 0.562 |
+| text2cypher (read-only validated) | 0.322 | 0.469 | 0.938 | 0.094 |
+
+- Hybrid wins overall and on single-hop (recall 1.000), multi-hop and global.
+- Text2Cypher is the only strategy that works on aggregation/count questions (recall 0.854, MRR 1.000), and is poor on open questions.
+- Local GraphRAG expansion did not beat vector at k=5 here; global community summaries are not built yet.
+- The LLM judge was calibrated on 10 hand-labelled answers (`evals/judge_calibration.yaml`): agreement 1.00 faithful, 0.80 relevant.
+
+Full reasoning and the Cypher/CLI cheat-sheet are in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
 
 ## Quick start
 
@@ -39,6 +57,8 @@ uv sync
 make up                   # start Neo4j (+ APOC), wait until healthy
 make ingest               # parse data/raw EU AI Act -> Neo4j (idempotent)
 make extract              # Bedrock obligation extraction (cached) -> data/processed + Neo4j
+make embed                # Titan V2 embeddings of articles/obligations (cached) + vector indexes
+make eval                 # retrieval/answer eval A-D on evals/golden.yaml -> evals/results/
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

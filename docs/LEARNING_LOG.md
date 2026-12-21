@@ -266,3 +266,127 @@ RETURN a.number AS article, r.name AS role, count(*) AS obligations ORDER BY art
 MATCH (o:Obligation)-[:ADDRESSES]->(c:Concept)
 RETURN c.name, count(o) AS obligations ORDER BY obligations DESC LIMIT 10;
 ```
+
+## Phase 3 — Retrieval strategies & evaluation (2026-12-21)
+
+### Concepts
+
+- **Embeddings + vector index**: Titan Text Embeddings V2 (1024 dims) stored as a node property
+  (`a.embedding`, `o.embedding`). Neo4j's vector index is HNSW; queries use cosine similarity.
+  The index is created with `CREATE VECTOR INDEX ... OPTIONS {indexConfig: {`vector.dimensions`: 1024,
+  `vector.similarity_function`: 'cosine'}}`; changing the embedding model/dimension means dropping
+  and re-creating the index.
+- **BM25 / fulltext**: Neo4j fulltext indexes (`article_fulltext` on title+text) use Lucene syntax.
+  BM25 scores keyword overlap; it finds exact terms ("Article 73", "EUR 35 000 000") that embeddings blur.
+- **RRF (Reciprocal Rank Fusion)**: fuse ranked lists without tuning weights:
+  `score(d) = sum 1/(60 + rank_i(d))`. Only ranks matter, so incomparable scores (cosine vs BM25) combine cleanly.
+- **GraphRAG (local)**: vector seed articles → Cypher expansion over `REFERENCES` and over shared
+  `Concept`s (seed → DEFINES → Obligation → ADDRESSES → Concept ← ADDRESSES ← Obligation ← DEFINES ← peer).
+  Expansions get score `0.5 * links`, so strongly linked neighbours can outrank weak seeds.
+- **Global GraphRAG** (Microsoft-style: Leiden communities + community summaries) is a stretch we did
+  not build; "global" questions here are still answered from top-k article text.
+- **Text2Cypher**: LLM writes Cypher from a compact schema prompt; we validate it (single statement,
+  read clause start, deny-list on write/`apoc`/`gds`/`dbms`, literals scrubbed first) and run it in a
+  **read transaction** (`session.execute_read`) as a second guard. The prompt must include concrete
+  values (`Regulation.id = 'EU-AI-ACT-2024-1689'`, `Chapter.number` is roman, `Article.number` int)
+  and the exact output contract (`article`, `text`).
+- **Metrics**: recall@k = fraction of expected articles in top-k; MRR = mean 1/rank of first hit.
+  Answer quality: **faithfulness** (every claim supported by context) and **relevancy** (answers the
+  question and agrees with the reference). Both come from an LLM judge, calibrated against 10
+  human-labelled answers (`evals/judge_calibration.yaml`): **faithful agreement 1.00, relevant 0.80**.
+- **Abstention rubric**: "Not found in the provided sources." makes no claims → faithful, not relevant.
+  Fixing this definition in the judge prompt before calibrating removed a whole class of judge errors.
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| No RAGAS / neo4j-graphrag: own retrievers + metrics + judge | Fewer deps; every mechanic visible; ~100 lines each |
+| All strategies retrieve **articles**; evaluation is over article numbers | Fair comparison on the same golden set; obligations used for graph expansion |
+| Vector index on Articles and on Obligations | Articles are the retrieval unit; obligations enable concept-based expansion |
+| `CachedEmbedder` keyed by `model_id + text` | Re-running `make embed`/`make eval` costs nothing |
+| `make eval` depends on `make embed` | Re-sets embeddings after integration tests wipe the graph (see gotcha) |
+| Text2Cypher output contract: every row has `article` + `text` | Makes T2C rows comparable with the other strategies; violations count as misses |
+| Calibration sample = 10 answers picked across strategies/types, labelled by hand | Reports judge agreement instead of trusting the judge blindly |
+| `pyyaml` added as the only new dependency | SPEC requires `evals/*.yaml` golden sets |
+
+### Mistakes / gotchas
+
+- **`make test-int` wipes embeddings and obligations** (`test_queries.py` leaves Phase 1 nodes only).
+  First eval run scored 0 for vector/GraphRAG because `a.embedding` was NULL. Fix: `make eval` now
+  runs `make embed` first; after `make test-int` re-run `make ingest && make extract && make embed`.
+- **Lucene chokes on punctuation**: raw questions ("What does Article 14 require?") raise syntax errors
+  in `db.index.fulltext.queryNodes`; we strip to lowercase word tokens and drop stopwords.
+- **Text2Cypher prompt anchoring**: first prompt let the model filter
+  `(:Regulation {title: "EU AI Act"})` (real title is `Regulation (EU) 2024/1689 (Artificial Intelligence Act)`)
+  and invent `Obligation.id` slugs → 3 failures and 0 hits on single-hop. Adding real values + a count
+  example raised T2C aggregation recall from 0.438 to 0.854 and MRR to 1.000.
+- **Deny-list false positive**: the word "use" inside `WHERE a.text CONTAINS 'use'` tripped the `USE`
+  keyword check. Scrub string literals before matching.
+- **Text2Cypher context is thin**: rows like `[Art. 9] 11` are faithful but the answerer often abstains;
+  T2C aggregation recall is high (0.854) while answer relevancy is only 0.333. Next step: return article
+  snippets, not just numbers.
+- **Judge rubric mattered**: abstentions were judged "unfaithful" until the prompt defined them.
+
+### Results (saved run `evals/results/eval-20261221T132916Z.{json,md}`, k=5, 32 questions)
+
+| strategy | recall@5 | MRR | faithful | relevant |
+|---|---|---|---|---|
+| vector | 0.554 | 0.706 | 0.969 | 0.656 |
+| hybrid | **0.660** | 0.698 | 0.938 | 0.656 |
+| graphrag | 0.479 | 0.628 | 0.969 | 0.562 |
+| text2cypher | 0.322 | 0.469 | 0.938 | 0.094 |
+
+By type (recall@5): single-hop → hybrid 1.000, vector 0.929, graphrag 0.714, T2C 0.286.
+Multi-hop → hybrid 0.494, graphrag 0.310, vector 0.267, T2C 0.075.
+Aggregation → T2C 0.854 (MRR 1.000), others ≤ 0.083. Global → hybrid 0.729, vector 0.552, graphrag 0.583, T2C 0.146.
+
+### Conclusion: when the graph helps and when it does not
+
+- **Hybrid (vector + BM25, RRF) is the best general retriever**: wins overall and on single-hop,
+  multi-hop and global recall. Keyword matching catches article numbers, thresholds and fine names
+  that embeddings blur; RRF needs no score calibration.
+- **GraphRAG local expansion did not beat plain vector at k=5 here**: recall 0.479 vs 0.554 and answer
+  relevancy 0.562 vs 0.656. Expanding from 3 seeds replaces vector ranks 4-5 with neighbours, which
+  costs single-hop recall (0.714 vs 0.929) and only slightly helps multi-hop recall (0.310 vs 0.267).
+  It pays off when the answer needs a neighbour that is not lexically or semantically close (e.g.
+  "which articles govern what happens after a serious incident"), and it needs re-ranking or a larger
+  context budget before it beats hybrid.
+- **Text2Cypher is the only strategy that works for aggregation/count questions** (0.854 vs ≤ 0.083),
+  but it fails on open single-hop/multi-hop questions (0.286 / 0.075) and its terse rows hurt answer
+  relevancy (0.094 overall). It is a structured-query tool, not a general retriever; route to it when
+  the question asks counts, lists or graph structure.
+- **Global questions** need community summaries (not built): top-k article retrieval covers 55-73% of
+  the expected articles, and answers are often partial.
+- **Faithfulness is high (0.94-0.97) but relevancy is the bottleneck**, driven by retrieval misses and
+  partial answers; the judge disagrees with the human label on 2/10 calibration items, both partial answers.
+
+### Cheat-sheet
+
+```bash
+make embed    # embed 113 articles + 48 obligations (cached) + create vector indexes
+make eval     # embed + run A/B/C/D on evals/golden.yaml -> evals/results/<ts>.{json,md}
+uv run python evals/run_eval.py --no-answers --strategies vector,hybrid --k 5
+uv run python evals/run_eval.py --limit 5 --no-answers
+```
+
+```cypher
+// Vector search (pass an embedding array)
+CALL db.index.vector.queryNodes('article_embeddings', 5, $embedding)
+YIELD node, score RETURN node.number, score ORDER BY score DESC;
+
+// BM25 fulltext search
+CALL db.index.fulltext.queryNodes('article_fulltext', 'human oversight')
+YIELD node, score RETURN node.number, score;
+
+// Graph expansion: references + articles sharing concepts with a seed
+MATCH (seed:Article {number: 9})
+OPTIONAL MATCH (seed)-[:REFERENCES]->(ref:Article)
+OPTIONAL MATCH (seed)-[:DEFINES]->(:Obligation)-[:ADDRESSES]->(:Concept)
+               <-[:ADDRESSES]-(:Obligation)<-[:DEFINES]-(peer:Article)
+WHERE peer <> seed
+RETURN seed.number, collect(DISTINCT ref.number), collect(DISTINCT peer.number);
+
+// Indexes
+SHOW INDEXES YIELD name, type, state;
+```

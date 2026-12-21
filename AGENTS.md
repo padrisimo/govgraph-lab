@@ -30,6 +30,7 @@ make test      # unit tests (LLM mocked)
 make test-int  # integration tests (needs `make up`)
 make lint      # ruff check + ruff format --check
 make ingest    # regulatory docs -> Neo4j
+make embed     # Titan V2 embeddings -> Neo4j vector indexes (cached)
 make eval      # retrieval/RAG evals -> evals/results/
 ```
 
