@@ -21,7 +21,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 2 | Ontology + LLM KG extraction (48 grounded obligations, roles, concepts) | **done** |
 | 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | **done** |
 | 4 | Tabular ML + Feast feature store (point-in-time, MLflow, leakage demo) | **done** |
-| 5 | Catalog & lineage in the graph | pending |
+| 5 | Catalog & lineage in the graph | **done** |
 | 6 | Fairness, SHAP, model card | pending |
 | 7 | Hash-chained audit trail & human oversight | pending |
 | 8 | LangGraph agent | pending |
@@ -64,6 +64,20 @@ Train/serve skew check: 1000 entities, 24 features, 0 offline-vs-online mismatch
 `2025-12-31T16:09:26Z`. Unit tests recompute point-in-time joins in pandas and prove no feature after
 `event_timestamp` is used. Synthetic data details/seed are in [`data/SOURCES.md`](data/SOURCES.md).
 
+## Catalog & lineage (Phase 5)
+
+`make catalog` exports the Feast registry (entities, feature views, features, TTL, sources), curated
+dataset/column metadata (owner team, description, classification `PERSONAL`/`SPECIAL_CATEGORY`,
+freshness = latest event timestamp) and MLflow registered model versions into the operational Neo4j
+graph. Lineage path: `ModelVersion -[:USES_FEATURE]-> Feature -[:DERIVED_FROM]-> Column -[:IN]->
+Dataset -[:OWNED_BY]-> Team`, all loaded idempotently with `MERGE`.
+
+Acceptance query (`src/govgraph/graph/cypher/phase5_lineage.cypher`): "which model versions consume
+personal-data features and who owns the sources?" returns `govgraph_credit_scoring:v1` with 24
+personal-data features sourced from *Credit applications* (Credit Data Team) and *Synthetic behavioural
+history* (Behavioural Data Team); `personal_status_sex` and `foreign_worker` are flagged
+`SPECIAL_CATEGORY`. The Phase 8 copilot will route line/structured questions to these read-only queries.
+
 ## Quick start
 
 Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), Docker + Docker Compose.
@@ -78,6 +92,7 @@ make embed                # Titan V2 embeddings of articles/obligations (cached)
 make eval                 # retrieval/answer eval A-D on evals/golden.yaml -> evals/results/
 make data                 # UCI German Credit + synthetic parquet tables
 make train                # Feast PIT training, MLflow registry, skew check, leakage demo
+make catalog              # export Feast + metadata + MLflow lineage into Neo4j
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

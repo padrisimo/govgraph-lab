@@ -16,6 +16,15 @@ CONSTRAINTS = [
         "CREATE CONSTRAINT concept_name IF NOT EXISTS "
         "FOR (c:Concept) REQUIRE c.normalizedName IS UNIQUE"
     ),
+    "CREATE CONSTRAINT aisystem_id IF NOT EXISTS FOR (s:AISystem) REQUIRE s.id IS UNIQUE",
+    "CREATE CONSTRAINT model_version_id IF NOT EXISTS FOR (m:ModelVersion) REQUIRE m.id IS UNIQUE",
+    "CREATE CONSTRAINT feature_id IF NOT EXISTS FOR (f:Feature) REQUIRE f.id IS UNIQUE",
+    "CREATE CONSTRAINT feature_view_name IF NOT EXISTS "
+    "FOR (f:FeatureView) REQUIRE f.name IS UNIQUE",
+    "CREATE CONSTRAINT dataset_id IF NOT EXISTS FOR (d:Dataset) REQUIRE d.id IS UNIQUE",
+    "CREATE CONSTRAINT column_id IF NOT EXISTS FOR (c:Column) REQUIRE c.id IS UNIQUE",
+    "CREATE CONSTRAINT team_id IF NOT EXISTS FOR (t:Team) REQUIRE t.id IS UNIQUE",
+    "CREATE CONSTRAINT data_class_name IF NOT EXISTS FOR (c:DataClass) REQUIRE c.name IS UNIQUE",
 ]
 
 INDEXES = [

@@ -530,3 +530,126 @@ online = store.get_online_features(
 // Not Cypher: the PIT rule in one line
 // for each application row, pick the latest behaviour row with event_timestamp <= application timestamp
 ```
+
+## Phase 5 — Catalog & lineage (2026-12-21)
+
+### What we built and why
+
+1. **Business metadata** (`src/govgraph/catalog/metadata.py`): fictional owning teams, dataset
+   descriptions, and per-column descriptions + classification (`PERSONAL`, `SPECIAL_CATEGORY`) with a
+   validator that fails if any Feast feature lacks metadata.
+2. **Snapshot export** (`src/govgraph/catalog/export.py`): combines the **Feast registry** (entities,
+   feature views, features, dtypes, TTL, source files), the **parquet tables** (row count and freshness =
+   latest `event_timestamp`) and the **MLflow registry** (registered model versions, their runs and
+   `feature_service` param) into one pydantic `CatalogSnapshot`.
+3. **Idempotent load into Neo4j**: `Dataset`, `Column`, `Feature`, `FeatureView`, `Team`, `DataClass`,
+   `AISystem`, `ModelVersion` nodes and the lineage edges `CONTAINS`, `DERIVED_FROM`, `IN`, `USES_FEATURE`,
+   `VERSION_OF`, `TRAINED_ON`, `OWNED_BY`, `CLASSIFIED_AS`. All `MERGE`, safe to re-run.
+4. **Queries** (`src/govgraph/graph/cypher/phase5_lineage.cypher`): 7 catalog/lineage queries, including
+   the acceptance question. `make catalog` loads and prints its answer.
+
+### Concepts
+
+- **Catalog vs registry vs ontology**: a **registry** is an operational lookup store for one tool (Feast
+  registry: view/source/TTL/feature schema; MLflow registry: model versions + run ids); a **catalog** is
+  the discoverable index across systems with ownership, descriptions, sensitivity and freshness; an
+  **ontology** is the shared conceptual model (classes/relations) that says how catalog entities connect.
+  In this project the ontology defines `Feature`, `Column`, `Dataset`, `ModelVersion`, the registries
+  provide the facts, and Neo4j is the catalog query layer that joins them.
+- **Technical vs business metadata**: technical = types, TTL, source path, run id, model version, schema
+  (derived automatically, changes with the pipeline). Business = owner, description, data classification,
+  freshness meaning (curated/declared by humans, must be versioned and reviewable). Catalog value comes
+  from joining both.
+- **Lineage**: a directed graph explaining *where a value came from and what depends on it*.
+  `ModelVersion -[:USES_FEATURE]-> Feature -[:DERIVED_FROM]-> Column -[:IN]-> Dataset -[:OWNED_BY]-> Team`.
+  It lets an auditor answer "which models consume personal data, and whose team do I call?" in one query
+  instead of tracing notebooks, SQL and job configs.
+- **Data classification**: sensitivity labels live on `Column` and `Feature` nodes and reference
+  `DataClass` nodes (`PERSONAL`, `SPECIAL_CATEGORY`). Here `personal_status_sex` and `foreign_worker` are
+  marked `SPECIAL_CATEGORY` as sensitive fairness attributes; all 24 model features are at least
+  `PERSONAL`. These are teaching labels for GDPR-style mapping, not legal advice.
+- **Freshness**: for this batch/offline system, freshness = latest `event_timestamp` in the source parquet
+  plus row count and export timestamp. A production catalog would also track ingestion/load time, SLAs
+  and freshness alerts.
+- **Export snapshot boundary**: the snapshot is a plain pydantic model; building it (pure read of Feast +
+  parquet + MLflow) is separate from loading it into Neo4j. Tests build it from a temporary Feast repo
+  and a fake model version without touching Docker or MLflow.
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| New `src/govgraph/catalog/` module (metadata + export) | Keeps catalog concerns out of ingestion/ML; small and testable |
+| Curated metadata in Python pydantic models, validated against Feast features | Fail fast if a new feature has no owner/description/classification |
+| Feature/Column/FeatureView keys are stable ids (`view.feature`, `dataset.column`) | Avoids collisions across views; keeps MERGE idempotent |
+| `Feature.classification` copied from column metadata | Makes the acceptance query filter on the feature node directly |
+| `ModelVersion` features resolved through MLflow `feature_service` param, not hardcoded | Real lineage from registry: if a future model uses service v2, export follows it |
+| `TRAINED_ON` derived in Cypher from the feature->dataset path | One rule, no duplicated dataset list in the snapshot |
+| Added `gov:containsFeature` to the ontology | FeatureView membership is a relation we query; ontology and graph stay aligned |
+| Skipped OpenMetadata compose profile and OpenLineage events | Optional stretch; would add a service/event contract not needed to meet Phase 5 done |
+
+### Mistakes / gotchas
+
+- **Feast `FeatureView` has no `.project`** in Feast 0.69 (nor `FeatureService.features` directly): use
+  `service.feature_view_projections` and `projection.features`; project name is in the repo config, not
+  the view object.
+- **Feast feature view schema includes the entity join key** (`applicant_id`) even though Feast does not
+  serve it as a feature (training returned 24, schema showed 21 + 5). Exclude entity `join_key`s when
+  turning schema fields into `Feature` nodes, otherwise lineage claims 26 features.
+- **MLflow `creation_timestamp` is milliseconds**; convert with `fromtimestamp(ms / 1000, tz=UTC)`.
+- `test_catalog.py` integration test cleans only operational labels; other integration tests wipe the
+  whole graph. Re-run `make ingest && make extract && make embed && make catalog` after `make test-int`.
+
+### Results (observed local run)
+
+`make catalog` loaded: 3 teams, 2 datasets, 24 columns, 24 features, 2 feature views, 1 model version,
+24 `USES_FEATURE` edges, 24 `DERIVED_FROM` edges. Acceptance query output:
+
+| model_version | personal_features | source_datasets | source_owners |
+|---|---|---|---|
+| `govgraph_credit_scoring:v1` | 24 | Credit applications, Synthetic behavioural history | Credit Data Team, Behavioural Data Team |
+
+Special-category features for v1: `personal_status_sex`, `foreign_worker`. Freshness: applications latest
+event `2025-12-31T...`, behaviour history latest `2026-06-01T00:00:00+00:00` (synthetic months run past
+the application dates by design).
+
+### Copilot connection (Phase 8)
+
+The Phase 8 agent router will send structured/lineage questions to this graph via the read-only,
+validated Text2Cypher tool. In Phase 5 the query is already stored in `phase5_lineage.cypher` and exposed
+by `govgraph.catalog.export.personal_data_lineage()`; the full copilot routing/answer/citation contract
+is deliberately deferred to Phase 8.
+
+### Cheat-sheet
+
+```bash
+make train      # apply Feast + register model version 1 in MLflow (prerequisite)
+make catalog    # export Feast + metadata + MLflow lineage -> Neo4j, print acceptance answer
+uv run pytest tests/test_catalog.py -q
+uv run pytest tests/integration/test_catalog.py -q
+```
+
+```cypher
+// Acceptance: which model versions consume personal-data features and who owns the sources?
+MATCH (m:ModelVersion)-[:USES_FEATURE]->(f:Feature)
+      -[:DERIVED_FROM]->(c:Column)-[:IN]->(d:Dataset)-[:OWNED_BY]->(t:Team)
+WHERE f.classification IN ['PERSONAL', 'SPECIAL_CATEGORY']
+RETURN m.id AS model_version,
+       count(DISTINCT f) AS personal_features,
+       collect(DISTINCT d.name) AS source_datasets,
+       collect(DISTINCT t.name) AS source_owners
+ORDER BY model_version;
+
+// Full path for one model
+MATCH path = (m:ModelVersion {id: 'govgraph_credit_scoring:v1'})-[:USES_FEATURE]->(:Feature)
+             -[:DERIVED_FROM]->(:Column)-[:IN]->(:Dataset)-[:OWNED_BY]->(:Team)
+RETURN path LIMIT 5;
+
+// Sensitive features only
+MATCH (m:ModelVersion)-[:USES_FEATURE]->(f:Feature)-[:CLASSIFIED_AS]->(:DataClass {name: 'SPECIAL_CATEGORY'})
+RETURN m.id, collect(f.name);
+
+// Freshness + owners
+MATCH (d:Dataset)-[:OWNED_BY]->(t:Team)
+RETURN d.id, d.rowCount, d.freshness, t.name;
+```

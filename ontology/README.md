@@ -28,7 +28,10 @@ Ontology vs schema vs taxonomy:
 | `gov:RiskCategory` | `:RiskCategory` | `name` unique | reserved (Phase 6+) |
 | `gov:Evidence` | `:Evidence` | `id` unique | reserved (Phase 6) |
 | `gov:Control` | `:Control` | `id` unique | reserved |
-| `gov:AISystem` ... `gov:Decision`, `gov:Team`, `gov:Person`, `gov:DataClass` | same name | `id`/`name` | reserved (Phases 5–7) |
+| `gov:AISystem`, `gov:ModelVersion`, `gov:Dataset`, `gov:Column`, `gov:Feature`, `gov:FeatureView` | same name | `id`/`name` unique | loaded (Phase 5) |
+| `gov:Team` | `:Team` | `id` unique | loaded (Phase 5) |
+| `gov:DataClass` | `:DataClass` | `name` unique (`PERSONAL`, `SPECIAL_CATEGORY`) | loaded (Phase 5) |
+| `gov:Decision`, `gov:Person` | same name | `id` | reserved (Phase 7) |
 
 ## Object properties -> Neo4j relationship types
 
@@ -43,8 +46,10 @@ Ontology vs schema vs taxonomy:
 | `gov:hasSubjectRole` | `:HAS_SUBJECT_ROLE` | `(Obligation)->(Role)` | loaded (Phase 2) |
 | `gov:addresses` | `:ADDRESSES` | `(Obligation)->(Concept)` | loaded (Phase 2) |
 | `gov:appliesTo` | `:APPLIES_TO` | `(Obligation)->(RiskCategory)` | reserved |
-| `gov:classifiedAs`, `gov:versionOf`, `gov:trainedOn`, `gov:usesFeature` | `:CLASSIFIED_AS`, `:VERSION_OF`, `:TRAINED_ON`, `:USES_FEATURE` | operational | reserved (Phases 4–5) |
-| `gov:derivedFrom`, `gov:inDataset`, `gov:ownedBy`, `gov:classifiedDataAs` | `:DERIVED_FROM`, `:IN`, `:OWNED_BY`, `:CLASSIFIED_AS` | lineage | reserved (Phase 5) |
+| `gov:classifiedAs` | `:CLASSIFIED_AS` | `(AISystem)->(RiskCategory)` | reserved (Phase 6) |
+| `gov:versionOf`, `gov:trainedOn`, `gov:usesFeature` | `:VERSION_OF`, `:TRAINED_ON`, `:USES_FEATURE` | operational | loaded (Phase 5) |
+| `gov:containsFeature` | `:CONTAINS` | `(FeatureView)->(Feature)` | loaded (Phase 5) |
+| `gov:derivedFrom`, `gov:inDataset`, `gov:ownedBy`, `gov:classifiedDataAs` | `:DERIVED_FROM`, `:IN`, `:OWNED_BY`, `:CLASSIFIED_AS` | lineage | loaded (Phase 5) |
 | `gov:satisfies`, `gov:about` | `:SATISFIES`, `:ABOUT` | `(Evidence)->...` | reserved (Phase 6) |
 | `gov:madeBy`, `gov:reviewedBy` | `:MADE_BY`, `:REVIEWED_BY` | `(Decision)->...` | reserved (Phase 7) |
 

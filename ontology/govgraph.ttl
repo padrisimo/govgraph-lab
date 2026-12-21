@@ -163,6 +163,12 @@ gov:inDataset a owl:ObjectProperty ;
     rdfs:domain gov:Column ;
     rdfs:range gov:Dataset .
 
+gov:containsFeature a owl:ObjectProperty ;
+    rdfs:label "contains feature"@en ;
+    rdfs:comment "Feast feature view exposes a feature definition."@en ;
+    rdfs:domain gov:FeatureView ;
+    rdfs:range gov:Feature .
+
 gov:ownedBy a owl:ObjectProperty ;
     rdfs:domain [ a owl:Class ;
             owl:unionOf ( gov:Dataset gov:Feature gov:ModelVersion )

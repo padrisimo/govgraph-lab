@@ -1,4 +1,4 @@
-.PHONY: up down test test-int lint smoke ingest extract embed eval data train
+.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog
 
 up:  ## start local services (Neo4j) and wait until healthy
 	docker compose up -d --wait
@@ -35,3 +35,6 @@ data:  ## download UCI German Credit + generate synthetic applications/behaviour
 
 train: data  ## apply Feast, train + register in MLflow, check skew, run leakage demo
 	uv run python -m govgraph.ml.train
+
+catalog:  ## export Feast registry, dataset metadata and model lineage into Neo4j
+	uv run python -m govgraph.catalog.export
