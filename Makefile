@@ -1,4 +1,4 @@
-.PHONY: up down test test-int lint smoke ingest extract
+.PHONY: up down test test-int lint smoke ingest extract embed eval
 
 up:  ## start local services (Neo4j) and wait until healthy
 	docker compose up -d --wait
@@ -23,3 +23,9 @@ extract:  ## extract obligations with Bedrock (cached) and load them into Neo4j
 
 smoke:  ## run Bedrock smoke test (needs AWS credentials + model access)
 	uv run python scripts/smoke_bedrock.py
+
+embed:  ## embed articles+obligations with Titan V2 (cached) and create vector indexes
+	uv run python -m govgraph.retrieval.embeddings
+
+eval: embed  ## run retrieval/answer evals for strategies A-D -> evals/results/
+	uv run python evals/run_eval.py

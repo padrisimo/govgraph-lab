@@ -1,0 +1,3334 @@
+{
+  "meta": {
+    "timestamp": "20261221T132916Z",
+    "git_sha": "9a78e14-dirty",
+    "embed_model_id": "amazon.titan-embed-text-v2:0",
+    "answer_model_id": "eu.amazon.nova-lite-v1:0",
+    "k": 5,
+    "n_questions": 32,
+    "strategies": [
+      "vector",
+      "hybrid",
+      "graphrag",
+      "text2cypher"
+    ],
+    "answers": true,
+    "calibration": {
+      "n": 10,
+      "faithful_agreement": 1.0,
+      "relevant_agreement": 0.8
+    }
+  },
+  "summary": {
+    "overall": {
+      "vector": {
+        "n": 32,
+        "recall": 0.5536458333333333,
+        "mrr": 0.7057291666666666,
+        "faithful": 0.96875,
+        "relevant": 0.65625,
+        "failed_queries": 0
+      },
+      "hybrid": {
+        "n": 32,
+        "recall": 0.6598958333333333,
+        "mrr": 0.6979166666666666,
+        "faithful": 0.9375,
+        "relevant": 0.65625,
+        "failed_queries": 0
+      },
+      "graphrag": {
+        "n": 32,
+        "recall": 0.4786458333333333,
+        "mrr": 0.6276041666666666,
+        "faithful": 0.96875,
+        "relevant": 0.5625,
+        "failed_queries": 0
+      },
+      "text2cypher": {
+        "n": 32,
+        "recall": 0.3221354166666667,
+        "mrr": 0.46875,
+        "faithful": 0.9375,
+        "relevant": 0.09375,
+        "failed_queries": 1
+      }
+    },
+    "by_type": {
+      "single_hop": {
+        "vector": {
+          "n": 14,
+          "recall": 0.9285714285714286,
+          "mrr": 0.8928571428571429,
+          "faithful": 1.0,
+          "relevant": 0.9285714285714286,
+          "failed_queries": 0
+        },
+        "hybrid": {
+          "n": 14,
+          "recall": 1.0,
+          "mrr": 0.9285714285714286,
+          "faithful": 1.0,
+          "relevant": 1.0,
+          "failed_queries": 0
+        },
+        "graphrag": {
+          "n": 14,
+          "recall": 0.7142857142857143,
+          "mrr": 0.7142857142857143,
+          "faithful": 1.0,
+          "relevant": 0.7142857142857143,
+          "failed_queries": 0
+        },
+        "text2cypher": {
+          "n": 14,
+          "recall": 0.2857142857142857,
+          "mrr": 0.2857142857142857,
+          "faithful": 0.9285714285714286,
+          "relevant": 0.0,
+          "failed_queries": 0
+        }
+      },
+      "multi_hop": {
+        "vector": {
+          "n": 8,
+          "recall": 0.26666666666666666,
+          "mrr": 0.78125,
+          "faithful": 1.0,
+          "relevant": 0.5,
+          "failed_queries": 0
+        },
+        "hybrid": {
+          "n": 8,
+          "recall": 0.49374999999999997,
+          "mrr": 0.6875,
+          "faithful": 0.875,
+          "relevant": 0.625,
+          "failed_queries": 0
+        },
+        "graphrag": {
+          "n": 8,
+          "recall": 0.3104166666666667,
+          "mrr": 0.78125,
+          "faithful": 1.0,
+          "relevant": 0.5,
+          "failed_queries": 0
+        },
+        "text2cypher": {
+          "n": 8,
+          "recall": 0.075,
+          "mrr": 0.375,
+          "faithful": 0.875,
+          "relevant": 0.125,
+          "failed_queries": 1
+        }
+      },
+      "aggregation": {
+        "vector": {
+          "n": 6,
+          "recall": 0.0625,
+          "mrr": 0.08333333333333333,
+          "faithful": 0.8333333333333334,
+          "relevant": 0.16666666666666666,
+          "failed_queries": 0
+        },
+        "hybrid": {
+          "n": 6,
+          "recall": 0.041666666666666664,
+          "mrr": 0.05555555555555555,
+          "faithful": 0.8333333333333334,
+          "relevant": 0.0,
+          "failed_queries": 0
+        },
+        "graphrag": {
+          "n": 6,
+          "recall": 0.08333333333333333,
+          "mrr": 0.08333333333333333,
+          "faithful": 0.8333333333333334,
+          "relevant": 0.16666666666666666,
+          "failed_queries": 0
+        },
+        "text2cypher": {
+          "n": 6,
+          "recall": 0.8541666666666666,
+          "mrr": 1.0,
+          "faithful": 1.0,
+          "relevant": 0.3333333333333333,
+          "failed_queries": 0
+        }
+      },
+      "global": {
+        "vector": {
+          "n": 4,
+          "recall": 0.5520833333333334,
+          "mrr": 0.8333333333333334,
+          "faithful": 1.0,
+          "relevant": 0.75,
+          "failed_queries": 0
+        },
+        "hybrid": {
+          "n": 4,
+          "recall": 0.7291666666666666,
+          "mrr": 0.875,
+          "faithful": 1.0,
+          "relevant": 0.5,
+          "failed_queries": 0
+        },
+        "graphrag": {
+          "n": 4,
+          "recall": 0.5833333333333334,
+          "mrr": 0.8333333333333334,
+          "faithful": 1.0,
+          "relevant": 0.75,
+          "failed_queries": 0
+        },
+        "text2cypher": {
+          "n": 4,
+          "recall": 0.14583333333333331,
+          "mrr": 0.5,
+          "faithful": 1.0,
+          "relevant": 0.0,
+          "failed_queries": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "sh-01",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What does Article 14 require regarding human oversight of high-risk AI systems?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        14,
+        6,
+        8,
+        26,
+        9
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 14] Article 14 requires high-risk AI systems to be designed for effective human oversight to prevent or minimize risks to health, safety, or fundamental rights. This includes measures built into the system by the provider and those to be implemented by the deployer. Human oversight must enable monitoring, interpretation, and intervention in the system's operation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 14 regarding human oversight of high-risk AI systems."
+    },
+    {
+      "id": "sh-01",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What does Article 14 require regarding human oversight of high-risk AI systems?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        14,
+        6,
+        26,
+        8,
+        27
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 14] Article 14 requires high-risk AI systems to be designed for effective human oversight to prevent or minimize risks to health, safety, or fundamental rights. This includes measures built into the system by the provider and those to be implemented by the deployer. Human oversight must enable monitoring, interpretation, and intervention in the system's operation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 14 regarding human oversight of high-risk AI systems."
+    },
+    {
+      "id": "sh-01",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What does Article 14 require regarding human oversight of high-risk AI systems?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        14,
+        6,
+        8,
+        9,
+        13
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 14] Article 14 requires high-risk AI systems to be designed for effective human oversight to prevent or minimize risks to health, safety, or fundamental rights. This includes measures built into the system by the provider and those to be implemented by the deployer. Human oversight must enable monitoring, interpretation, and intervention in the system's operation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 14 regarding human oversight of high-risk AI systems."
+    },
+    {
+      "id": "sh-01",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What does Article 14 require regarding human oversight of high-risk AI systems?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        14
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 14})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'human oversight'})\nWITH a.number AS article, o.text AS text\nRETURN article, text\nORDER BY article\nLIMIT 10",
+      "answer": "Article 14 requires oversight measures for high-risk AI systems to be proportionate to their risks, autonomy, and context of use. These measures can be built into the system by the provider or implemented by the deployer, ensuring they are appropriate and technically feasible. [Art. 14]",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer is factually correct but does not address the specific requirements for human oversight as detailed in the reference answer."
+    },
+    {
+      "id": "sh-02",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What must high-risk AI systems record automatically under Article 12?",
+      "expected": [
+        12
+      ],
+      "retrieved": [
+        12,
+        6,
+        8,
+        49,
+        9
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 12] High-risk AI systems must automatically record events relevant for identifying risks, facilitating post-market monitoring, and monitoring system operation. This includes recording periods of use, input data, and verification results.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 12 regarding the automatic recording of events by high-risk AI systems."
+    },
+    {
+      "id": "sh-02",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What must high-risk AI systems record automatically under Article 12?",
+      "expected": [
+        12
+      ],
+      "retrieved": [
+        12,
+        19,
+        6,
+        16,
+        8
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "High-risk AI systems must automatically record events relevant for identifying risks, facilitating post-market monitoring, and monitoring operations [Art. 12]. This includes the period of each use, input data, and identification of persons involved in verification [Art. 12(3)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 12 regarding the automatic recording of events by high-risk AI systems."
+    },
+    {
+      "id": "sh-02",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What must high-risk AI systems record automatically under Article 12?",
+      "expected": [
+        12
+      ],
+      "retrieved": [
+        6,
+        8,
+        49,
+        9,
+        11
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer correctly states that the information is not found in the provided sources, but it does not address the question about what high-risk AI systems must record automatically under Article 12."
+    },
+    {
+      "id": "sh-02",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What must high-risk AI systems record automatically under Article 12?",
+      "expected": [
+        12
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 12})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'high-risk ai systems'})\nWHERE toLower(o.text) CONTAINS 'record automatically'\nRETURN a.number AS article, o.text AS text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making factual claims."
+    },
+    {
+      "id": "sh-03",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "Which data governance practices does Article 10 require for training, validation and testing data sets?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        10,
+        95,
+        56,
+        59,
+        53
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 10] Article 10 requires data governance practices for training, validation, and testing data sets, including relevant design choices, data collection processes, data preparation operations, assumption formulation, data availability assessment, bias detection and mitigation, and addressing data gaps.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately summarizes the data governance practices required by Article 10, aligning with the reference answer."
+    },
+    {
+      "id": "sh-03",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "Which data governance practices does Article 10 require for training, validation and testing data sets?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        10,
+        59,
+        95,
+        56,
+        13
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 10] Article 10 requires data governance practices including relevant design choices, data collection processes, data preparation operations, assumption formulation, data availability assessment, bias detection and mitigation, and addressing data gaps.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the key points from Article 10 regarding required data governance practices."
+    },
+    {
+      "id": "sh-03",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "Which data governance practices does Article 10 require for training, validation and testing data sets?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        95,
+        56,
+        53,
+        4,
+        78
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about data governance practices."
+    },
+    {
+      "id": "sh-03",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "Which data governance practices does Article 10 require for training, validation and testing data sets?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        10
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 10})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept)\nWHERE toLower(o.text) CONTAINS 'data governance' AND toLower(o.text) CONTAINS 'training' AND toLower(o.text) CONTAINS 'validation' AND toLower(o.text) CONTAINS 'testing'\nRETURN a.number AS article, o.text AS text\nORDER BY o.text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide specific information about the required data governance practices."
+    },
+    {
+      "id": "sh-04",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What does Article 11 require for the technical documentation of a high-risk AI system?",
+      "expected": [
+        11
+      ],
+      "retrieved": [
+        11,
+        6,
+        21,
+        13,
+        8
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 11] Article 11 requires that technical documentation for a high-risk AI system be prepared before it is placed on the market or put into service, and kept updated. It must demonstrate compliance with the EU AI Act and provide necessary information for conformity assessment. SMEs can use a simplified form for this documentation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 11 as described in the context."
+    },
+    {
+      "id": "sh-04",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What does Article 11 require for the technical documentation of a high-risk AI system?",
+      "expected": [
+        11
+      ],
+      "retrieved": [
+        11,
+        6,
+        9,
+        21,
+        18
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 11] Article 11 requires that technical documentation for a high-risk AI system be prepared before it is placed on the market or put into service, and kept updated. It must demonstrate compliance with the EU AI Act and provide necessary information for conformity assessment. SMEs can use a simplified form for this documentation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 11 as described in the context."
+    },
+    {
+      "id": "sh-04",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What does Article 11 require for the technical documentation of a high-risk AI system?",
+      "expected": [
+        11
+      ],
+      "retrieved": [
+        11,
+        6,
+        21,
+        8,
+        97
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 11] Article 11 requires that technical documentation for a high-risk AI system be prepared before it is placed on the market or put into service, and kept updated. It must demonstrate compliance with the EU AI Act and provide necessary information for conformity assessment. SMEs can use a simplified form for this documentation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 11 as described in the context."
+    },
+    {
+      "id": "sh-04",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What does Article 11 require for the technical documentation of a high-risk AI system?",
+      "expected": [
+        11
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 11})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: toLower('technical documentation')})\nWHERE toLower(o.text) CONTAINS 'high-risk AI system'\nRETURN a.number AS article, o.text AS text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making any factual claims."
+    },
+    {
+      "id": "sh-05",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "Which AI practices are prohibited by Article 5?",
+      "expected": [
+        5
+      ],
+      "retrieved": [
+        5,
+        2,
+        7,
+        6,
+        3
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 5] Prohibited AI practices include: (a) deploying subliminal or manipulative techniques, (b) exploiting vulnerabilities, (c) social scoring, (d) criminal risk assessment based solely on profiling, (e) untargeted facial recognition data scraping, (f) emotion inference in workplaces and schools, (g) biometric categorization for inferring personal attributes, and (h) real-time remote biometric identification in public spaces for law enforcement.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the prohibited AI practices listed in Article 5 of the context."
+    },
+    {
+      "id": "sh-05",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "Which AI practices are prohibited by Article 5?",
+      "expected": [
+        5
+      ],
+      "retrieved": [
+        5,
+        2,
+        96,
+        7,
+        112
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 5] Prohibited AI practices include: (a) deploying subliminal or manipulative techniques, (b) exploiting vulnerabilities, (c) social scoring, (d) criminal risk assessment based solely on profiling, (e) untargeted facial recognition data scraping, (f) emotion inference in workplaces and schools, (g) biometric categorization for inferring personal attributes, and (h) real-time remote biometric identification in public spaces for law enforcement.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the prohibited AI practices listed in Article 5 of the context."
+    },
+    {
+      "id": "sh-05",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "Which AI practices are prohibited by Article 5?",
+      "expected": [
+        5
+      ],
+      "retrieved": [
+        5,
+        2,
+        7,
+        6,
+        9
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 5] Prohibited AI practices include: (a) deploying subliminal or manipulative techniques, (b) exploiting vulnerabilities, (c) social scoring, (d) criminal risk assessment based solely on profiling, (e) untargeted facial recognition data scraping, (f) emotion inference in workplaces and schools, (g) biometric categorization for inferring personal attributes, and (h) real-time remote biometric identification in public spaces for law enforcement.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the prohibited AI practices listed in Article 5 of the context."
+    },
+    {
+      "id": "sh-05",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "Which AI practices are prohibited by Article 5?",
+      "expected": [
+        5
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 5})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept)\nWHERE toLower(o.text) CONTAINS 'prohibited'\nRETURN a.number AS article, c.name AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making any factual claims."
+    },
+    {
+      "id": "sh-06",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What information must the instructions for use give deployers under Article 13?",
+      "expected": [
+        13
+      ],
+      "retrieved": [
+        13,
+        26,
+        86,
+        27,
+        21
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 13] The instructions for use must include: provider's identity and contact details, system characteristics and limitations, accuracy metrics, potential risks, technical capabilities, performance on specific groups, input data specifications, output interpretation, system changes, human oversight measures, computational resources, and log collection mechanisms.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information required by Article 13, matching the reference answer in key points."
+    },
+    {
+      "id": "sh-06",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What information must the instructions for use give deployers under Article 13?",
+      "expected": [
+        13
+      ],
+      "retrieved": [
+        13,
+        26,
+        27,
+        86,
+        50
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 13] The instructions for use must include: provider's identity and contact details, system characteristics and limitations, accuracy metrics, potential risks, technical capabilities, performance on specific groups, input data specifications, output interpretation, system changes, human oversight measures, computational resources, and log collection mechanisms.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information required by Article 13, matching the reference answer in key points."
+    },
+    {
+      "id": "sh-06",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What information must the instructions for use give deployers under Article 13?",
+      "expected": [
+        13
+      ],
+      "retrieved": [
+        13,
+        26,
+        86,
+        9,
+        14
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 13] The instructions for use must include: provider's identity and contact details, system characteristics and limitations, accuracy metrics, potential risks, technical capabilities, performance on specific groups, input data specifications, output interpretation, system changes, human oversight measures, computational resources, and log collection mechanisms.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information required by Article 13, matching the reference answer in key points."
+    },
+    {
+      "id": "sh-06",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What information must the instructions for use give deployers under Article 13?",
+      "expected": [
+        13
+      ],
+      "retrieved": [
+        13
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 13})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'instructions for use'})\nWHERE toLower(o.text) CONTAINS 'deployers'\nRETURN a.number AS article, o.text AS text\nLIMIT 10",
+      "answer": "Under Article 13, the instructions for use must provide deployers with concise, complete, correct, and clear information that is relevant, accessible, and comprehensible. [Art. 13]",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer is faithful but does not cover all key points from the reference answer."
+    },
+    {
+      "id": "sh-07",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What does Article 15 require on accuracy, robustness and cybersecurity?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        15,
+        42,
+        8,
+        55,
+        40
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 15] High-risk AI systems must achieve appropriate accuracy, robustness, and cybersecurity, perform consistently, and be resilient against errors, faults, and unauthorized alterations. They must also address potential feedback loops and specific vulnerabilities.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 15 regarding accuracy, robustness, cybersecurity, resilience, feedback loops, and specific vulnerabilities."
+    },
+    {
+      "id": "sh-07",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What does Article 15 require on accuracy, robustness and cybersecurity?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        15,
+        42,
+        13,
+        8,
+        58
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 15] High-risk AI systems must achieve appropriate levels of accuracy, robustness, and cybersecurity, perform consistently, and be resilient against errors, faults, and unauthorized alterations. They must also be transparent, with relevant information provided in instructions for use.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 15 regarding accuracy, robustness, cybersecurity, and resilience, and mentions the need for transparency and information in instructions for use."
+    },
+    {
+      "id": "sh-07",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What does Article 15 require on accuracy, robustness and cybersecurity?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        15,
+        42,
+        8,
+        9,
+        6
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 15] High-risk AI systems must achieve appropriate accuracy, robustness, and cybersecurity, perform consistently, and be resilient against errors, faults, and unauthorized alterations. They must also address potential feedback loops and specific vulnerabilities.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 15 regarding accuracy, robustness, cybersecurity, resilience, feedback loops, and specific vulnerabilities."
+    },
+    {
+      "id": "sh-07",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What does Article 15 require on accuracy, robustness and cybersecurity?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        15
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 15})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept)\nWHERE toLower(o.text) CONTAINS 'accuracy' OR toLower(o.text) CONTAINS 'robustness' OR toLower(o.text) CONTAINS 'cybersecurity'\nRETURN a.number AS article, toLower(o.text) AS text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide specific information about Article 15's requirements."
+    },
+    {
+      "id": "sh-08",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What obligations does Article 26 impose on deployers of high-risk AI systems?",
+      "expected": [
+        26
+      ],
+      "retrieved": [
+        26,
+        25,
+        8,
+        6,
+        27
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26] Deployers must ensure high-risk AI systems are used per instructions, assign human oversight, monitor operations, inform authorities of risks, keep logs, inform workers, comply with registration, conduct data protection impact assessments, and obtain authorization for post-remote biometric identification systems.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the obligations imposed by Article 26 on deployers of high-risk AI systems as described in the context."
+    },
+    {
+      "id": "sh-08",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What obligations does Article 26 impose on deployers of high-risk AI systems?",
+      "expected": [
+        26
+      ],
+      "retrieved": [
+        26,
+        27,
+        25,
+        8,
+        16
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26] Deployers must ensure high-risk AI systems are used per instructions, assign human oversight, monitor operations, inform authorities of risks, keep logs, inform workers, comply with registration, conduct data protection impact assessments, and obtain authorization for post-remote biometric identification systems.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the obligations imposed by Article 26 on deployers of high-risk AI systems as described in the context."
+    },
+    {
+      "id": "sh-08",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What obligations does Article 26 impose on deployers of high-risk AI systems?",
+      "expected": [
+        26
+      ],
+      "retrieved": [
+        26,
+        25,
+        27,
+        6,
+        13
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26] Deployers must ensure high-risk AI systems are used per instructions, assign human oversight, monitor operations, inform authorities of risks, keep logs, inform workers, comply with registration, conduct data protection impact assessments, and obtain authorization for post-remote biometric identification systems.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the obligations imposed by Article 26 on deployers of high-risk AI systems as described in the context."
+    },
+    {
+      "id": "sh-08",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What obligations does Article 26 impose on deployers of high-risk AI systems?",
+      "expected": [
+        26
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 26})-[:DEFINES]->(o:Obligation)-[:HAS_SUBJECT_ROLE]->(r:Role {name: 'deployers'})\nWHERE toLower(o.text) CONTAINS 'high-risk AI systems'\nRETURN a.number AS article, o.text AS text\nORDER BY o.text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making any factual claims."
+    },
+    {
+      "id": "sh-09",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What is the post-market monitoring system required by Article 72?",
+      "expected": [
+        72
+      ],
+      "retrieved": [
+        72,
+        83,
+        79,
+        80,
+        74
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 72] The post-market monitoring system must actively collect, document, and analyze data on the performance of high-risk AI systems, excluding sensitive operational data of law-enforcement authorities. It must be based on a post-market monitoring plan, part of the technical documentation, and may integrate existing systems under Union harmonisation legislation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 72, including the collection and analysis of performance data, exclusion of sensitive operational data, and the integration of existing systems under Union harmonisation legislation."
+    },
+    {
+      "id": "sh-09",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What is the post-market monitoring system required by Article 72?",
+      "expected": [
+        72
+      ],
+      "retrieved": [
+        72,
+        83,
+        17,
+        79,
+        9
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 72] The post-market monitoring system must actively collect, document, and analyze data on the performance of high-risk AI systems, ensuring continuous compliance with regulatory requirements. It must be based on a post-market monitoring plan, which is part of the technical documentation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 72 regarding the post-market monitoring system, including the collection and analysis of performance data and the inclusion of a post-market monitoring plan in the technical documentation."
+    },
+    {
+      "id": "sh-09",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What is the post-market monitoring system required by Article 72?",
+      "expected": [
+        72
+      ],
+      "retrieved": [
+        72,
+        83,
+        79,
+        3,
+        5
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 72] The post-market monitoring system must actively collect, document, and analyze data on the performance of high-risk AI systems, excluding sensitive operational data of law-enforcement authorities. It must be based on a post-market monitoring plan, part of the technical documentation, and may integrate existing systems under Union harmonisation legislation.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 72, including the collection and analysis of performance data, exclusion of sensitive operational data, and the integration of existing systems under Union harmonisation legislation."
+    },
+    {
+      "id": "sh-09",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What is the post-market monitoring system required by Article 72?",
+      "expected": [
+        72
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 72})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'post-market monitoring system'})\nRETURN a.number AS article, o.text AS text\nORDER BY o.text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from providing factual information."
+    },
+    {
+      "id": "sh-10",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "Within what deadlines must providers report a serious incident under Article 73?",
+      "expected": [
+        73
+      ],
+      "retrieved": [
+        73,
+        20,
+        80,
+        26,
+        16
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Providers must report serious incidents within 15 days, unless it involves a widespread infringement or death, in which case it must be reported immediately and within 2 or 10 days, respectively [Art. 73].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the deadlines specified in Article 73 for reporting serious incidents."
+    },
+    {
+      "id": "sh-10",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "Within what deadlines must providers report a serious incident under Article 73?",
+      "expected": [
+        73
+      ],
+      "retrieved": [
+        73,
+        20,
+        55,
+        80,
+        76
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Providers must report serious incidents immediately or within 15 days, except in cases of widespread infringement or death, where reports must be made within 2 or 10 days, respectively [Art. 73].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the deadlines for reporting serious incidents as outlined in Article 73 of the EU AI Act."
+    },
+    {
+      "id": "sh-10",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "Within what deadlines must providers report a serious incident under Article 73?",
+      "expected": [
+        73
+      ],
+      "retrieved": [
+        73,
+        20,
+        80,
+        79,
+        3
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Providers must report serious incidents within 15 days, unless it involves a widespread infringement or death, in which case it must be reported immediately and within 2 or 10 days, respectively [Art. 73].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the deadlines specified in Article 73 for reporting serious incidents."
+    },
+    {
+      "id": "sh-10",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "Within what deadlines must providers report a serious incident under Article 73?",
+      "expected": [
+        73
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 73})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {name: \"serious incident\"})\nWHERE toLower(o.text) CONTAINS 'deadline'\nRETURN a.number AS article, o.text AS text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that it is not found in the provided sources, but it does not address the question."
+    },
+    {
+      "id": "sh-11",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What are the maximum administrative fines for non-compliance with the prohibited AI practices of Article 5?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        100,
+        99,
+        101,
+        79,
+        83
+      ],
+      "recall": 1.0,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 99] Non-compliance with the prohibited AI practices of Article 5 is subject to administrative fines of up to EUR 35,000,000 or 7% of the total worldwide annual turnover for the preceding financial year, whichever is higher.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information provided in Art. 99 of the context."
+    },
+    {
+      "id": "sh-11",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What are the maximum administrative fines for non-compliance with the prohibited AI practices of Article 5?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        100,
+        99,
+        83,
+        5,
+        101
+      ],
+      "recall": 1.0,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 99] Non-compliance with the prohibited AI practices of Article 5 is subject to administrative fines of up to EUR 35,000,000 or 7% of the total worldwide annual turnover for the preceding financial year, whichever is higher.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information provided in Art. 99 of the context."
+    },
+    {
+      "id": "sh-11",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What are the maximum administrative fines for non-compliance with the prohibited AI practices of Article 5?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        79,
+        83,
+        81,
+        5,
+        40
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about the maximum administrative fines."
+    },
+    {
+      "id": "sh-11",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What are the maximum administrative fines for non-compliance with the prohibited AI practices of Article 5?",
+      "expected": [
+        99
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 5})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'prohibited ai practices'})\nWHERE toLower(o.text) CONTAINS 'administrative fines' OR toLower(o.text) CONTAINS 'maximum'\nRETURN a.number AS article, o.text AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "The maximum administrative fines for non-compliance with the prohibited AI practices of Article 5 are up to €30 million or 6% of the total worldwide annual turnover of the preceding financial year, whichever is higher. [Art. 47]",
+      "faithful": 0,
+      "relevant": 0,
+      "judge_reason": "The candidate answer incorrectly states the maximum fine as €30 million and 6%, while the reference answer correctly states €35 million and 7%."
+    },
+    {
+      "id": "sh-12",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What does Article 4 require on AI literacy?",
+      "expected": [
+        4
+      ],
+      "retrieved": [
+        105,
+        107,
+        109,
+        106,
+        112
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about Article 4."
+    },
+    {
+      "id": "sh-12",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What does Article 4 require on AI literacy?",
+      "expected": [
+        4
+      ],
+      "retrieved": [
+        105,
+        4,
+        107,
+        95,
+        109
+      ],
+      "recall": 1.0,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 4] Providers and deployers of AI systems must ensure a sufficient level of AI literacy among their staff and others dealing with AI systems, considering their technical knowledge, experience, education, training, and the context in which the AI systems are used.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements of Article 4 regarding AI literacy as stated in the reference answer."
+    },
+    {
+      "id": "sh-12",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What does Article 4 require on AI literacy?",
+      "expected": [
+        4
+      ],
+      "retrieved": [
+        105,
+        107,
+        109,
+        5,
+        8
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer correctly states that the information is not found in the provided sources, but it does not address the question about Article 4."
+    },
+    {
+      "id": "sh-12",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What does Article 4 require on AI literacy?",
+      "expected": [
+        4
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 4})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'ai literacy'})\nRETURN a.number AS article, o.text AS text\nORDER BY o.text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making any factual claims."
+    },
+    {
+      "id": "sh-13",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "What must a fundamental rights impact assessment under Article 27 contain?",
+      "expected": [
+        27
+      ],
+      "retrieved": [
+        27,
+        86,
+        77,
+        51,
+        5
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 27] A fundamental rights impact assessment must include: (a) a description of the processes, (b) usage period and frequency, (c) affected persons, (d) specific risks, (e) human oversight measures, and (f) risk mitigation measures.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the content of Article 27, including all required elements of the fundamental rights impact assessment."
+    },
+    {
+      "id": "sh-13",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "What must a fundamental rights impact assessment under Article 27 contain?",
+      "expected": [
+        27
+      ],
+      "retrieved": [
+        27,
+        77,
+        86,
+        7,
+        51
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 27] A fundamental rights impact assessment must include: (a) a description of the deployer’s processes, (b) the period and frequency of use, (c) affected categories of persons, (d) specific risks of harm, (e) human oversight measures, and (f) measures for risk materialization.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the content of Article 27, including all required elements of the fundamental rights impact assessment."
+    },
+    {
+      "id": "sh-13",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "What must a fundamental rights impact assessment under Article 27 contain?",
+      "expected": [
+        27
+      ],
+      "retrieved": [
+        27,
+        86,
+        77,
+        6,
+        13
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 27] A fundamental rights impact assessment must include: (a) a description of the deployer’s processes, (b) the period and frequency of use, (c) affected categories of persons, (d) specific risks of harm, (e) human oversight measures, and (f) risk mitigation measures.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the content of Article 27, including all required elements of the fundamental rights impact assessment."
+    },
+    {
+      "id": "sh-13",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "What must a fundamental rights impact assessment under Article 27 contain?",
+      "expected": [
+        27
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 27})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'fundamental rights impact assessment'})\nWITH a.number AS article, o.text AS text\nRETURN article, text\nORDER BY article\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from providing factual claims, thus it is faithful, but it is not relevant as it does not answer the question."
+    },
+    {
+      "id": "sh-14",
+      "type": "single_hop",
+      "strategy": "vector",
+      "question": "When must a high-risk AI system undergo a new conformity assessment under Article 43?",
+      "expected": [
+        43
+      ],
+      "retrieved": [
+        43,
+        34,
+        8,
+        6,
+        80
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "A high-risk AI system must undergo a new conformity assessment under Article 43 in the event of a substantial modification, regardless of whether the modified system is intended to be further distributed or continues to be used by the current deployer. [Art. 43]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information provided in Article 43 regarding when a new conformity assessment is required."
+    },
+    {
+      "id": "sh-14",
+      "type": "single_hop",
+      "strategy": "hybrid",
+      "question": "When must a high-risk AI system undergo a new conformity assessment under Article 43?",
+      "expected": [
+        43
+      ],
+      "retrieved": [
+        43,
+        6,
+        34,
+        8,
+        46
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "A high-risk AI system must undergo a new conformity assessment under [Art. 43] in the event of a substantial modification, regardless of whether the modified system is intended to be further distributed or continues to be used by the current deployer.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly reflects the information in the context regarding when a new conformity assessment is required."
+    },
+    {
+      "id": "sh-14",
+      "type": "single_hop",
+      "strategy": "graphrag",
+      "question": "When must a high-risk AI system undergo a new conformity assessment under Article 43?",
+      "expected": [
+        43
+      ],
+      "retrieved": [
+        43,
+        34,
+        8,
+        9,
+        6
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "A high-risk AI system must undergo a new conformity assessment under Article 43 in the event of a substantial modification, regardless of whether the modified system is intended to be further distributed or continues to be used by the current deployer. [Art. 43]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the information provided in Article 43 regarding when a new conformity assessment is required."
+    },
+    {
+      "id": "sh-14",
+      "type": "single_hop",
+      "strategy": "text2cypher",
+      "question": "When must a high-risk AI system undergo a new conformity assessment under Article 43?",
+      "expected": [
+        43
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 43})-[:DEFINES]->(o:Obligation)\nWHERE toLower(o.text) CONTAINS 'conformity assessment'\nRETURN a.number AS article, o.text AS text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that it is not found in the provided sources, making it faithful, but it is not relevant as it does not address the question."
+    },
+    {
+      "id": "mh-01",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "Our bank provides an AI system for creditworthiness assessment. Which obligations apply to us as provider and where are they defined?",
+      "expected": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "retrieved": [
+        25,
+        55,
+        17,
+        16,
+        50
+      ],
+      "recall": 0.1,
+      "mrr": 0.25,
+      "error": null,
+      "cypher": null,
+      "answer": "As a provider of a high-risk AI system for creditworthiness assessment, you must comply with the obligations under [Art. 16]. These include implementing a quality management system [Art. 17], ensuring conformity assessment, and adhering to any additional obligations specified in [Art. 25] for third-party modifications or reclassifications.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies the obligations under Art. 16 and Art. 17, and mentions Art. 25 for third-party modifications, aligning with the reference answer."
+    },
+    {
+      "id": "mh-01",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "Our bank provides an AI system for creditworthiness assessment. Which obligations apply to us as provider and where are they defined?",
+      "expected": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "retrieved": [
+        25,
+        43,
+        55,
+        3,
+        17
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "As a provider of a high-risk AI system for creditworthiness assessment, you are subject to the obligations under Article 16. These obligations are defined in Article 25, which specifies the conditions under which you are considered a provider, including placing your name or trademark on the system, making substantial modifications, or changing the intended purpose. [Art. 25]",
+      "faithful": 0,
+      "relevant": 0,
+      "judge_reason": "The candidate answer incorrectly states that obligations are defined in Article 25, while the reference answer correctly identifies them in Articles 8 to 15 and Article 16."
+    },
+    {
+      "id": "mh-01",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "Our bank provides an AI system for creditworthiness assessment. Which obligations apply to us as provider and where are they defined?",
+      "expected": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "retrieved": [
+        25,
+        55,
+        17,
+        6,
+        9
+      ],
+      "recall": 0.2,
+      "mrr": 0.25,
+      "error": null,
+      "cypher": null,
+      "answer": "As a provider of a high-risk AI system for creditworthiness assessment, you must comply with the obligations under [Art. 16]. These include implementing a quality management system [Art. 17], ensuring conformity assessment, and adhering to any additional obligations specified in [Art. 25] for third-party modifications or reclassifications.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies the obligations under Art. 16 and Art. 17, and mentions Art. 25 for third-party modifications, aligning with the reference answer."
+    },
+    {
+      "id": "mh-01",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "Our bank provides an AI system for creditworthiness assessment. Which obligations apply to us as provider and where are they defined?",
+      "expected": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "retrieved": [
+        6
+      ],
+      "recall": 0.1,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article)-[:DEFINES]->(o:Obligation)-[:HAS_SUBJECT_ROLE]->(r:Role {normalizedName: 'provider'})\nWHERE toLower(o.text) CONTAINS 'creditworthiness' OR toLower(o.text) CONTAINS 'assessment'\nWITH a, o\nRETURN a.number AS article, o.text AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide any factual claims and thus is considered faithful, but it is not relevant as it does not address the question."
+    },
+    {
+      "id": "mh-02",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "How do Article 9's risk management measures refer to other articles?",
+      "expected": [
+        9,
+        13,
+        72,
+        60
+      ],
+      "retrieved": [
+        9,
+        93,
+        79,
+        82,
+        8
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide specific information about how Article 9's risk management measures refer to other articles."
+    },
+    {
+      "id": "mh-02",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "How do Article 9's risk management measures refer to other articles?",
+      "expected": [
+        9,
+        13,
+        72,
+        60
+      ],
+      "retrieved": [
+        9,
+        93,
+        79,
+        17,
+        82
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide specific information about how Article 9's risk management measures refer to other articles."
+    },
+    {
+      "id": "mh-02",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "How do Article 9's risk management measures refer to other articles?",
+      "expected": [
+        9,
+        13,
+        72,
+        60
+      ],
+      "retrieved": [
+        9,
+        93,
+        79,
+        13,
+        3
+      ],
+      "recall": 0.5,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide specific information about how Article 9's risk management measures refer to other articles."
+    },
+    {
+      "id": "mh-02",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "How do Article 9's risk management measures refer to other articles?",
+      "expected": [
+        9,
+        13,
+        72,
+        60
+      ],
+      "retrieved": [
+        9
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a1:Article {number: 9})-[:REFERENCES]->(a2:Article)\nRETURN a1.number AS article, a2.number AS referencedArticle\nORDER BY a1.number, a2.number\nLIMIT 10",
+      "answer": "Article 9 references Article 13 for its risk management measures. [Art. 9]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies that Article 9 references Article 13 for its risk management measures."
+    },
+    {
+      "id": "mh-03",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "How do record-keeping under Article 12 and post-market monitoring under Article 72 connect?",
+      "expected": [
+        12,
+        72,
+        26
+      ],
+      "retrieved": [
+        72,
+        76,
+        74,
+        75,
+        83
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not address the connection between record-keeping and post-market monitoring."
+    },
+    {
+      "id": "mh-03",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "How do record-keeping under Article 12 and post-market monitoring under Article 72 connect?",
+      "expected": [
+        12,
+        72,
+        26
+      ],
+      "retrieved": [
+        72,
+        76,
+        12,
+        74,
+        17
+      ],
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Record-keeping under Art. 12 facilitates post-market monitoring under Art. 72 by providing relevant data for analyzing the performance and compliance of high-risk AI systems. [Art. 12, Art. 72]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly connects record-keeping under Art. 12 with post-market monitoring under Art. 72 by stating that logging capabilities provide relevant data for analyzing performance and compliance, which aligns with the reference answer."
+    },
+    {
+      "id": "mh-03",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "How do record-keeping under Article 12 and post-market monitoring under Article 72 connect?",
+      "expected": [
+        12,
+        72,
+        26
+      ],
+      "retrieved": [
+        72,
+        76,
+        74,
+        2,
+        9
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not address the connection between record-keeping and post-market monitoring."
+    },
+    {
+      "id": "mh-03",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "How do record-keeping under Article 12 and post-market monitoring under Article 72 connect?",
+      "expected": [
+        12,
+        72,
+        26
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a12:Article {number: 12})-[:DEFINES]->(o12:Obligation)<-[:DEFINES]-(a72:Article {number: 72})\nRETURN a12.number AS article, 'Record-keeping under Article 12 and post-market monitoring under Article 72 are connected through obligations.' AS text\nLIMIT 1",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making any factual claims."
+    },
+    {
+      "id": "mh-04",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "If we are a deployer, which articles impose duties on us and what do they cover?",
+      "expected": [
+        26,
+        27,
+        50
+      ],
+      "retrieved": [
+        26,
+        27,
+        25,
+        86,
+        54
+      ],
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26] Articles 26(1) to 26(10) impose duties on deployers, covering: ensuring high-risk AI systems are used per instructions [Art. 26(1)], assigning human oversight [Art. 26(2)], monitoring operations [Art. 26(5)], maintaining logs [Art. 26(6)], informing workers [Art. 26(7)], complying with registration [Art. 26(8)], conducting data protection impact assessments [Art. 26(9)], and obtaining authorization for post-remote biometric identification [Art. 26(10)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the duties imposed on deployers by Article 26 and aligns with the key points of the reference answer."
+    },
+    {
+      "id": "mh-04",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "If we are a deployer, which articles impose duties on us and what do they cover?",
+      "expected": [
+        26,
+        27,
+        50
+      ],
+      "retrieved": [
+        26,
+        56,
+        27,
+        25,
+        44
+      ],
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26] Articles 26(1) to 26(10) impose duties on deployers, covering: ensuring high-risk AI systems are used per instructions [Art. 26(1)], assigning human oversight [Art. 26(2)], monitoring operations [Art. 26(5)], maintaining logs [Art. 26(6)], informing workers [Art. 26(7)], complying with registration [Art. 26(8)], conducting data protection impact assessments [Art. 26(9)], and obtaining authorization for post-remote biometric identification [Art. 26(10)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the duties imposed on deployers by Article 26 and aligns with the key points of the reference answer."
+    },
+    {
+      "id": "mh-04",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "If we are a deployer, which articles impose duties on us and what do they cover?",
+      "expected": [
+        26,
+        27,
+        50
+      ],
+      "retrieved": [
+        26,
+        27,
+        25,
+        6,
+        13
+      ],
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26] Articles 26(1) to 26(10) impose duties on deployers, covering: ensuring high-risk AI systems are used per instructions [Art. 26(1)], assigning human oversight [Art. 26(2)], monitoring operations [Art. 26(5)], maintaining logs [Art. 26(6)], informing workers [Art. 26(7)], complying with registration [Art. 26(8)], conducting data protection impact assessments [Art. 26(9)], and obtaining authorization for post-remote biometric identification [Art. 26(10)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the duties imposed on deployers by Article 26 and aligns with the key points of the reference answer."
+    },
+    {
+      "id": "mh-04",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "If we are a deployer, which articles impose duties on us and what do they cover?",
+      "expected": [
+        26,
+        27,
+        50
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (r:Role {normalizedName: 'deployer'})<-[:HAS_SUBJECT_ROLE]-(o:Obligation)-[:DEFINES]->(a:Article)\nMATCH (a)<-[:DEFINES]-(o)-[:ADDRESSES]->(c:Concept)\nRETURN DISTINCT a.number AS article, a.text AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "If you are a deployer, the following articles impose duties on you:\n\n- [Art. 6] Requirements for high-risk AI systems.\n- [Art. 10] Conformity assessment procedures.\n- [Art. 17] Obligations for placing on the market and putting into service.\n- [Art. 18] Obligations for providers making high-risk AI systems available to other Union economic operators.\n\nThese articles cover risk management, technical documentation, and compliance with EU AI Act requirements.",
+      "faithful": 0,
+      "relevant": 0,
+      "judge_reason": "The candidate answer incorrectly lists articles and their duties, deviating from the reference answer."
+    },
+    {
+      "id": "mh-05",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "Which articles govern what happens after a serious incident, from logging to reporting?",
+      "expected": [
+        12,
+        26,
+        72,
+        73
+      ],
+      "retrieved": [
+        12,
+        19,
+        21,
+        11,
+        55
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that there is no information found in the provided sources, but it does not address the question about which articles govern what happens after a serious incident."
+    },
+    {
+      "id": "mh-05",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "Which articles govern what happens after a serious incident, from logging to reporting?",
+      "expected": [
+        12,
+        26,
+        72,
+        73
+      ],
+      "retrieved": [
+        12,
+        73,
+        19,
+        87,
+        21
+      ],
+      "recall": 0.5,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 12] governs logging requirements for high-risk AI systems. [Art. 73] governs the reporting of serious incidents, including timelines and procedures. [Art. 19] governs the retention period for logs.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies the articles governing logging, reporting, and retention of logs after a serious incident."
+    },
+    {
+      "id": "mh-05",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "Which articles govern what happens after a serious incident, from logging to reporting?",
+      "expected": [
+        12,
+        26,
+        72,
+        73
+      ],
+      "retrieved": [
+        12,
+        19,
+        21,
+        14,
+        8
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that it cannot be found in the provided sources, but it does not address the question about which articles govern what happens after a serious incident."
+    },
+    {
+      "id": "mh-05",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "Which articles govern what happens after a serious incident, from logging to reporting?",
+      "expected": [
+        12,
+        26,
+        72,
+        73
+      ],
+      "retrieved": [
+        12
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article)-[:DEFINES]->(o:Obligation)\nWHERE toLower(o.text) CONTAINS 'serious incident' OR toLower(o.text) CONTAINS 'logging' OR toLower(o.text) CONTAINS 'reporting'\nRETURN a.number AS article, substring(o.text, 0, 50) AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making any factual claims."
+    },
+    {
+      "id": "mh-06",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "What must a provider do before placing a high-risk AI system on the market and what continues afterwards?",
+      "expected": [
+        11,
+        16,
+        43,
+        72,
+        73
+      ],
+      "retrieved": [
+        16,
+        25,
+        20,
+        80,
+        24
+      ],
+      "recall": 0.2,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 16] Before placing a high-risk AI system on the market, a provider must ensure compliance with requirements, document details, and undergo conformity assessment. After placement, they must maintain documentation, logs, and corrective actions as needed. [Art. 20]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the obligations before and after placing a high-risk AI system on the market as per the provided context."
+    },
+    {
+      "id": "mh-06",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "What must a provider do before placing a high-risk AI system on the market and what continues afterwards?",
+      "expected": [
+        11,
+        16,
+        43,
+        72,
+        73
+      ],
+      "retrieved": [
+        80,
+        16,
+        17,
+        25,
+        6
+      ],
+      "recall": 0.2,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 16] Before placing a high-risk AI system on the market, providers must ensure compliance, document quality management, and undergo conformity assessment. After, they must maintain compliance, provide documentation, and take corrective actions. [Art. 17]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the requirements before and after placing a high-risk AI system on the market as per the provided context."
+    },
+    {
+      "id": "mh-06",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "What must a provider do before placing a high-risk AI system on the market and what continues afterwards?",
+      "expected": [
+        11,
+        16,
+        43,
+        72,
+        73
+      ],
+      "retrieved": [
+        16,
+        25,
+        20,
+        6,
+        17
+      ],
+      "recall": 0.2,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 16] Before placing a high-risk AI system on the market, a provider must ensure compliance with requirements, document details, and undergo conformity assessment. After placement, they must maintain documentation, logs, and corrective actions as needed. [Art. 20]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the obligations before and after placing a high-risk AI system on the market as per the provided context."
+    },
+    {
+      "id": "mh-06",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "What must a provider do before placing a high-risk AI system on the market and what continues afterwards?",
+      "expected": [
+        11,
+        16,
+        43,
+        72,
+        73
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (reg:Regulation {id: 'EU-AI-ACT-2024-1689'})-[:HAS_CHAPTER]->(ch:Chapter)-[:HAS_ARTICLE]->(a:Article)-[:DEFINES]->(o:Obligation)-[:HAS_SUBJECT_ROLE]->(r:Role {name: 'provider'})\nWHERE toLower(o.text) CONTAINS 'high-risk ai system' AND toLower(o.text) CONTAINS 'placing on the market'\nRETURN a.number AS article, o.text AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from providing factual information."
+    },
+    {
+      "id": "mh-07",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "Which articles require information to be provided to affected natural persons or workers?",
+      "expected": [
+        13,
+        26,
+        50
+      ],
+      "retrieved": [
+        50,
+        86,
+        91,
+        21,
+        45
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 50] requires information to be provided to natural persons interacting with AI systems, generating synthetic content, or exposed to emotion recognition/biometric categorisation systems. [Art. 86] requires explanations for decisions based on high-risk AI systems. [Art. 91] involves information requests for compliance assessment.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies the articles that require information to be provided to affected natural persons or workers, aligning with the reference answer."
+    },
+    {
+      "id": "mh-07",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "Which articles require information to be provided to affected natural persons or workers?",
+      "expected": [
+        13,
+        26,
+        50
+      ],
+      "retrieved": [
+        91,
+        50,
+        26,
+        86,
+        2
+      ],
+      "recall": 0.6666666666666666,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 50] requires information to be provided to natural persons about AI interactions, synthetic content, emotion recognition systems, biometric categorisation systems, and deep fakes. Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer is faithful but not relevant as it does not mention Article 13 and Article 26(7) and (11) which are part of the reference answer."
+    },
+    {
+      "id": "mh-07",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "Which articles require information to be provided to affected natural persons or workers?",
+      "expected": [
+        13,
+        26,
+        50
+      ],
+      "retrieved": [
+        50,
+        86,
+        91,
+        53,
+        56
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 50] requires information to be provided to natural persons interacting with AI systems, generating synthetic content, or exposed to emotion recognition/biometric categorisation systems. [Art. 86] requires explanations for decisions based on high-risk AI systems. [Art. 91] involves information requests for compliance assessment.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies the articles that require information to be provided to affected natural persons or workers, aligning with the reference answer."
+    },
+    {
+      "id": "mh-07",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "Which articles require information to be provided to affected natural persons or workers?",
+      "expected": [
+        13,
+        26,
+        50
+      ],
+      "retrieved": [],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": "CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input ''workers'': expected a node label/relationship type name, '$', '%' or '(' (line 1, column 125 (offset: 124))\n\"MATCH (a:Article)-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'natural persons' OR normalizedName: 'workers'})\"\n                                                                                                                             ^} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Unexpected error has occurred. See debug log for details.}",
+      "cypher": "MATCH (a:Article)-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'natural persons' OR normalizedName: 'workers'})\nRETURN a.number AS article, a.text AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question."
+    },
+    {
+      "id": "mh-08",
+      "type": "multi_hop",
+      "strategy": "vector",
+      "question": "How does Article 15 connect accuracy to the information given in the instructions for use?",
+      "expected": [
+        15,
+        13
+      ],
+      "retrieved": [
+        105,
+        107,
+        109,
+        106,
+        103
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about Article 15."
+    },
+    {
+      "id": "mh-08",
+      "type": "multi_hop",
+      "strategy": "hybrid",
+      "question": "How does Article 15 connect accuracy to the information given in the instructions for use?",
+      "expected": [
+        15,
+        13
+      ],
+      "retrieved": [
+        105,
+        15,
+        107,
+        13,
+        109
+      ],
+      "recall": 1.0,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 15] The levels of accuracy and relevant accuracy metrics of high-risk AI systems must be declared in the accompanying instructions for use [Art. 13(3)(ii)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly reflects the content of Article 15 and Article 13(3)(ii) regarding the declaration of accuracy metrics in the instructions for use."
+    },
+    {
+      "id": "mh-08",
+      "type": "multi_hop",
+      "strategy": "graphrag",
+      "question": "How does Article 15 connect accuracy to the information given in the instructions for use?",
+      "expected": [
+        15,
+        13
+      ],
+      "retrieved": [
+        105,
+        107,
+        109,
+        5,
+        8
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about Article 15."
+    },
+    {
+      "id": "mh-08",
+      "type": "multi_hop",
+      "strategy": "text2cypher",
+      "question": "How does Article 15 connect accuracy to the information given in the instructions for use?",
+      "expected": [
+        15,
+        13
+      ],
+      "retrieved": [
+        59,
+        6,
+        57,
+        107,
+        112
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (a1:Article {number: 15})-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'accuracy'})\nWITH o, c\nMATCH (a2:Article)-[:REFERENCES]->(a1)\nRETURN a1.number AS article, o.text AS text\nORDER BY o.text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that it is not found in the provided sources, but it does not address the question or reference answer."
+    },
+    {
+      "id": "ag-01",
+      "type": "aggregation",
+      "strategy": "vector",
+      "question": "Which article defines the most obligations in the extracted obligations graph?",
+      "expected": [
+        9
+      ],
+      "retrieved": [
+        25,
+        55,
+        53,
+        50,
+        111
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer does not provide information about the article defining the most obligations."
+    },
+    {
+      "id": "ag-01",
+      "type": "aggregation",
+      "strategy": "hybrid",
+      "question": "Which article defines the most obligations in the extracted obligations graph?",
+      "expected": [
+        9
+      ],
+      "retrieved": [
+        53,
+        55,
+        50,
+        25,
+        24
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 53] defines the most obligations in the extracted obligations graph, with a total of 7 obligations.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer incorrectly identifies Article 53 as having the most obligations, while the reference answer correctly identifies Article 9."
+    },
+    {
+      "id": "ag-01",
+      "type": "aggregation",
+      "strategy": "graphrag",
+      "question": "Which article defines the most obligations in the extracted obligations graph?",
+      "expected": [
+        9
+      ],
+      "retrieved": [
+        25,
+        55,
+        53,
+        56,
+        78
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer does not provide information about the article defining the most obligations."
+    },
+    {
+      "id": "ag-01",
+      "type": "aggregation",
+      "strategy": "text2cypher",
+      "question": "Which article defines the most obligations in the extracted obligations graph?",
+      "expected": [
+        9
+      ],
+      "retrieved": [
+        9,
+        6,
+        15,
+        14,
+        10
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article)-[:DEFINES]->(o:Obligation)\nRETURN a.number AS article, COUNT(o) AS text\nORDER BY text DESC\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information about the article with the most obligations."
+    },
+    {
+      "id": "ag-02",
+      "type": "aggregation",
+      "strategy": "vector",
+      "question": "How many obligations does Article 10 define in the extracted obligations graph?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        25,
+        55,
+        50,
+        53,
+        54
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information on Article 10 as it is not found in the provided sources."
+    },
+    {
+      "id": "ag-02",
+      "type": "aggregation",
+      "strategy": "hybrid",
+      "question": "How many obligations does Article 10 define in the extracted obligations graph?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        55,
+        53,
+        50,
+        25,
+        24
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not address the question about Article 10."
+    },
+    {
+      "id": "ag-02",
+      "type": "aggregation",
+      "strategy": "graphrag",
+      "question": "How many obligations does Article 10 define in the extracted obligations graph?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        25,
+        55,
+        50,
+        56,
+        6
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information on Article 10 as it is not found in the provided sources."
+    },
+    {
+      "id": "ag-02",
+      "type": "aggregation",
+      "strategy": "text2cypher",
+      "question": "How many obligations does Article 10 define in the extracted obligations graph?",
+      "expected": [
+        10
+      ],
+      "retrieved": [
+        10
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 10})-[:DEFINES]->(o:Obligation)\nRETURN a.number AS article, toString(COUNT(o)) AS text",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide factual information but states an abstention."
+    },
+    {
+      "id": "ag-03",
+      "type": "aggregation",
+      "strategy": "vector",
+      "question": "Which articles in Chapter III, Section 2 set the requirements for high-risk AI systems?",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        6,
+        8,
+        15,
+        9,
+        42
+      ],
+      "recall": 0.375,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 6] and [Art. 8] set the requirements for high-risk AI systems.",
+      "faithful": 0,
+      "relevant": 0,
+      "judge_reason": "The candidate answer incorrectly identifies the articles and omits several articles mentioned in the reference answer."
+    },
+    {
+      "id": "ag-03",
+      "type": "aggregation",
+      "strategy": "hybrid",
+      "question": "Which articles in Chapter III, Section 2 set the requirements for high-risk AI systems?",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        6,
+        71,
+        8,
+        80,
+        15
+      ],
+      "recall": 0.25,
+      "mrr": 0.3333333333333333,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 6]",
+      "faithful": 0,
+      "relevant": 0,
+      "judge_reason": "The candidate answer does not mention any of the articles listed in the reference answer."
+    },
+    {
+      "id": "ag-03",
+      "type": "aggregation",
+      "strategy": "graphrag",
+      "question": "Which articles in Chapter III, Section 2 set the requirements for high-risk AI systems?",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        6,
+        8,
+        15,
+        9,
+        11
+      ],
+      "recall": 0.5,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 6] and [Art. 8] set the requirements for high-risk AI systems.",
+      "faithful": 0,
+      "relevant": 0,
+      "judge_reason": "The candidate answer incorrectly identifies the articles and omits several articles mentioned in the reference answer."
+    },
+    {
+      "id": "ag-03",
+      "type": "aggregation",
+      "strategy": "text2cypher",
+      "question": "Which articles in Chapter III, Section 2 set the requirements for high-risk AI systems?",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        8,
+        9,
+        10,
+        12
+      ],
+      "recall": 0.5,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (r:Regulation {id: 'EU-AI-ACT-2024-1689'})-[:HAS_CHAPTER]->(c:Chapter {number: 'III'})-[:HAS_ARTICLE]->(a:Article {section: 2})-[:DEFINES]->(o:Obligation)\nWHERE toLower(o.text) CONTAINS 'high-risk ai systems'\nRETURN a.number AS article, 'Requirements for high-risk AI systems' AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "The articles in Chapter III, Section 2 that set the requirements for high-risk AI systems are [Art. 8], [Art. 9], [Art. 10], and [Art. 12].",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer lists some but not all of the articles mentioned in the reference answer."
+    },
+    {
+      "id": "ag-04",
+      "type": "aggregation",
+      "strategy": "vector",
+      "question": "Which articles reference Article 6?",
+      "expected": [
+        2,
+        25,
+        27,
+        49,
+        71,
+        80,
+        97,
+        113
+      ],
+      "retrieved": [
+        106,
+        107,
+        105,
+        104,
+        110
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about which articles reference Article 6."
+    },
+    {
+      "id": "ag-04",
+      "type": "aggregation",
+      "strategy": "hybrid",
+      "question": "Which articles reference Article 6?",
+      "expected": [
+        2,
+        25,
+        27,
+        49,
+        71,
+        80,
+        97,
+        113
+      ],
+      "retrieved": [
+        106,
+        98,
+        107,
+        41,
+        105
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that Article 6 is not found in the provided sources, but it does not address the question about which articles reference Article 6."
+    },
+    {
+      "id": "ag-04",
+      "type": "aggregation",
+      "strategy": "graphrag",
+      "question": "Which articles reference Article 6?",
+      "expected": [
+        2,
+        25,
+        27,
+        49,
+        71,
+        80,
+        97,
+        113
+      ],
+      "retrieved": [
+        106,
+        107,
+        105,
+        5,
+        8
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that there is no information about Article 6 in the provided sources."
+    },
+    {
+      "id": "ag-04",
+      "type": "aggregation",
+      "strategy": "text2cypher",
+      "question": "Which articles reference Article 6?",
+      "expected": [
+        2,
+        25,
+        27,
+        49,
+        71,
+        80,
+        97,
+        113
+      ],
+      "retrieved": [
+        2,
+        25,
+        27,
+        49,
+        71
+      ],
+      "recall": 0.625,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a1:Article)-[:REFERENCES]->(a2:Article {number: 6})\nRETURN a1.number AS article, \"References Article 6\" AS text\nORDER BY a1.number\nLIMIT 10",
+      "answer": "Articles 2, 25, 27, 49, and 71 reference Article 6. [Art. 2, 25, 27, 49, 71]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly lists the articles that reference Article 6, matching the key points in the reference answer."
+    },
+    {
+      "id": "ag-05",
+      "type": "aggregation",
+      "strategy": "vector",
+      "question": "Which articles define obligations whose subject role is deployer in the extracted obligations graph?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        25,
+        26,
+        27,
+        54,
+        22
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies Article 26 as defining obligations for deployers, which aligns with the reference answer."
+    },
+    {
+      "id": "ag-05",
+      "type": "aggregation",
+      "strategy": "hybrid",
+      "question": "Which articles define obligations whose subject role is deployer in the extracted obligations graph?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        26,
+        25,
+        50,
+        27,
+        86
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26]",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The candidate answer does not address the question about which articles define obligations for the deployer role."
+    },
+    {
+      "id": "ag-05",
+      "type": "aggregation",
+      "strategy": "graphrag",
+      "question": "Which articles define obligations whose subject role is deployer in the extracted obligations graph?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        25,
+        26,
+        27,
+        6,
+        13
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 26]",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies Article 26 as defining obligations for deployers, which aligns with the reference answer."
+    },
+    {
+      "id": "ag-05",
+      "type": "aggregation",
+      "strategy": "text2cypher",
+      "question": "Which articles define obligations whose subject role is deployer in the extracted obligations graph?",
+      "expected": [
+        14
+      ],
+      "retrieved": [
+        14
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article)-[:DEFINES]->(o:Obligation)-[:HAS_SUBJECT_ROLE]->(r:Role {normalizedName: 'deployer'})\nRETURN a.number AS article, \"Defines obligation with deployer role\" AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "[Art. 14] defines obligations whose subject role is deployer in the extracted obligations graph.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer correctly identifies Article 14 as defining obligations with the deployer role, which aligns with the reference answer."
+    },
+    {
+      "id": "ag-06",
+      "type": "aggregation",
+      "strategy": "vector",
+      "question": "How many obligations are extracted for Article 15 in the extracted obligations graph?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        25,
+        55,
+        53,
+        50,
+        111
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information about Article 15."
+    },
+    {
+      "id": "ag-06",
+      "type": "aggregation",
+      "strategy": "hybrid",
+      "question": "How many obligations are extracted for Article 15 in the extracted obligations graph?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        55,
+        53,
+        50,
+        25,
+        24
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information about Article 15."
+    },
+    {
+      "id": "ag-06",
+      "type": "aggregation",
+      "strategy": "graphrag",
+      "question": "How many obligations are extracted for Article 15 in the extracted obligations graph?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        25,
+        55,
+        53,
+        56,
+        78
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information about Article 15."
+    },
+    {
+      "id": "ag-06",
+      "type": "aggregation",
+      "strategy": "text2cypher",
+      "question": "How many obligations are extracted for Article 15 in the extracted obligations graph?",
+      "expected": [
+        15
+      ],
+      "retrieved": [
+        15
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article {number: 15})-[:DEFINES]->(o:Obligation)\nRETURN a.number AS article, toString(COUNT(o)) AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide factual information but states that the information is not found in the sources."
+    },
+    {
+      "id": "gl-01",
+      "type": "global",
+      "strategy": "vector",
+      "question": "Summarise the main themes of the requirements for high-risk AI systems in Chapter III, Section 2.",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        8,
+        15,
+        6,
+        9,
+        42
+      ],
+      "recall": 0.375,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "High-risk AI systems must achieve accuracy, robustness, and cybersecurity [Art. 15]. They must be resilient against errors, faults, and unauthorized alterations [Art. 15]. Accuracy metrics must be declared [Art. 15]. Systems must be designed to minimize biased outputs [Art. 15]. High-risk systems are defined by their use as safety components or products requiring third-party conformity assessment [Art. 6].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately summarizes the key points from the provided context about the requirements for high-risk AI systems."
+    },
+    {
+      "id": "gl-01",
+      "type": "global",
+      "strategy": "hybrid",
+      "question": "Summarise the main themes of the requirements for high-risk AI systems in Chapter III, Section 2.",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        6,
+        8,
+        80,
+        15,
+        72
+      ],
+      "recall": 0.25,
+      "mrr": 0.5,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide information on the main themes of the requirements for high-risk AI systems."
+    },
+    {
+      "id": "gl-01",
+      "type": "global",
+      "strategy": "graphrag",
+      "question": "Summarise the main themes of the requirements for high-risk AI systems in Chapter III, Section 2.",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        8,
+        15,
+        6,
+        9,
+        11
+      ],
+      "recall": 0.5,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "High-risk AI systems must achieve accuracy, robustness, and cybersecurity [Art. 15]. They must be resilient against errors, faults, and unauthorized alterations [Art. 15]. Accuracy metrics must be declared [Art. 15]. Systems must be designed to minimize biased outputs [Art. 15]. High-risk systems are defined by their use as safety components or products requiring third-party conformity assessment [Art. 6].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately summarizes the key points from the provided context about the requirements for high-risk AI systems."
+    },
+    {
+      "id": "gl-01",
+      "type": "global",
+      "strategy": "text2cypher",
+      "question": "Summarise the main themes of the requirements for high-risk AI systems in Chapter III, Section 2.",
+      "expected": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved": [
+        8,
+        9
+      ],
+      "recall": 0.25,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (r:Regulation {id: 'EU-AI-ACT-2024-1689'})-[:HAS_CHAPTER]->(c:Chapter {number: 'III'})-[:HAS_ARTICLE]->(a:Article {section: 2})\nWITH a\nMATCH (a)-[:DEFINES]->(o:Obligation)\nWHERE toLower(o.text) CONTAINS 'high-risk' OR toLower(o.text) CONTAINS 'requirement'\nRETURN a.number AS article, o.text AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide specific information about the requirements for high-risk AI systems."
+    },
+    {
+      "id": "gl-02",
+      "type": "global",
+      "strategy": "vector",
+      "question": "What is the overall approach of the AI Act to general-purpose AI models?",
+      "expected": [
+        53,
+        55
+      ],
+      "retrieved": [
+        92,
+        75,
+        53,
+        1,
+        89
+      ],
+      "recall": 0.5,
+      "mrr": 0.3333333333333333,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not address the overall approach of the AI Act to general-purpose AI models as described in the reference answer."
+    },
+    {
+      "id": "gl-02",
+      "type": "global",
+      "strategy": "hybrid",
+      "question": "What is the overall approach of the AI Act to general-purpose AI models?",
+      "expected": [
+        53,
+        55
+      ],
+      "retrieved": [
+        53,
+        92,
+        75,
+        55,
+        54
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that it is not found in the provided sources, thus making no factual claims."
+    },
+    {
+      "id": "gl-02",
+      "type": "global",
+      "strategy": "graphrag",
+      "question": "What is the overall approach of the AI Act to general-purpose AI models?",
+      "expected": [
+        53,
+        55
+      ],
+      "retrieved": [
+        92,
+        75,
+        53,
+        78,
+        4
+      ],
+      "recall": 0.5,
+      "mrr": 0.3333333333333333,
+      "error": null,
+      "cypher": null,
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not address the overall approach of the AI Act to general-purpose AI models as described in the reference answer."
+    },
+    {
+      "id": "gl-02",
+      "type": "global",
+      "strategy": "text2cypher",
+      "question": "What is the overall approach of the AI Act to general-purpose AI models?",
+      "expected": [
+        53,
+        55
+      ],
+      "retrieved": [
+        111,
+        112,
+        40,
+        25,
+        41
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (reg:Regulation {id: 'EU-AI-ACT-2024-1689'})-[:HAS_CHAPTER]->(ch:Chapter)-[:HAS_ARTICLE]->(a:Article)\nWHERE toLower(a.text) CONTAINS 'general-purpose ai models'\nRETURN a.number AS article, a.text AS text\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer abstains from making factual claims."
+    },
+    {
+      "id": "gl-03",
+      "type": "global",
+      "strategy": "vector",
+      "question": "Summarise the transparency obligations across the Regulation.",
+      "expected": [
+        13,
+        50,
+        26
+      ],
+      "retrieved": [
+        50,
+        53,
+        55,
+        25,
+        54
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Transparency obligations include informing users of AI interactions [Art. 50(1)], marking AI-generated content [Art. 50(2)], disclosing emotion recognition and biometric categorisation systems [Art. 50(3)], and disclosing deep fakes [Art. 50(4)]. These must be provided clearly and accessibly [Art. 50(5)]. General-purpose AI model providers must maintain technical documentation [Art. 53(1)(a)] and provide necessary information to AI system providers [Art. 53(1)(b)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately summarizes the transparency obligations as outlined in the provided context."
+    },
+    {
+      "id": "gl-03",
+      "type": "global",
+      "strategy": "hybrid",
+      "question": "Summarise the transparency obligations across the Regulation.",
+      "expected": [
+        13,
+        50,
+        26
+      ],
+      "retrieved": [
+        50,
+        53,
+        96,
+        55,
+        13
+      ],
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Transparency obligations include informing users of AI interactions [Art. 50(1)], marking AI-generated content [Art. 50(2)], disclosing emotion recognition and biometric categorisation systems [Art. 50(3)], and disclosing deep fakes [Art. 50(4)]. These must be provided clearly and accessibly [Art. 50(5)]. General-purpose AI model providers must maintain technical documentation [Art. 53(1)(a)] and provide necessary information to AI system providers [Art. 53(1)(b)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately summarizes the transparency obligations as outlined in the provided context."
+    },
+    {
+      "id": "gl-03",
+      "type": "global",
+      "strategy": "graphrag",
+      "question": "Summarise the transparency obligations across the Regulation.",
+      "expected": [
+        13,
+        50,
+        26
+      ],
+      "retrieved": [
+        50,
+        53,
+        55,
+        56,
+        78
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "Transparency obligations include informing users of AI interactions [Art. 50(1)], marking AI-generated content [Art. 50(2)], disclosing emotion recognition and biometric categorisation systems [Art. 50(3)], and disclosing deep fakes [Art. 50(4)]. These must be provided clearly and accessibly [Art. 50(5)]. General-purpose AI model providers must maintain technical documentation [Art. 53(1)(a)] and provide necessary information to AI system providers [Art. 53(1)(b)].",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately summarizes the transparency obligations as outlined in the provided context."
+    },
+    {
+      "id": "gl-03",
+      "type": "global",
+      "strategy": "text2cypher",
+      "question": "Summarise the transparency obligations across the Regulation.",
+      "expected": [
+        13,
+        50,
+        26
+      ],
+      "retrieved": [
+        13
+      ],
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": "MATCH (a:Article)-[:DEFINES]->(o:Obligation)-[:ADDRESSES]->(c:Concept {normalizedName: 'transparency'})\nWITH a.number AS article, o.text AS text\nRETURN article, text\nORDER BY article\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer does not provide a summary of the transparency obligations as required by the question."
+    },
+    {
+      "id": "gl-04",
+      "type": "global",
+      "strategy": "vector",
+      "question": "What does the Regulation say about enforcement and penalties?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        99,
+        87,
+        100,
+        101,
+        69
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 99] The Regulation mandates Member States to establish rules on penalties and enforcement measures for AI Act violations, ensuring they are effective, proportionate, and dissuasive, considering SMEs' interests. Penalties include fines up to EUR 35,000,000 or 7% of annual turnover for severe violations, and up to EUR 15,000,000 or 3% for other violations. SMEs face lower fines. Factors like infringement nature, gravity, and operator's cooperation are considered. [Art. 100] The European Data Protection Supervisor can impose fines on EU institutions and agencies.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the content of the Regulation regarding enforcement and penalties, matching the reference answer on key points."
+    },
+    {
+      "id": "gl-04",
+      "type": "global",
+      "strategy": "hybrid",
+      "question": "What does the Regulation say about enforcement and penalties?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        99,
+        87,
+        112,
+        100,
+        74
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "The Regulation outlines enforcement measures and penalties for infringements [Art. 99]. It mandates Member States to establish rules on penalties, including administrative fines, which must be effective, proportionate, and dissuasive, considering SMEs' interests. Fines vary based on the severity of the infringement, with maximums up to EUR 35,000,000 or 7% of annual turnover for high-risk practices, and up to EUR 15,000,000 or 3% for other violations. For SMEs, fines are capped at the lower of these amounts.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the key points of the context regarding enforcement and penalties."
+    },
+    {
+      "id": "gl-04",
+      "type": "global",
+      "strategy": "graphrag",
+      "question": "What does the Regulation say about enforcement and penalties?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        99,
+        87,
+        100,
+        5,
+        16
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "error": null,
+      "cypher": null,
+      "answer": "[Art. 99] The Regulation mandates Member States to establish rules on penalties and enforcement measures for AI Act violations, ensuring they are effective, proportionate, and dissuasive, considering SMEs' interests. Penalties include fines up to EUR 35,000,000 or 7% of annual turnover for severe violations, and up to EUR 15,000,000 or 3% for other violations. SMEs face lower fines. Factors like infringement nature, gravity, and operator's cooperation are considered. [Art. 100] The European Data Protection Supervisor can impose fines on EU institutions and agencies.",
+      "faithful": 1,
+      "relevant": 1,
+      "judge_reason": "The candidate answer accurately reflects the content of the Regulation regarding enforcement and penalties, matching the reference answer on key points."
+    },
+    {
+      "id": "gl-04",
+      "type": "global",
+      "strategy": "text2cypher",
+      "question": "What does the Regulation say about enforcement and penalties?",
+      "expected": [
+        99
+      ],
+      "retrieved": [
+        14
+      ],
+      "recall": 0.0,
+      "mrr": 0.0,
+      "error": null,
+      "cypher": "MATCH (r:Regulation {id: 'EU-AI-ACT-2024-1689'})-[:HAS_CHAPTER]->(c:Chapter)-[:HAS_ARTICLE]->(a:Article)-[:DEFINES]->(o:Obligation)\nWHERE toLower(o.text) CONTAINS 'enforcement' OR toLower(o.text) CONTAINS 'penalties'\nRETURN a.number AS article, substring(o.text, 0, 50) AS text\nORDER BY a.number\nLIMIT 10",
+      "answer": "Not found in the provided sources.",
+      "faithful": 1,
+      "relevant": 0,
+      "judge_reason": "The answer correctly states that the information is not found in the provided sources, but it does not address the question about enforcement and penalties."
+    }
+  ]
+}

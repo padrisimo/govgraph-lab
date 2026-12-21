@@ -1,0 +1,322 @@
+# Golden set for Phase 3 retrieval evaluation.
+# Every question was written against the ingested EU AI Act text (data/raw/eu_ai_act_2024_1689_en.html).
+# expected_articles = article numbers that a correct retrieval must surface (1-based, as in the graph).
+# Aggregation questions marked "extracted obligations graph" refer to the 48 obligations of Articles 6, 8-15.
+
+- id: sh-01
+  type: single_hop
+  question: "What does Article 14 require regarding human oversight of high-risk AI systems?"
+  expected_articles: [14]
+  reference_answer: >-
+    High-risk AI systems must be designed so that natural persons can effectively oversee them,
+    including with appropriate human-machine interface tools. Oversight must prevent or minimise risks
+    to health, safety or fundamental rights and must let the operator understand the system's
+    limitations, be aware of automation bias, interpret outputs, decide to disregard, override or
+    reverse the output, and intervene or stop the system. For Annex III point 1(a) systems, two
+    natural persons must verify identifications.
+
+- id: sh-02
+  type: single_hop
+  question: "What must high-risk AI systems record automatically under Article 12?"
+  expected_articles: [12]
+  reference_answer: >-
+    They must technically allow automatic recording of events (logs) over their lifetime so as to
+    identify risk situations or substantial modifications, facilitate post-market monitoring under
+    Article 72 and monitor operation under Article 26(5). For Annex III point 1(a) systems, logs must
+    record the period of each use, the reference database checked, the input data that matched, and
+    the identification of persons involved in verifying results.
+
+- id: sh-03
+  type: single_hop
+  question: "Which data governance practices does Article 10 require for training, validation and testing data sets?"
+  expected_articles: [10]
+  reference_answer: >-
+    Practices must cover design choices; data collection processes and origin (and original purpose
+    for personal data); data-preparation operations such as annotation, labelling, cleaning and
+    enrichment; assumptions; assessment of availability, quantity and suitability; examination for
+    possible biases; measures to detect, prevent and mitigate biases; and identification of data gaps.
+    Data sets must be relevant, sufficiently representative, as error-free as possible and complete.
+
+- id: sh-04
+  type: single_hop
+  question: "What does Article 11 require for the technical documentation of a high-risk AI system?"
+  expected_articles: [11]
+  reference_answer: >-
+    Technical documentation must be drawn up before the system is placed on the market or put into
+    service, kept up to date, demonstrate compliance with the Section 2 requirements, and contain at
+    least the elements set out in Annex IV. SMEs may provide it in a simplified form. Where a product
+    is covered by Annex I Section A legislation, a single set of documentation is drawn up.
+
+- id: sh-05
+  type: single_hop
+  question: "Which AI practices are prohibited by Article 5?"
+  expected_articles: [5]
+  reference_answer: >-
+    Prohibited: subliminal, manipulative or deceptive techniques causing significant harm; exploiting
+    vulnerabilities due to age, disability or social/economic situation; social scoring leading to
+    detrimental treatment; criminal risk assessments based solely on profiling; untargeted scraping
+    of facial images; emotion inference in the workplace and education (except medical or safety
+    reasons); biometric categorisation of sensitive attributes; and real-time remote biometric
+    identification in public spaces for law enforcement, subject to strict exceptions.
+
+- id: sh-06
+  type: single_hop
+  question: "What information must the instructions for use give deployers under Article 13?"
+  expected_articles: [13]
+  reference_answer: >-
+    Instructions must be concise, complete, correct, clear and accessible, and include the provider's
+    identity and contact details; the system's characteristics, capabilities and limitations of
+    performance (intended purpose, accuracy metrics, robustness and cybersecurity, foreseeable risks,
+    explainability, performance on specific groups, input data specifications); pre-determined
+    changes; human oversight measures; computational and hardware resources, expected lifetime and
+    maintenance; and mechanisms to collect and interpret logs.
+
+- id: sh-07
+  type: single_hop
+  question: "What does Article 15 require on accuracy, robustness and cybersecurity?"
+  expected_articles: [15]
+  reference_answer: >-
+    High-risk AI systems must achieve an appropriate level of accuracy, robustness and cybersecurity
+    and perform consistently throughout their lifecycle. Accuracy levels and metrics must be declared
+    in the instructions for use. Systems must be resilient to errors and faults, address feedback
+    loops if they continue to learn, and resist unauthorised alteration such as data poisoning,
+    adversarial examples or model evasion.
+
+- id: sh-08
+  type: single_hop
+  question: "What obligations does Article 26 impose on deployers of high-risk AI systems?"
+  expected_articles: [26]
+  reference_answer: >-
+    Deployers must use the system according to the instructions for use, assign human oversight to
+    competent persons, ensure input data is relevant and representative, monitor operation and inform
+    the provider and authorities of risks or serious incidents, keep logs for at least six months,
+    inform workers' representatives and affected workers where relevant, register use by public
+    authorities, use Article 13 information for data protection impact assessments, inform natural
+    persons subject to decisions, and cooperate with competent authorities.
+
+- id: sh-09
+  type: single_hop
+  question: "What is the post-market monitoring system required by Article 72?"
+  expected_articles: [72]
+  reference_answer: >-
+    Providers must establish and document a post-market monitoring system proportionate to the nature
+    and risks of the system. It must actively and systematically collect, document and analyse
+    performance data throughout the system's lifetime to evaluate continuous compliance with
+    Chapter III Section 2. It must be based on a post-market monitoring plan that forms part of the
+    technical documentation.
+
+- id: sh-10
+  type: single_hop
+  question: "Within what deadlines must providers report a serious incident under Article 73?"
+  expected_articles: [73]
+  reference_answer: >-
+    In general not later than 15 days after the provider or deployer becomes aware of the serious
+    incident, once a causal link is established or reasonably likely. For widespread infringements
+    or serious incidents under Article 3(49)(b): immediately and not later than 2 days. In the event
+    of death: immediately and not later than 10 days after becoming aware.
+
+- id: sh-11
+  type: single_hop
+  question: "What are the maximum administrative fines for non-compliance with the prohibited AI practices of Article 5?"
+  expected_articles: [99]
+  reference_answer: >-
+    Up to EUR 35 000 000 or, for an undertaking, up to 7% of its total worldwide annual turnover for
+    the preceding financial year, whichever is higher.
+
+- id: sh-12
+  type: single_hop
+  question: "What does Article 4 require on AI literacy?"
+  expected_articles: [4]
+  reference_answer: >-
+    Providers and deployers of AI systems must take measures to ensure, to their best extent, a
+    sufficient level of AI literacy of their staff and other persons dealing with the operation and
+    use of AI systems on their behalf, taking into account their technical knowledge, experience,
+    education and training, the context of use, and the persons or groups concerned.
+
+- id: sh-13
+  type: single_hop
+  question: "What must a fundamental rights impact assessment under Article 27 contain?"
+  expected_articles: [27]
+  reference_answer: >-
+    It must describe the deployer's processes in which the system will be used, the period and
+    frequency of use, the categories of natural persons and groups likely to be affected, the
+    specific risks of harm to them (taking into account Article 13 information), the implementation
+    of human oversight measures, and the measures to take if risks materialise, including internal
+    governance and complaint mechanisms. The deployer notifies the market surveillance authority of
+    the results.
+
+- id: sh-14
+  type: single_hop
+  question: "When must a high-risk AI system undergo a new conformity assessment under Article 43?"
+  expected_articles: [43]
+  reference_answer: >-
+    A system already subject to conformity assessment must undergo a new assessment in the event of
+    a substantial modification. Changes pre-determined by the provider at the moment of the initial
+    conformity assessment and documented for systems that continue to learn do not constitute a
+    substantial modification.
+
+- id: mh-01
+  type: multi_hop
+  question: "Our bank provides an AI system for creditworthiness assessment. Which obligations apply to us as provider and where are they defined?"
+  expected_articles: [6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  reference_answer: >-
+    Creditworthiness assessment is an Annex III use case, so under Article 6(2) the system is
+    high-risk. As provider we must comply with the requirements of Articles 8 to 15 (risk management
+    Article 9, data governance Article 10, technical documentation Article 11, record-keeping
+    Article 12, transparency Article 13, human oversight Article 14, accuracy, robustness and
+    cybersecurity Article 15) and with the provider obligations of Article 16 (conformity
+    assessment, CE marking, registration, quality management system).
+
+- id: mh-02
+  type: multi_hop
+  question: "How do Article 9's risk management measures refer to other articles?"
+  expected_articles: [9, 13, 72, 60]
+  reference_answer: >-
+    Article 9 requires a continuous risk management system whose evaluation considers data from the
+    post-market monitoring system referred to in Article 72. Risk management measures include the
+    provision of information required under Article 13 and, where appropriate, training to deployers.
+    Testing procedures may include testing in real-world conditions in accordance with Article 60.
+
+- id: mh-03
+  type: multi_hop
+  question: "How do record-keeping under Article 12 and post-market monitoring under Article 72 connect?"
+  expected_articles: [12, 72, 26]
+  reference_answer: >-
+    Article 12 requires logging capabilities that enable recording of events relevant for
+    facilitating the post-market monitoring referred to in Article 72 and for monitoring the
+    operation of high-risk AI systems referred to in Article 26(5). Article 72 then requires
+    providers to collect, document and analyse performance data over the system's lifetime to
+    evaluate continuous compliance.
+
+- id: mh-04
+  type: multi_hop
+  question: "If we are a deployer, which articles impose duties on us and what do they cover?"
+  expected_articles: [26, 27, 50]
+  reference_answer: >-
+    Article 26 sets deployer obligations for high-risk systems (use per instructions, human
+    oversight, input data quality, monitoring, log retention, worker information, registration,
+    informing natural persons). Article 27 requires a fundamental rights impact assessment for
+    certain deployers. Article 50 requires deployers of emotion recognition or biometric
+    categorisation systems to inform exposed persons and deployers of deep fakes to disclose
+    synthetic content.
+
+- id: mh-05
+  type: multi_hop
+  question: "Which articles govern what happens after a serious incident, from logging to reporting?"
+  expected_articles: [12, 26, 72, 73]
+  reference_answer: >-
+    Article 12 requires logs over the system's lifetime; Article 26(5) requires deployers to monitor
+    operation and immediately inform the provider and authorities of serious incidents; Article 72
+    requires post-market monitoring; Article 73 requires providers to report serious incidents to
+    market surveillance authorities (15 days, 2 days for widespread infringements, 10 days for
+    death) and to investigate.
+
+- id: mh-06
+  type: multi_hop
+  question: "What must a provider do before placing a high-risk AI system on the market and what continues afterwards?"
+  expected_articles: [11, 16, 43, 72, 73]
+  reference_answer: >-
+    Before placing it on the market: technical documentation (Article 11), conformity assessment
+    (Article 16(f) and Article 43), EU declaration of conformity, CE marking and registration under
+    Article 16. Afterwards: post-market monitoring (Article 72), reporting of serious incidents
+    (Article 73), and corrective actions where needed.
+
+- id: mh-07
+  type: multi_hop
+  question: "Which articles require information to be provided to affected natural persons or workers?"
+  expected_articles: [13, 26, 50]
+  reference_answer: >-
+    Article 13 requires instructions for use with information for deployers; Article 26(7) requires
+    employers to inform workers' representatives and affected workers before using a high-risk
+    system at the workplace, and Article 26(11) requires informing natural persons subject to
+    decisions; Article 50 requires informing persons interacting with AI systems, persons exposed to
+    emotion recognition or biometric categorisation, and disclosure of deep fakes.
+
+- id: mh-08
+  type: multi_hop
+  question: "How does Article 15 connect accuracy to the information given in the instructions for use?"
+  expected_articles: [15, 13]
+  reference_answer: >-
+    Article 15(3) requires the levels of accuracy and the relevant accuracy metrics to be declared in
+    the instructions for use. Article 13(3)(b)(ii) requires those instructions to state the level of
+    accuracy, including metrics, robustness and cybersecurity against which the system was tested
+    and validated, and any known or foreseeable circumstances that may affect that level.
+
+- id: ag-01
+  type: aggregation
+  question: "Which article defines the most obligations in the extracted obligations graph?"
+  expected_articles: [9]
+  reference_answer: "Article 9 defines the most obligations (11)."
+
+- id: ag-02
+  type: aggregation
+  question: "How many obligations does Article 10 define in the extracted obligations graph?"
+  expected_articles: [10]
+  reference_answer: "Article 10 defines 4 obligations."
+
+- id: ag-03
+  type: aggregation
+  question: "Which articles in Chapter III, Section 2 set the requirements for high-risk AI systems?"
+  expected_articles: [8, 9, 10, 11, 12, 13, 14, 15]
+  reference_answer: "Articles 8 to 15: compliance (8), risk management (9), data governance (10), technical documentation (11), record-keeping (12), transparency (13), human oversight (14), accuracy/robustness/cybersecurity (15)."
+
+- id: ag-04
+  type: aggregation
+  question: "Which articles reference Article 6?"
+  expected_articles: [2, 25, 27, 49, 71, 80, 97, 113]
+  reference_answer: "Articles 2, 25, 27, 49, 71, 80, 97 and 113 contain REFERENCES edges to Article 6 in the parsed graph."
+
+- id: ag-05
+  type: aggregation
+  question: "Which articles define obligations whose subject role is deployer in the extracted obligations graph?"
+  expected_articles: [14]
+  reference_answer: "Only Article 14 (human oversight), among the extracted Articles 6 and 8-15, has an obligation labelled with the deployer role."
+
+- id: ag-06
+  type: aggregation
+  question: "How many obligations are extracted for Article 15 in the extracted obligations graph?"
+  expected_articles: [15]
+  reference_answer: "Article 15 has 8 extracted obligations."
+
+- id: gl-01
+  type: global
+  question: "Summarise the main themes of the requirements for high-risk AI systems in Chapter III, Section 2."
+  expected_articles: [8, 9, 10, 11, 12, 13, 14, 15]
+  reference_answer: >-
+    Compliance with the Section requirements (Article 8), risk management system (Article 9), data
+    and data governance (Article 10), technical documentation (Article 11), record-keeping and
+    logging (Article 12), transparency and instructions for use (Article 13), human oversight
+    (Article 14), and accuracy, robustness and cybersecurity (Article 15).
+
+- id: gl-02
+  type: global
+  question: "What is the overall approach of the AI Act to general-purpose AI models?"
+  expected_articles: [53, 55]
+  reference_answer: >-
+    Article 53 imposes obligations on providers of general-purpose AI models: technical
+    documentation, information and documentation for downstream providers, a copyright compliance
+    policy, and a public summary of training content (with a narrow open-source exception).
+    Article 55 adds obligations for models with systemic risk: model evaluation and adversarial
+    testing, assessing and mitigating systemic risks, reporting serious incidents, and cybersecurity.
+
+- id: gl-03
+  type: global
+  question: "Summarise the transparency obligations across the Regulation."
+  expected_articles: [13, 50, 26]
+  reference_answer: >-
+    Article 13 requires transparency and instructions for use for high-risk AI systems so deployers
+    can interpret outputs; Article 50 requires informing natural persons interacting with AI systems,
+    machine-readable marking of synthetic content, informing persons exposed to emotion recognition
+    or biometric categorisation, and disclosure of deep fakes; Article 26(11) requires deployers to
+    inform natural persons subject to high-risk AI decisions.
+
+- id: gl-04
+  type: global
+  question: "What does the Regulation say about enforcement and penalties?"
+  expected_articles: [99]
+  reference_answer: >-
+    Member States lay down rules on penalties and enforcement measures. Administrative fines: up to
+    EUR 35 000 000 or 7% of worldwide annual turnover for prohibited practices (Article 5); up to
+    EUR 15 000 000 or 3% for other operator and notified body obligations (including Articles 16, 22
+    to 24, 26, 31 to 34 and 50); up to EUR 7 500 000 or 1% for misleading information; SMEs pay the
+    lower amount.
