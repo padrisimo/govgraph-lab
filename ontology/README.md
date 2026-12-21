@@ -26,7 +26,7 @@ Ontology vs schema vs taxonomy:
 | `gov:Role` | `:Role` | `normalizedName` unique | loaded (Phase 2) |
 | `gov:Concept` | `:Concept` | `normalizedName` unique | loaded (Phase 2) |
 | `gov:RiskCategory` | `:RiskCategory` | `name` unique | reserved (Phase 6+) |
-| `gov:Evidence` | `:Evidence` | `id` unique | reserved (Phase 6) |
+| `gov:Evidence` | `:Evidence` | `id` unique | loaded (Phase 6) |
 | `gov:Control` | `:Control` | `id` unique | reserved |
 | `gov:AISystem`, `gov:ModelVersion`, `gov:Dataset`, `gov:Column`, `gov:Feature`, `gov:FeatureView` | same name | `id`/`name` unique | loaded (Phase 5) |
 | `gov:Team` | `:Team` | `id` unique | loaded (Phase 5) |
@@ -50,7 +50,7 @@ Ontology vs schema vs taxonomy:
 | `gov:versionOf`, `gov:trainedOn`, `gov:usesFeature` | `:VERSION_OF`, `:TRAINED_ON`, `:USES_FEATURE` | operational | loaded (Phase 5) |
 | `gov:containsFeature` | `:CONTAINS` | `(FeatureView)->(Feature)` | loaded (Phase 5) |
 | `gov:derivedFrom`, `gov:inDataset`, `gov:ownedBy`, `gov:classifiedDataAs` | `:DERIVED_FROM`, `:IN`, `:OWNED_BY`, `:CLASSIFIED_AS` | lineage | loaded (Phase 5) |
-| `gov:satisfies`, `gov:about` | `:SATISFIES`, `:ABOUT` | `(Evidence)->...` | reserved (Phase 6) |
+| `gov:satisfies`, `gov:about` | `:SATISFIES`, `:ABOUT` | `(Evidence)->...` | loaded (Phase 6) |
 | `gov:madeBy`, `gov:reviewedBy` | `:MADE_BY`, `:REVIEWED_BY` | `(Decision)->...` | reserved (Phase 7) |
 
 ## Datatype properties

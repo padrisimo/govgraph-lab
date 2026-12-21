@@ -1,0 +1,72 @@
+{
+  "model_version": "govgraph_credit_scoring:v1",
+  "importance": [
+    {
+      "feature": "checking_account",
+      "mean_abs_shap": 0.6431593669140803
+    },
+    {
+      "feature": "purpose",
+      "mean_abs_shap": 0.3586865421980964
+    },
+    {
+      "feature": "savings_account",
+      "mean_abs_shap": 0.3516719579765827
+    },
+    {
+      "feature": "credit_history",
+      "mean_abs_shap": 0.3505537547163729
+    },
+    {
+      "feature": "credit_amount",
+      "mean_abs_shap": 0.3257487564502521
+    },
+    {
+      "feature": "installment_rate",
+      "mean_abs_shap": 0.3254189933848739
+    },
+    {
+      "feature": "personal_status_sex",
+      "mean_abs_shap": 0.2945109945953151
+    },
+    {
+      "feature": "duration_months",
+      "mean_abs_shap": 0.2609306024005169
+    },
+    {
+      "feature": "property",
+      "mean_abs_shap": 0.23763831926132328
+    },
+    {
+      "feature": "other_installment_plans",
+      "mean_abs_shap": 0.21570993340405717
+    }
+  ],
+  "local_example": {
+    "applicant_id": "A-0002",
+    "decline_probability": 0.738102313291529,
+    "reason_codes": [
+      {
+        "feature": "duration_months",
+        "label": "Credit duration (months)",
+        "value": "48",
+        "contribution": 0.7094099962669456,
+        "text": "Credit duration (months) = 48 (+0.71 toward decline)"
+      },
+      {
+        "feature": "personal_status_sex",
+        "label": "Personal status / sex code",
+        "value": "A92",
+        "contribution": 0.3731544187058217,
+        "text": "Personal status / sex code = A92 (+0.37 toward decline)"
+      },
+      {
+        "feature": "credit_amount",
+        "label": "Credit amount (DM)",
+        "value": "5951",
+        "contribution": 0.33838108531469563,
+        "text": "Credit amount (DM) = 5951 (+0.34 toward decline)"
+      }
+    ]
+  }
+}

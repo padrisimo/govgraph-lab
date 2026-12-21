@@ -1,0 +1,72 @@
+{
+  "model_version": "govgraph_credit_scoring:v2",
+  "importance": [
+    {
+      "feature": "checking_account",
+      "mean_abs_shap": 0.6395320061916592
+    },
+    {
+      "feature": "credit_history",
+      "mean_abs_shap": 0.37083633502425856
+    },
+    {
+      "feature": "purpose",
+      "mean_abs_shap": 0.3535645468021553
+    },
+    {
+      "feature": "savings_account",
+      "mean_abs_shap": 0.35297267907827246
+    },
+    {
+      "feature": "duration_months",
+      "mean_abs_shap": 0.2982852017721286
+    },
+    {
+      "feature": "installment_rate",
+      "mean_abs_shap": 0.2878348099727892
+    },
+    {
+      "feature": "credit_amount",
+      "mean_abs_shap": 0.2696105475773512
+    },
+    {
+      "feature": "employment_since",
+      "mean_abs_shap": 0.23472323989980787
+    },
+    {
+      "feature": "other_installment_plans",
+      "mean_abs_shap": 0.20608078973399827
+    },
+    {
+      "feature": "property",
+      "mean_abs_shap": 0.20347902071014226
+    }
+  ],
+  "local_example": {
+    "applicant_id": "A-0002",
+    "decline_probability": 0.6995041843031777,
+    "reason_codes": [
+      {
+        "feature": "duration_months",
+        "label": "Credit duration (months)",
+        "value": "48",
+        "contribution": 0.8109685177932646,
+        "text": "Credit duration (months) = 48 (+0.81 toward decline)"
+      },
+      {
+        "feature": "checking_account",
+        "label": "Checking account status",
+        "value": "A12",
+        "contribution": 0.36764819834074064,
+        "text": "Checking account status = A12 (+0.37 toward decline)"
+      },
+      {
+        "feature": "credit_amount",
+        "label": "Credit amount (DM)",
+        "value": "5951",
+        "contribution": 0.2800658725321832,
+        "text": "Credit amount (DM) = 5951 (+0.28 toward decline)"
+      }
+    ]
+  }
+}

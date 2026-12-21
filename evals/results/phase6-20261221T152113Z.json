@@ -1,0 +1,474 @@
+{
+  "meta": {
+    "timestamp": "20261221T152113Z",
+    "git_sha": "439d5f6-dirty"
+  },
+  "config": {
+    "model_name": "govgraph_credit_scoring",
+    "seed": 42,
+    "test_size": 0.2,
+    "threshold": 0.5,
+    "positive_class": "declined (defaulted=1)",
+    "sensitive_attributes": [
+      "age_bucket",
+      "sex"
+    ],
+    "protected_attributes": [
+      "age",
+      "personal_status_sex",
+      "foreign_worker"
+    ],
+    "mlflow_tracking_uri": "sqlite:////Users/adrian/Documents/Projects/govgraph-lab/mlflow.db"
+  },
+  "versions": [
+    {
+      "id": "govgraph_credit_scoring:v1",
+      "name": "govgraph_credit_scoring",
+      "version": 1,
+      "run_id": "037efdb4122946f49c0a9a51039fa012",
+      "variant": "baseline",
+      "model_type": "LogisticRegression",
+      "registered_at": "2026-12-21T14:26:56.898000+00:00",
+      "run_git_sha": "747a4f3-dirty",
+      "feature_service": "credit_scoring_v1",
+      "features": [
+        "application_features.checking_account",
+        "application_features.duration_months",
+        "application_features.credit_history",
+        "application_features.purpose",
+        "application_features.credit_amount",
+        "application_features.savings_account",
+        "application_features.employment_since",
+        "application_features.installment_rate",
+        "application_features.personal_status_sex",
+        "application_features.other_debtors",
+        "application_features.residence_since",
+        "application_features.property",
+        "application_features.age",
+        "application_features.other_installment_plans",
+        "application_features.housing",
+        "application_features.existing_credits",
+        "application_features.job",
+        "application_features.num_dependents",
+        "application_features.telephone",
+        "application_features.foreign_worker",
+        "behaviour_features.balance",
+        "behaviour_features.num_transactions",
+        "behaviour_features.days_past_due",
+        "behaviour_features.credit_utilization"
+      ],
+      "metrics": {
+        "accuracy": 0.745,
+        "roc_auc": 0.8061904761904762,
+        "precision": 0.5542168674698795,
+        "recall": 0.7666666666666667
+      },
+      "fairness": {
+        "age_bucket": {
+          "groups": [
+            {
+              "group": "30-49",
+              "count": 89,
+              "selection_rate": 0.3258426966292135,
+              "true_positive_rate": 0.8,
+              "false_positive_rate": 0.18840579710144928
+            },
+            {
+              "group": "50+",
+              "count": 32,
+              "selection_rate": 0.375,
+              "true_positive_rate": 0.6666666666666666,
+              "false_positive_rate": 0.3076923076923077
+            },
+            {
+              "group": "<30",
+              "count": 79,
+              "selection_rate": 0.5316455696202531,
+              "true_positive_rate": 0.7647058823529411,
+              "false_positive_rate": 0.35555555555555557
+            }
+          ],
+          "demographic_parity_difference": 0.2058028729910396,
+          "equalized_odds_difference": 0.1671497584541063
+        },
+        "sex": {
+          "groups": [
+            {
+              "group": "female",
+              "count": 61,
+              "selection_rate": 0.47540983606557374,
+              "true_positive_rate": 0.85,
+              "false_positive_rate": 0.2926829268292683
+            },
+            {
+              "group": "male",
+              "count": 139,
+              "selection_rate": 0.38848920863309355,
+              "true_positive_rate": 0.725,
+              "false_positive_rate": 0.25252525252525254
+            }
+          ],
+          "demographic_parity_difference": 0.08692062743248019,
+          "equalized_odds_difference": 0.125
+        }
+      },
+      "importance": [
+        {
+          "feature": "checking_account",
+          "mean_abs_shap": 0.6431593669140803
+        },
+        {
+          "feature": "purpose",
+          "mean_abs_shap": 0.3586865421980964
+        },
+        {
+          "feature": "savings_account",
+          "mean_abs_shap": 0.3516719579765827
+        },
+        {
+          "feature": "credit_history",
+          "mean_abs_shap": 0.3505537547163729
+        },
+        {
+          "feature": "credit_amount",
+          "mean_abs_shap": 0.3257487564502521
+        },
+        {
+          "feature": "installment_rate",
+          "mean_abs_shap": 0.3254189933848739
+        },
+        {
+          "feature": "personal_status_sex",
+          "mean_abs_shap": 0.2945109945953151
+        },
+        {
+          "feature": "duration_months",
+          "mean_abs_shap": 0.2609306024005169
+        },
+        {
+          "feature": "property",
+          "mean_abs_shap": 0.23763831926132328
+        },
+        {
+          "feature": "other_installment_plans",
+          "mean_abs_shap": 0.21570993340405717
+        }
+      ],
+      "local_example": {
+        "applicant_id": "A-0002",
+        "decline_probability": 0.738102313291529,
+        "reason_codes": [
+          {
+            "feature": "duration_months",
+            "label": "Credit duration (months)",
+            "value": "48",
+            "contribution": 0.7094099962669456,
+            "text": "Credit duration (months) = 48 (+0.71 toward decline)"
+          },
+          {
+            "feature": "personal_status_sex",
+            "label": "Personal status / sex code",
+            "value": "A92",
+            "contribution": 0.3731544187058217,
+            "text": "Personal status / sex code = A92 (+0.37 toward decline)"
+          },
+          {
+            "feature": "credit_amount",
+            "label": "Credit amount (DM)",
+            "value": "5951",
+            "contribution": 0.33838108531469563,
+            "text": "Credit amount (DM) = 5951 (+0.34 toward decline)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "govgraph_credit_scoring:v2",
+      "name": "govgraph_credit_scoring",
+      "version": 2,
+      "run_id": "ac9d2fcaee384c7badabed2562a10f5d",
+      "variant": "unawareness",
+      "model_type": "LogisticRegression",
+      "registered_at": "2026-12-21T15:19:05.247000+00:00",
+      "run_git_sha": "439d5f6-dirty",
+      "feature_service": "credit_scoring_v1",
+      "features": [
+        "application_features.checking_account",
+        "application_features.duration_months",
+        "application_features.credit_history",
+        "application_features.purpose",
+        "application_features.credit_amount",
+        "application_features.savings_account",
+        "application_features.employment_since",
+        "application_features.installment_rate",
+        "application_features.other_debtors",
+        "application_features.residence_since",
+        "application_features.property",
+        "application_features.other_installment_plans",
+        "application_features.housing",
+        "application_features.existing_credits",
+        "application_features.job",
+        "application_features.num_dependents",
+        "application_features.telephone",
+        "behaviour_features.balance",
+        "behaviour_features.num_transactions",
+        "behaviour_features.days_past_due",
+        "behaviour_features.credit_utilization"
+      ],
+      "metrics": {
+        "accuracy": 0.74,
+        "roc_auc": 0.7999999999999999,
+        "precision": 0.5454545454545454,
+        "recall": 0.8
+      },
+      "fairness": {
+        "age_bucket": {
+          "groups": [
+            {
+              "group": "30-49",
+              "count": 89,
+              "selection_rate": 0.3707865168539326,
+              "true_positive_rate": 0.85,
+              "false_positive_rate": 0.2318840579710145
+            },
+            {
+              "group": "50+",
+              "count": 32,
+              "selection_rate": 0.375,
+              "true_positive_rate": 0.6666666666666666,
+              "false_positive_rate": 0.3076923076923077
+            },
+            {
+              "group": "<30",
+              "count": 79,
+              "selection_rate": 0.5443037974683544,
+              "true_positive_rate": 0.7941176470588235,
+              "false_positive_rate": 0.35555555555555557
+            }
+          ],
+          "demographic_parity_difference": 0.17351728061442184,
+          "equalized_odds_difference": 0.18333333333333335
+        },
+        "sex": {
+          "groups": [
+            {
+              "group": "female",
+              "count": 61,
+              "selection_rate": 0.47540983606557374,
+              "true_positive_rate": 0.85,
+              "false_positive_rate": 0.2926829268292683
+            },
+            {
+              "group": "male",
+              "count": 139,
+              "selection_rate": 0.4244604316546763,
+              "true_positive_rate": 0.775,
+              "false_positive_rate": 0.2828282828282828
+            }
+          ],
+          "demographic_parity_difference": 0.05094940441089746,
+          "equalized_odds_difference": 0.07499999999999996
+        }
+      },
+      "importance": [
+        {
+          "feature": "checking_account",
+          "mean_abs_shap": 0.6395320061916592
+        },
+        {
+          "feature": "credit_history",
+          "mean_abs_shap": 0.37083633502425856
+        },
+        {
+          "feature": "purpose",
+          "mean_abs_shap": 0.3535645468021553
+        },
+        {
+          "feature": "savings_account",
+          "mean_abs_shap": 0.35297267907827246
+        },
+        {
+          "feature": "duration_months",
+          "mean_abs_shap": 0.2982852017721286
+        },
+        {
+          "feature": "installment_rate",
+          "mean_abs_shap": 0.2878348099727892
+        },
+        {
+          "feature": "credit_amount",
+          "mean_abs_shap": 0.2696105475773512
+        },
+        {
+          "feature": "employment_since",
+          "mean_abs_shap": 0.23472323989980787
+        },
+        {
+          "feature": "other_installment_plans",
+          "mean_abs_shap": 0.20608078973399827
+        },
+        {
+          "feature": "property",
+          "mean_abs_shap": 0.20347902071014226
+        }
+      ],
+      "local_example": {
+        "applicant_id": "A-0002",
+        "decline_probability": 0.6995041843031777,
+        "reason_codes": [
+          {
+            "feature": "duration_months",
+            "label": "Credit duration (months)",
+            "value": "48",
+            "contribution": 0.8109685177932646,
+            "text": "Credit duration (months) = 48 (+0.81 toward decline)"
+          },
+          {
+            "feature": "checking_account",
+            "label": "Checking account status",
+            "value": "A12",
+            "contribution": 0.36764819834074064,
+            "text": "Checking account status = A12 (+0.37 toward decline)"
+          },
+          {
+            "feature": "credit_amount",
+            "label": "Credit amount (DM)",
+            "value": "5951",
+            "contribution": 0.2800658725321832,
+            "text": "Credit amount (DM) = 5951 (+0.28 toward decline)"
+          }
+        ]
+      }
+    }
+  ],
+  "mitigation": {
+    "variant": "mitigated_threshold_optimizer",
+    "method": "fairlearn.postprocessing.ThresholdOptimizer",
+    "constraints": "equalized_odds",
+    "objective": "balanced_accuracy_score",
+    "sensitive_attribute": "sex",
+    "metrics": {
+      "accuracy": 0.735,
+      "balanced_accuracy": 0.7535714285714286,
+      "precision": 0.5393258426966292,
+      "recall": 0.8
+    },
+    "fairness": {
+      "age_bucket": {
+        "groups": [
+          {
+            "group": "30-49",
+            "count": 89,
+            "selection_rate": 0.3707865168539326,
+            "true_positive_rate": 0.85,
+            "false_positive_rate": 0.2318840579710145
+          },
+          {
+            "group": "50+",
+            "count": 32,
+            "selection_rate": 0.375,
+            "true_positive_rate": 0.6666666666666666,
+            "false_positive_rate": 0.3076923076923077
+          },
+          {
+            "group": "<30",
+            "count": 79,
+            "selection_rate": 0.5569620253164557,
+            "true_positive_rate": 0.7941176470588235,
+            "false_positive_rate": 0.37777777777777777
+          }
+        ],
+        "demographic_parity_difference": 0.18617550846252306,
+        "equalized_odds_difference": 0.18333333333333335
+      },
+      "sex": {
+        "groups": [
+          {
+            "group": "female",
+            "count": 61,
+            "selection_rate": 0.4426229508196721,
+            "true_positive_rate": 0.85,
+            "false_positive_rate": 0.24390243902439024
+          },
+          {
+            "group": "male",
+            "count": 139,
+            "selection_rate": 0.4460431654676259,
+            "true_positive_rate": 0.775,
+            "false_positive_rate": 0.31313131313131315
+          }
+        ],
+        "demographic_parity_difference": 0.0034202146479537787,
+        "equalized_odds_difference": 0.07499999999999996
+      }
+    },
+    "accuracy_cost_vs_baseline": -0.010000000000000009
+  },
+  "evidence": {
+    "evidence": {
+      "evidence": 6,
+      "about_model_versions": 6,
+      "satisfies_obligations": 56
+    },
+    "gap": {
+      "obligations_with_evidence": 14,
+      "obligations_without_evidence": 34,
+      "by_article": [
+        {
+          "article": 6,
+          "obligations": 9,
+          "with_evidence": 0,
+          "without_evidence": 9
+        },
+        {
+          "article": 8,
+          "obligations": 2,
+          "with_evidence": 0,
+          "without_evidence": 2
+        },
+        {
+          "article": 9,
+          "obligations": 11,
+          "with_evidence": 0,
+          "without_evidence": 11
+        },
+        {
+          "article": 10,
+          "obligations": 4,
+          "with_evidence": 4,
+          "without_evidence": 0
+        },
+        {
+          "article": 11,
+          "obligations": 4,
+          "with_evidence": 0,
+          "without_evidence": 4
+        },
+        {
+          "article": 12,
+          "obligations": 3,
+          "with_evidence": 0,
+          "without_evidence": 3
+        },
+        {
+          "article": 13,
+          "obligations": 2,
+          "with_evidence": 2,
+          "without_evidence": 0
+        },
+        {
+          "article": 14,
+          "obligations": 5,
+          "with_evidence": 0,
+          "without_evidence": 5
+        },
+        {
+          "article": 15,
+          "obligations": 8,
+          "with_evidence": 8,
+          "without_evidence": 0
+        }
+      ]
+    }
+  }
+}

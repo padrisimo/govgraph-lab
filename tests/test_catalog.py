@@ -10,6 +10,7 @@ from govgraph.catalog.export import (
     MODEL_OWNER,
     ModelVersion,
     build_snapshot,
+    model_feature_ids,
 )
 from govgraph.catalog.metadata import (
     COLUMNS,
@@ -124,3 +125,15 @@ def test_snapshot_rejects_model_referencing_unknown_feature(tmp_path) -> None:
     bad = _model_version(["application_features.does_not_exist"], version=9)
     with pytest.raises(ValueError, match="unknown features"):
         build_snapshot(store, data_dir=data_dir, model_versions=[bad])
+
+
+def test_model_feature_ids_prefers_run_features_param_over_service() -> None:
+    from types import SimpleNamespace
+
+    run = SimpleNamespace(data=SimpleNamespace(params={"features": '["application_features.age"]'}))
+    services = {"credit_scoring_v1": ["application_features.age", "behaviour_features.balance"]}
+    assert model_feature_ids(run, "credit_scoring_v1", services) == ["application_features.age"]
+    fallback = SimpleNamespace(data=SimpleNamespace(params={}))
+    assert (
+        model_feature_ids(fallback, "credit_scoring_v1", services) == services["credit_scoring_v1"]
+    )

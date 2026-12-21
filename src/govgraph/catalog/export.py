@@ -11,6 +11,7 @@ Sources of truth:
 
 from __future__ import annotations
 
+import json
 import os
 from datetime import UTC, datetime
 from pathlib import Path
@@ -146,10 +147,23 @@ def service_feature_ids(store: FeatureStore) -> dict[str, list[str]]:
     }
 
 
+def model_feature_ids(run, service: str, services: dict[str, list[str]]) -> list[str]:
+    """Feature ids actually used by a run, falling back to its feature service."""
+    raw = run.data.params.get("features")
+    if raw:
+        features = json.loads(raw)
+        if not isinstance(features, list):
+            raise ValueError(f"Run param 'features' must be a JSON list, got {type(features)}")
+        return [str(item) for item in features]
+    if service not in services:
+        raise ValueError(f"Model version uses unknown feature service {service}")
+    return services[service]
+
+
 def discover_model_versions(
     store: FeatureStore, tracking_uri: str | None = None
 ) -> list[ModelVersion]:
-    """Read registered model versions + their feature service from MLflow."""
+    """Read registered model versions + their feature usage from MLflow."""
     uri = tracking_uri or os.environ.get("MLFLOW_TRACKING_URI", f"sqlite:///{ROOT / 'mlflow.db'}")
     client = MlflowClient(tracking_uri=uri)
     services = service_feature_ids(store)
@@ -158,8 +172,7 @@ def discover_model_versions(
     for mv in sorted(registered, key=lambda v: int(v.version)):
         run = client.get_run(mv.run_id)
         service = run.data.params.get("feature_service", "credit_scoring_v1")
-        if service not in services:
-            raise ValueError(f"Model version {mv.version} uses unknown feature service {service}")
+        features = model_feature_ids(run, service, services)
         versions.append(
             ModelVersion(
                 id=f"{mv.name}:v{mv.version}",
@@ -173,7 +186,7 @@ def discover_model_versions(
                 ).isoformat(),
                 owner=MODEL_OWNER,
                 ai_system=AI_SYSTEM_ID,
-                features=services[service],
+                features=features,
             )
         )
     if not versions:

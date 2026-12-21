@@ -653,3 +653,147 @@ RETURN m.id, collect(f.name);
 MATCH (d:Dataset)-[:OWNED_BY]->(t:Team)
 RETURN d.id, d.rowCount, d.freshness, t.name;
 ```
+
+## Phase 6 — Fairness, explainability, model card (2026-12-21)
+
+### What we built and why
+
+1. **Fairness slices** (`src/govgraph/ml/fairness.py`): Fairlearn `MetricFrame` by `age_bucket`
+   (<30, 30-49, 50+) and `sex` (derived from UCI `personal_status_sex`), reporting per-group
+   selection rate, TPR and FPR plus demographic parity and equalized odds differences. Positive
+   prediction is "declined / flagged high-risk" (`defaulted = 1`), so selection rate is the decline
+   rate.
+2. **Model comparison**: baseline `govgraph_credit_scoring:v1` (24 features, includes protected
+   attributes) vs a new registered `v2` "fairness through unawareness" (drops `age`,
+   `personal_status_sex`, `foreign_worker`; 21 features). A `ThresholdOptimizer` post-processing
+   variant (equalized odds on `sex`, objective balanced accuracy) is evaluated as an unregistered
+   trade-off candidate.
+3. **Explanations** (`src/govgraph/ml/explain.py`): SHAP `LinearExplainer` on the transformed
+   logistic regression, one-hot columns summed back to the original input feature; global importance
+   (mean absolute SHAP) and local decline reason codes (top positive contributions in log-odds).
+4. **Model cards + report** (`src/govgraph/ml/model_card.py`, `report.py`): per-registered-version
+   markdown card + SHAP JSON, plus one fairness report file per run in `evals/results/`.
+5. **Evidence in the graph** (`src/govgraph/ml/evidence.py`): idempotent `Evidence` nodes for
+   fairness report, model card and SHAP explanation per model version, linked
+   `(Evidence)-[:ABOUT]->(ModelVersion)` and `(Evidence)-[:SATISFIES]->(Obligation)` for obligations
+   of Arts. 10, 13 and 15. Gap queries in `phase6_evidence.cypher`.
+
+### Concepts
+
+- **Fairness definitions conflict**: demographic parity asks for equal selection rates across
+  groups; equalized odds asks for equal TPR and FPR (equal error rates given the true label).
+  When base rates differ (or when features are correlated with the protected attribute), a model can
+  satisfy one and violate the other. We report both instead of pretending there is one "fairness"
+  number. Also state the positive label explicitly: here positive = declined, so selection rate is
+  decline rate; swapping it would change the numbers.
+- **Why removing a sensitive column is not enough**: "fairness through unawareness" only removes the
+  explicit column. Other features carry correlated signal (proxies): e.g. `checking_account`,
+  `credit_history`, `credit_amount`, `job` and `property` still correlate with age/sex in this
+  dataset. Our v2 drops accuracy by only 0.005 and sex EO by 0.050 while age EO slightly worsens
+  (0.167 → 0.183): removing the column does not guarantee fairness and can make audits harder
+  because the protected attribute is no longer visible at decision time.
+- **Mitigation and the trade-off**: `ThresholdOptimizer` (fairlearn post-processing) learns
+  group-specific thresholds so the constrained metric (equalized odds on sex) improves. It is a
+  post-processing method: it only moves decision thresholds, does not change the model or features,
+  and has no probability score anymore (`roc_auc` n/a). Here accuracy drops 0.735 vs 0.745,
+  sex EO goes 0.125 → 0.075 and sex DP 0.087 → 0.003, while the unconstrained age EO stays 0.183.
+  Pre-processing (reweighting/resampling) or in-processing (`ExponentiatedGradient`) are alternative
+  points in the same trade-off space.
+- **SHAP vs LIME**: SHAP gives additive per-feature attributions grounded in Shapley values with a
+  consistent baseline; for a linear model on transformed features (`LinearExplainer`) it is exact in
+  log-odds and fast. LIME fits local surrogate models by perturbing inputs — model-agnostic but
+  stochastic and less consistent. We use SHAP because the model is a linear pipeline and we want
+  reproducible global + local explanations.
+- **Global vs local explanations**: global = mean absolute SHAP across the test set (which features
+  drive the model overall); local = one applicant's top positive contributions, turned into
+  human-readable reason codes for declines. Reason codes are explanations of model behaviour, not
+  the exhaustive decision rule.
+- **Model card as governance evidence**: structured markdown card combining MLflow metadata (run,
+  version, owner, features), held-out metrics, fairness tables, SHAP summary, limitations and
+  evidence mapping. It is generated from code and saved results, never hand-written numbers.
+- **Evidence in the ontology graph**: an `Evidence` node is an artifact (type, path, timestamp, git
+  SHA) attached to a `ModelVersion` (`ABOUT`) and to obligations it supports (`SATISFIES`). The gap
+  query is simply "obligations with no incoming `SATISFIES` from `Evidence`", so adding evidence
+  mechanically changes the gap report. Mapping to Arts. 10, 13, 15 is illustrative educational
+  mapping, not a legal compliance determination.
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| Fairlearn `MetricFrame` + registered `v2` unawareness model | Concrete comparison of fairness definitions and proxy effect; lineage stays truthful (v2 has 21 features) |
+| Positive label = declined (`defaulted=1`), threshold 0.5 | Matches the Phase 4 label and makes selection rate explicitly the decline rate |
+| `ThresholdOptimizer` evaluated but not registered | Post-processing wrapper has no probability score and needs sensitive features at predict time; report it as trade-off candidate |
+| SHAP `LinearExplainer` on transformed features, sum one-hot back to input columns | Exact for logistic regression; reason codes readable in original feature names; fast and deterministic |
+| Log `features` JSON param on new MLflow runs and read it in catalog export | Catalog lineage must reflect the 21 features actually used by v2, not the whole 24-feature service |
+| Model card saved per registered model version, SHAP JSON per version, report per run | Satisfies "per model version" and gives each Evidence node a stable file path |
+| Stable Evidence ids (`evidence:<type>:<model_version>`) + `MERGE` | Re-running `make report` updates timestamps/paths without duplicating nodes or edges |
+| Added dependencies `fairlearn 0.15.0`, `shap 0.54.1` | Required by SPEC Phase 6; pinned in `uv.lock` |
+| Skipped exponentiated gradient/algebraic pre-processing and UI plots | Phase scope is metrics, one mitigation, SHAP and cards; text/table artifacts are enough for the portfolio |
+
+### Mistakes / gotchas
+
+- **SHAP one-hot naming**: sklearn `ColumnTransformer` names one-hot columns like
+  `cat__application_features__checking_account_A14` (underscore suffix, not `=`). A naive parser
+  left each category as a separate feature and reason codes showed `n/a` values. Fix: match each
+  transformed name back to the original input column and sum its one-hot SHAP columns; tests assert
+  the aggregated columns.
+- **`ThresholdOptimizer.predict` uses randomness for ties**: two runs gave different mitigated
+  metrics until we passed `random_state=SEED` to `predict`. Pass a seed whenever results are saved.
+- **New MLflow versions and catalog lineage**: `make catalog` originally took features from the
+  `feature_service` param only, which would claim v2 uses the protected columns. Now runs can log a
+  `features` JSON param (catalog falls back to the service for old runs); `make report` syncs the
+  catalog first so v2 is cataloged with its 21 features.
+- **Integration tests wipe the graph**: after `make test-int`, restore with
+  `make ingest && make extract && make embed && make catalog && make report` (extract/embed hit cache).
+- **MLflow artifact downloads** on each `runs:/...` load are noisy but fine locally; tests never
+  load real MLflow models.
+
+### Results (saved run `evals/results/phase6-20261221T152113Z.{json,md}`, seed 42, 200 test rows)
+
+| variant | accuracy | roc_auc | precision | recall | DP diff age | EO diff age | DP diff sex | EO diff sex |
+|---|---|---|---|---|---|---|---|---|
+| baseline v1 (24 features) | 0.745 | 0.806 | 0.554 | 0.767 | 0.206 | 0.167 | 0.087 | 0.125 |
+| unawareness v2 (21 features) | 0.740 | 0.800 | 0.545 | 0.800 | 0.174 | 0.183 | 0.051 | 0.075 |
+| ThresholdOptimizer (EO sex) | 0.735 | n/a | 0.539 | 0.800 | 0.186 | 0.183 | 0.003 | 0.075 |
+
+Global top SHAP features for v1: `checking_account` (0.643),
+`purpose` (0.359), `savings_account` (0.352), `credit_history` (0.351), `credit_amount` (0.326).
+Local example (baseline, applicant `A-0002`, predicted decline probability 0.738): credit duration
+48 months (+0.71), personal status/sex code A92 (+0.37), credit amount 5951 DM (+0.34).
+
+Graph after `make report`: 6 `Evidence` nodes, 6 `ABOUT` edges, 56 `SATISFIES` edges; 14 of 48
+extracted obligations now have evidence (Arts. 10: 4/4, 13: 2/2, 15: 8/8), 34 remain without
+evidence. `make catalog` now lists `govgraph_credit_scoring:v2` with 21 personal-data features.
+
+### Cheat-sheet
+
+```bash
+make report        # train/register unawareness variant once, evaluate all versions, write cards, load Evidence
+make catalog       # export all registered versions + lineage (including v2 with 21 features)
+uv run pytest tests/test_fairness.py tests/test_explain.py tests/test_model_card.py -q
+uv run pytest tests/integration/test_evidence.py -q   # needs make up; wipes graph
+```
+
+```cypher
+// Gap query: obligations without evidence
+MATCH (o:Obligation)
+WHERE NOT (o)<-[:SATISFIES]-(:Evidence)
+RETURN count(o) AS obligations_without_evidence;
+
+// Evidence supporting Article 15 obligations
+MATCH (e:Evidence)-[:SATISFIES]->(o:Obligation)<-[:DEFINES]-(a:Article {number: 15})
+RETURN DISTINCT e.type AS evidence_type, e.path AS path, collect(DISTINCT o.id) AS obligations;
+
+// Evidence attached to each model version
+MATCH (e:Evidence)-[:ABOUT]->(m:ModelVersion)
+RETURN m.id, e.type, e.path ORDER BY m.id, e.type;
+```
+
+```text
+Fairness metrics quick reference (positive = declined):
+  selection_rate = P(y_pred = 1 | group)
+  TPR = P(y_pred = 1 | y_true = 1, group)   FPR = P(y_pred = 1 | y_true = 0, group)
+  demographic_parity_difference = max_g selection_rate - min_g selection_rate
+  equalized_odds_difference = max(|TPR_g - TPR_h|, |FPR_g - FPR_h|)
+```

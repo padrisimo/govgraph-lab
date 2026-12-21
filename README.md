@@ -22,7 +22,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | **done** |
 | 4 | Tabular ML + Feast feature store (point-in-time, MLflow, leakage demo) | **done** |
 | 5 | Catalog & lineage in the graph | **done** |
-| 6 | Fairness, SHAP, model card | pending |
+| 6 | Fairness, SHAP, model card, Evidence nodes | **done** |
 | 7 | Hash-chained audit trail & human oversight | pending |
 | 8 | LangGraph agent | pending |
 | 9 | AWS deployment (optional) | pending |
@@ -78,6 +78,28 @@ personal-data features sourced from *Credit applications* (Credit Data Team) and
 history* (Behavioural Data Team); `personal_status_sex` and `foreign_worker` are flagged
 `SPECIAL_CATEGORY`. The Phase 8 copilot will route line/structured questions to these read-only queries.
 
+## Fairness, explainability, model card (Phase 6)
+
+`make report` evaluates every registered model version on the held-out test split, writes a fairness
+report (`evals/results/phase6-<ts>.{json,md}`) and a model card + SHAP file per version
+(`evals/results/model_cards/`), then pushes `Evidence` nodes into Neo4j linked to obligations of
+Arts. 10, 13 and 15. Registered versions: `v1` baseline (24 features) and `v2` fairness-through-
+unawareness (21 features, no protected attributes). Last saved run (`phase6-20261221T152113Z`):
+
+| variant | accuracy | roc_auc | DP diff age | EO diff age | DP diff sex | EO diff sex |
+|---|---|---|---|---|---|---|
+| baseline v1 | 0.745 | 0.806 | 0.206 | 0.167 | 0.087 | 0.125 |
+| unawareness v2 | 0.740 | 0.800 | 0.174 | 0.183 | 0.051 | 0.075 |
+| ThresholdOptimizer (EO on sex) | 0.735 | n/a | 0.186 | 0.183 | 0.003 | 0.075 |
+
+Positive prediction = declined (`defaulted = 1`); selection rate is the decline rate. Dropping the
+three protected columns changed accuracy by -0.005 and barely moved fairness — other features act as
+proxies. SHAP global top features for v1: `checking_account` (0.643), `purpose` (0.359),
+`savings_account` (0.352). Local reason codes for a declined applicant are in the report and model
+cards. Graph evidence: 6 `Evidence` nodes, 56 `SATISFIES` edges, covering all 14 extracted
+obligations of Arts. 10, 13, 15; the gap query now returns the remaining 34 obligations as
+"without evidence". Full explanation in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
+
 ## Quick start
 
 Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), Docker + Docker Compose.
@@ -93,6 +115,7 @@ make eval                 # retrieval/answer eval A-D on evals/golden.yaml -> ev
 make data                 # UCI German Credit + synthetic parquet tables
 make train                # Feast PIT training, MLflow registry, skew check, leakage demo
 make catalog              # export Feast + metadata + MLflow lineage into Neo4j
+make report               # fairness + SHAP + model cards per version + Evidence nodes
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

@@ -32,6 +32,7 @@ make lint      # ruff check + ruff format --check
 make ingest    # regulatory docs -> Neo4j
 make embed     # Titan V2 embeddings -> Neo4j vector indexes (cached)
 make eval      # retrieval/RAG evals -> evals/results/
+make report    # fairness, SHAP, model cards per version + Evidence nodes in Neo4j
 ```
 
 ## Repo layout
