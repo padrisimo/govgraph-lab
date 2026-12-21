@@ -31,9 +31,10 @@ class FakeLLMClient(LLMClient):
 class FakeEmbedder(Embedder):
     """Deterministic fake embedder. Returns a constant vector of the configured dimension."""
 
-    def __init__(self, dimension: int = 8) -> None:
+    def __init__(self, dimension: int = 8, model_id: str = "fake-embed") -> None:
         self._dim = dimension
         self._vec = [0.1] * dimension
+        self._model_id = model_id
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._vec for _ in texts]
@@ -41,3 +42,7 @@ class FakeEmbedder(Embedder):
     @property
     def dimension(self) -> int:
         return self._dim
+
+    @property
+    def model_id(self) -> str:
+        return self._model_id

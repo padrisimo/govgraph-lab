@@ -28,6 +28,12 @@ class LLMClient(ABC):
 class Embedder(ABC):
     """Minimal interface for text embeddings."""
 
+    @property
+    @abstractmethod
+    def model_id(self) -> str:
+        """Embedding model identifier (also part of the disk-cache key)."""
+        ...
+
     @abstractmethod
     def embed(self, texts: list[str]) -> list[list[float]]:
         """Return a list of embedding vectors, one per input text."""

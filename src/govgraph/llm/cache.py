@@ -1,4 +1,4 @@
-"""Disk cache wrapper for LLM calls: same model + prompt + params -> same file, no second call."""
+"""Disk caches: same model + prompt/params -> same file, no second (paid) call."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from govgraph.llm.interfaces import LLMClient
+from govgraph.llm.interfaces import Embedder, LLMClient
 
 
 class CachedLLMClient(LLMClient):
@@ -53,3 +53,40 @@ class CachedLLMClient(LLMClient):
             encoding="utf-8",
         )
         return response
+
+
+class CachedEmbedder(Embedder):
+    """Embedder wrapper that caches one vector per (model, text) on disk."""
+
+    def __init__(self, inner: Embedder, cache_dir: Path) -> None:
+        self._inner = inner
+        self._cache_dir = cache_dir
+
+    @property
+    def model_id(self) -> str:
+        return self._inner.model_id
+
+    @property
+    def dimension(self) -> int:
+        return self._inner.dimension
+
+    def _path(self, text: str) -> Path:
+        key = hashlib.sha256(f"{self.model_id}\n{text}".encode()).hexdigest()
+        return self._cache_dir / f"{key}.json"
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        cached: dict[str, list[float] | None] = {}
+        for text in dict.fromkeys(texts):
+            path = self._path(text)
+            cached[text] = (
+                json.loads(path.read_text(encoding="utf-8"))["vector"] if path.exists() else None
+            )
+        missing = [text for text, vector in cached.items() if vector is None]
+        if missing:
+            self._cache_dir.mkdir(parents=True, exist_ok=True)
+            for text, vector in zip(missing, self._inner.embed(missing), strict=True):
+                cached[text] = vector
+                self._path(text).write_text(
+                    json.dumps({"model_id": self.model_id, "vector": vector}), encoding="utf-8"
+                )
+        return [cached[text] for text in texts]  # type: ignore[misc]

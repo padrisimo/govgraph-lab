@@ -21,6 +21,7 @@ CONSTRAINTS = [
 INDEXES = [
     "CREATE FULLTEXT INDEX article_fulltext IF NOT EXISTS "
     "FOR (a:Article) ON EACH [a.title, a.text]",
+    "CREATE FULLTEXT INDEX obligation_fulltext IF NOT EXISTS FOR (o:Obligation) ON EACH [o.text]",
 ]
 
 

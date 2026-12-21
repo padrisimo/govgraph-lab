@@ -109,3 +109,7 @@ class BedrockEmbedder(Embedder):
     def dimension(self) -> int:
         # Titan V2 default is 1024; can be reduced via dimensions parameter
         return self._dimensions or 1024
+
+    @property
+    def model_id(self) -> str:
+        return str(self._model_id)
