@@ -20,14 +20,14 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 1 | Graph fundamentals: EU AI Act parsed into Neo4j, 18 Cypher queries | **done** |
 | 2 | Ontology + LLM KG extraction (48 grounded obligations, roles, concepts) | **done** |
 | 3 | Retrieval strategies (vector, hybrid, GraphRAG, Text2Cypher) + evals | **done** |
-| 4 | Tabular ML + Feast feature store | pending |
+| 4 | Tabular ML + Feast feature store (point-in-time, MLflow, leakage demo) | **done** |
 | 5 | Catalog & lineage in the graph | pending |
 | 6 | Fairness, SHAP, model card | pending |
 | 7 | Hash-chained audit trail & human oversight | pending |
 | 8 | LangGraph agent | pending |
 | 9 | AWS deployment (optional) | pending |
 
-MLflow and AWS deployment are not wired up yet. Bedrock is used by `make extract` (cached), `make embed` (cached), `make eval` and `make smoke`; tests never call Bedrock.
+AWS deployment is not wired up yet. Bedrock is used by `make extract` (cached), `make embed` (cached), `make eval` and `make smoke`; tests never call Bedrock. MLflow runs locally from `make train` (SQLite `mlflow.db` + `./mlruns` artifacts).
 
 ## Retrieval evaluation (Phase 3)
 
@@ -47,6 +47,23 @@ MLflow and AWS deployment are not wired up yet. Bedrock is used by `make extract
 
 Full reasoning and the Cypher/CLI cheat-sheet are in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
 
+## Feature store + tabular ML (Phase 4)
+
+`make data` downloads UCI German Credit (checksum pinned) and generates synthetic `applicant_id`,
+`event_timestamp` and a monthly behavioural history. `make train` applies the Feast repo
+(`src/govgraph/features/feast_repo/`), trains a logistic regression on point-in-time features, logs and
+registers it in MLflow, materializes the SQLite online store, runs a train/serve skew check and the
+leakage demo. Last saved run (`phase4-20261221T142656Z`, 800/200 split, seed 42):
+
+| join | accuracy | roc_auc | precision | recall |
+|---|---|---|---|---|
+| point_in_time (Feast `get_historical_features`) | 0.745 | 0.806 | 0.554 | 0.767 |
+| naive_join (aggregates all history, including future) | 1.000 | 1.000 | 1.000 | 1.000 |
+
+Train/serve skew check: 1000 entities, 24 features, 0 offline-vs-online mismatches as of
+`2025-12-31T16:09:26Z`. Unit tests recompute point-in-time joins in pandas and prove no feature after
+`event_timestamp` is used. Synthetic data details/seed are in [`data/SOURCES.md`](data/SOURCES.md).
+
 ## Quick start
 
 Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), Docker + Docker Compose.
@@ -59,6 +76,8 @@ make ingest               # parse data/raw EU AI Act -> Neo4j (idempotent)
 make extract              # Bedrock obligation extraction (cached) -> data/processed + Neo4j
 make embed                # Titan V2 embeddings of articles/obligations (cached) + vector indexes
 make eval                 # retrieval/answer eval A-D on evals/golden.yaml -> evals/results/
+make data                 # UCI German Credit + synthetic parquet tables
+make train                # Feast PIT training, MLflow registry, skew check, leakage demo
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

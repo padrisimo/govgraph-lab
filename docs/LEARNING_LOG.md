@@ -390,3 +390,143 @@ RETURN seed.number, collect(DISTINCT ref.number), collect(DISTINCT peer.number);
 // Indexes
 SHOW INDEXES YIELD name, type, state;
 ```
+
+## Phase 4 — Tabular ML + Feast feature store (2026-12-21)
+
+### What we built and why
+
+1. **Data**: UCI German Credit (1000 rows) + synthetic `applicant_id` / `event_timestamp` and a monthly
+   behavioural history around each application date (seed 42, documented in `data/SOURCES.md`).
+2. **Feast repo** (`src/govgraph/features/feast_repo/`): entity `applicant`, feature views
+   `application_features` (attributes known at application) and `behaviour_features` (monthly balances,
+   transactions, days past due, utilization), feature service `credit_scoring_v1`.
+3. **Point-in-time training**: `get_historical_features` joins each application to the latest behaviour
+   row with `event_timestamp <= application.event_timestamp`; logistic regression trained on those
+   features, logged and registered in MLflow (`govgraph_credit_scoring`).
+4. **Online serving**: `materialize` writes latest feature values to SQLite; `get_online_features` serves
+   them at inference time.
+5. **Leakage demo**: same model/data split trained on a naive join that aggregates *all* behavioural rows
+   (including after the application) vs the point-in-time join.
+6. **Train/serve skew check**: offline historical values vs materialized online values for the same
+   1000 entities at the same timestamp.
+
+### Concepts
+
+- **Offline vs online store**: offline store = historical warehouse (parquet files here) used for
+  training and backfills; online store = low-latency key-value store (SQLite here) used at inference.
+  They store the same features but answer different questions: "what did we know at time T?" vs
+  "what is the latest value for entity X right now?".
+- **Point-in-time join**: an as-of join on `(entity, event_timestamp)`: for each training row, take the
+  latest feature row whose event timestamp is `<=` the entity's timestamp. This is the feature-store
+  version of "no future data in the training set". Feast implements it per feature view; a plain SQL
+  `JOIN ... GROUP BY` or "latest row overall" silently uses future values.
+- **TTL**: maximum age of a feature value considered valid for a lookup. It prevents stale features
+  from being served. We set a 10-year TTL for this teaching dataset (events in 2025, runs in 2026) —
+  a realistic system would use days/weeks and monitor freshness.
+- **Materialization**: computes the latest feature values per entity up to an end timestamp and writes
+  them into the online store. Non-incremental `materialize(start, end)` rebuilds a window;
+  `materialize-incremental` advances from the last materialization timestamp.
+- **Training-serving skew**: mismatch between feature values computed offline for training and online
+  at inference. Causes: different SQL/pandas code paths, different aggregation windows, stale online
+  values, timezone/type drift. Our check compares all 24 features for 1000 entities and finds 0
+  mismatches; in production it should run as a scheduled job.
+- **Data leakage**: a feature that is only available after the prediction moment (or that encodes the
+  label) inflates offline metrics and collapses in production. Our naive join aggregates future months:
+  defaulters' post-application balances fall and days past due rise, so the leaky model is perfect on
+  the test split while the honest model is not.
+- **MLflow tracking + registry**: each training run logs params, metrics, tags (git SHA), model
+  signature/input example and artifacts; the model is registered under a name with versions. Local
+  backend here is SQLite (`mlflow.db`) + `./mlruns` artifacts; no MLflow server/container needed.
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| Feast with local file offline store + SQLite online store | Zero infra; same API/concepts as S3/DynamoDB |
+| Single feature service `credit_scoring_v1` containing both views | One contract for training and online serving |
+| `LogisticRegression(class_weight="balanced")` | Simple, interpretable baseline; fairness/SHAP in Phase 6 |
+| MLflow via `sqlite:///mlflow.db`, no extra service | Local-first; avoids adding a container in Phase 4 |
+| Synthetic pre-application behaviour independent of label | Honest PIT baseline; only post-application months encode the outcome |
+| `TTL = 3650 days` | Dataset timestamps are 2025, wall clock is 2026+; a short TTL would expire online lookups |
+| Feature definitions in `feast_definitions.py`, thin `features.py` | Reusable programmatically in tests with temp data dirs |
+| Keep raw UCI files + generated parquet committed | Reproducible offline; `make data` verifies checksum and regenerates |
+
+### Mistakes / gotchas
+
+- **First generator leaked at application time too**: pre-application balances/DPD differed by outcome
+  class, so even the point-in-time model got AUC 1.000. That was synthetic data design, not a Feast bug;
+  making pre-application rows outcome-independent fixed it. Always inspect why a model is "too good".
+- **Feast API moved**: in Feast 0.69 `FileSource` is imported from `feast` (or
+  `feast.infra.offline_stores.file_source`), not `feast.data_source`.
+- **MLflow pinned `pyarrow<27`**: requesting pyarrow 27 first failed dependency resolution; let the
+  resolver pick (it installed 26.0.1).
+- **Feast `get_historical_features` output order is not input order**: sort by entity key before
+  splitting so PIT and naive datasets share the exact same train/test rows.
+- **TTL is checked against wall-clock time on online reads**: if materialized events are older than
+  `now - ttl`, online retrieval returns null. Short TTL + old teaching data = all nulls.
+- **MLflow sklearn schema warning**: integer columns without nulls produce a warning about missing
+  values at inference; harmless for this dataset (no missing values), but worth declaring nullable
+  types or a realistic sample in production.
+
+### Results (saved run `evals/results/phase4-20261221T142656Z.{json,md}`)
+
+MLflow run `037efdb4122946f49c0a9a51039fa012`, registered model `govgraph_credit_scoring` v1,
+1000 rows (800 train / 200 test, stratified, seed 42), 24 features.
+
+| join | accuracy | roc_auc | precision | recall |
+|---|---|---|---|---|
+| point_in_time (Feast) | 0.745 | 0.806 | 0.554 | 0.767 |
+| naive_join (all history) | 1.000 | 1.000 | 1.000 | 1.000 |
+
+Train/serve skew check as of `2025-12-31T16:09:26+00:00`: 1000 entities, 24 features compared,
+0 mismatches.
+
+Interpretation: the naive join is perfect because post-application deterioration was deliberately
+generated from the outcome; this is the synthetic version of a leaky feature like "was the loan
+written off". The point-in-time model uses only information available at application time and has a
+realistic ~0.81 ROC AUC. The skew check confirms offline and online paths agree when materialized to
+the same timestamp.
+
+### When is a feature store worth it (and when not)
+
+- **Worth it**: multiple models reuse features; training and serving teams would otherwise reimplement
+  joins; point-in-time correctness is hard to get right by hand; online low-latency reads are needed;
+  feature lineage/freshness matters for audits (Phases 5-6).
+- **Not worth it**: one small offline model with static features, no online serving, and a single
+  trusted SQL pipeline; the extra registry/materialization operational surface buys little. Even then,
+  the *point-in-time join discipline* is still required.
+
+### Cheat-sheet
+
+```bash
+make data      # download UCI German Credit (checksum) + build synthetic parquet tables
+make train     # apply Feast -> PIT features -> train -> MLflow/register -> materialize -> skew + leakage
+uv run feast -c src/govgraph/features/feast_repo apply
+uv run feast -c src/govgraph/features/feast_repo materialize 2024-01-01T00:00:00 2025-12-31T23:59:59
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db   # inspect runs + model registry
+```
+
+```python
+from feast import FeatureStore
+
+store = FeatureStore(repo_path="src/govgraph/features/feast_repo")
+service = store.get_feature_service("credit_scoring_v1")
+
+# Training: point-in-time join
+train = store.get_historical_features(
+    entity_df=entity_df,  # columns: applicant_id, event_timestamp, defaulted
+    features=service,
+    full_feature_names=True,
+).to_df()
+
+# Inference: latest materialized values
+online = store.get_online_features(
+    features=service,
+    entity_rows=[{"applicant_id": "A-0001"}],
+).to_df()
+```
+
+```cypher
+// Not Cypher: the PIT rule in one line
+// for each application row, pick the latest behaviour row with event_timestamp <= application timestamp
+```

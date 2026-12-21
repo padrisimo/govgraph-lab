@@ -19,6 +19,11 @@ neo4j_logs/
 
 # MLflow
 mlruns/
+mlflow.db
+mlflow.db-*
+
+# Feast local registry and online store
+data/feast/
 
 # LLM response cache (derived; re-created on demand)
 data/cache/

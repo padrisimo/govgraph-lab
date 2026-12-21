@@ -1,4 +1,4 @@
-.PHONY: up down test test-int lint smoke ingest extract embed eval
+.PHONY: up down test test-int lint smoke ingest extract embed eval data train
 
 up:  ## start local services (Neo4j) and wait until healthy
 	docker compose up -d --wait
@@ -29,3 +29,9 @@ embed:  ## embed articles+obligations with Titan V2 (cached) and create vector i
 
 eval: embed  ## run retrieval/answer evals for strategies A-D -> evals/results/
 	uv run python evals/run_eval.py
+
+data:  ## download UCI German Credit + generate synthetic applications/behaviour parquet
+	uv run python -m govgraph.features.credit_data
+
+train: data  ## apply Feast, train + register in MLflow, check skew, run leakage demo
+	uv run python -m govgraph.ml.train

@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "timestamp": "20261221T142656Z",
+    "git_sha": "747a4f3-dirty"
+  },
+  "config": {
+    "model": "LogisticRegression(class_weight=balanced, max_iter=2000)",
+    "feature_service": "credit_scoring_v1",
+    "seed": 42,
+    "test_size": 0.2,
+    "rows": 1000,
+    "train_rows": 800,
+    "test_rows": 200,
+    "features": [
+      "application_features__checking_account",
+      "application_features__duration_months",
+      "application_features__credit_history",
+      "application_features__purpose",
+      "application_features__credit_amount",
+      "application_features__savings_account",
+      "application_features__employment_since",
+      "application_features__installment_rate",
+      "application_features__personal_status_sex",
+      "application_features__other_debtors",
+      "application_features__residence_since",
+      "application_features__property",
+      "application_features__age",
+      "application_features__other_installment_plans",
+      "application_features__housing",
+      "application_features__existing_credits",
+      "application_features__job",
+      "application_features__num_dependents",
+      "application_features__telephone",
+      "application_features__foreign_worker",
+      "behaviour_features__balance",
+      "behaviour_features__num_transactions",
+      "behaviour_features__days_past_due",
+      "behaviour_features__credit_utilization"
+    ],
+    "mlflow_tracking_uri": "sqlite:////Users/adrian/Documents/Projects/govgraph-lab/mlflow.db"
+  },
+  "mlflow_run_id": "037efdb4122946f49c0a9a51039fa012",
+  "model_name": "govgraph_credit_scoring",
+  "model_version": "1",
+  "leakage_demo": {
+    "point_in_time": {
+      "accuracy": 0.745,
+      "roc_auc": 0.8061904761904762,
+      "precision": 0.5542168674698795,
+      "recall": 0.7666666666666667
+    },
+    "naive_join": {
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "skew_check": {
+    "as_of": "2025-12-31T16:09:26+00:00",
+    "entities": 1000,
+    "features_checked": 24,
+    "mismatches": []
+  }
+}
