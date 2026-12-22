@@ -1,4 +1,4 @@
-.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog report
+.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog report api audit-demo
 
 up:  ## start local services (Neo4j) and wait until healthy
 	docker compose up -d --wait
@@ -41,3 +41,9 @@ catalog:  ## export Feast registry, dataset metadata and model lineage into Neo4
 
 report:  ## fairness, SHAP, model cards per version + Evidence nodes in Neo4j
 	uv run python -m govgraph.ml.report
+
+api:  ## run the scoring API (/score, /review/{id}, /audit/{id}); needs make up/train/catalog
+	uv run uvicorn govgraph.api.app:app --host 127.0.0.1 --port 8000
+
+audit-demo:  ## score, review, audit and tamper-check demo -> evals/results/phase7-*
+	uv run python -m govgraph.audit.demo

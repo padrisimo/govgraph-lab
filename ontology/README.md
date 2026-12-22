@@ -31,7 +31,7 @@ Ontology vs schema vs taxonomy:
 | `gov:AISystem`, `gov:ModelVersion`, `gov:Dataset`, `gov:Column`, `gov:Feature`, `gov:FeatureView` | same name | `id`/`name` unique | loaded (Phase 5) |
 | `gov:Team` | `:Team` | `id` unique | loaded (Phase 5) |
 | `gov:DataClass` | `:DataClass` | `name` unique (`PERSONAL`, `SPECIAL_CATEGORY`) | loaded (Phase 5) |
-| `gov:Decision`, `gov:Person` | same name | `id` | reserved (Phase 7) |
+| `gov:Decision`, `gov:Person` | same name | `id` unique | loaded (Phase 7) |
 
 ## Object properties -> Neo4j relationship types
 
@@ -51,7 +51,7 @@ Ontology vs schema vs taxonomy:
 | `gov:containsFeature` | `:CONTAINS` | `(FeatureView)->(Feature)` | loaded (Phase 5) |
 | `gov:derivedFrom`, `gov:inDataset`, `gov:ownedBy`, `gov:classifiedDataAs` | `:DERIVED_FROM`, `:IN`, `:OWNED_BY`, `:CLASSIFIED_AS` | lineage | loaded (Phase 5) |
 | `gov:satisfies`, `gov:about` | `:SATISFIES`, `:ABOUT` | `(Evidence)->...` | loaded (Phase 6) |
-| `gov:madeBy`, `gov:reviewedBy` | `:MADE_BY`, `:REVIEWED_BY` | `(Decision)->...` | reserved (Phase 7) |
+| `gov:madeBy`, `gov:reviewedBy` | `:MADE_BY`, `:REVIEWED_BY` | `(Decision)->...` | loaded (Phase 7) |
 
 ## Datatype properties
 

@@ -1172,6 +1172,7 @@ dependencies = [
     { name = "boto3" },
     { name = "botocore", extra = ["crt"] },
     { name = "fairlearn" },
+    { name = "fastapi" },
     { name = "feast" },
     { name = "mlflow" },
     { name = "neo4j" },
@@ -1180,6 +1181,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "scikit-learn" },
     { name = "shap" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -1193,6 +1195,7 @@ requires-dist = [
     { name = "boto3", specifier = ">=1.45.4" },
     { name = "botocore", extras = ["crt"], specifier = ">=1.45.4" },
     { name = "fairlearn", specifier = ">=0.15.0" },
+    { name = "fastapi", specifier = ">=0.168.3" },
     { name = "feast", specifier = ">=0.69.0" },
     { name = "mlflow", specifier = ">=3.19.0" },
     { name = "neo4j", specifier = ">=6.4.1" },
@@ -1201,6 +1204,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "shap", specifier = ">=0.54.1" },
+    { name = "uvicorn", specifier = ">=0.58.0" },
 ]
 
 [package.metadata.requires-dev]

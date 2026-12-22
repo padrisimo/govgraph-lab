@@ -57,14 +57,13 @@ def _transformed_group(name: str, original_columns: list[str]) -> str:
     return simple_feature_name(match)
 
 
-def shap_contributions(pipeline: Pipeline, features: pd.DataFrame) -> pd.DataFrame:
-    """SHAP values in log-odds space, summed back to the original input features."""
+def _aggregate_shap(
+    pipeline: Pipeline,
+    features: pd.DataFrame,
+    values: np.ndarray,
+) -> pd.DataFrame:
     preprocess = pipeline.named_steps["preprocess"]
-    classifier = pipeline.named_steps["classifier"]
-    transformed = preprocess.transform(features)
     names = list(preprocess.get_feature_names_out())
-    explainer = shap.LinearExplainer(classifier, transformed)
-    values = np.asarray(explainer.shap_values(transformed))
     if values.ndim == 3:
         values = values[:, :, 1]
     original_columns = list(features.columns)
@@ -73,6 +72,31 @@ def shap_contributions(pipeline: Pipeline, features: pd.DataFrame) -> pd.DataFra
     for i, group in enumerate(groups):
         out[group] += values[:, i]
     return out
+
+
+def shap_contributions(pipeline: Pipeline, features: pd.DataFrame) -> pd.DataFrame:
+    """SHAP values in log-odds space, summed back to the original input features."""
+    preprocess = pipeline.named_steps["preprocess"]
+    classifier = pipeline.named_steps["classifier"]
+    transformed = preprocess.transform(features)
+    explainer = shap.LinearExplainer(classifier, transformed)
+    values = np.asarray(explainer.shap_values(transformed))
+    return _aggregate_shap(pipeline, features, values)
+
+
+def local_shap_contributions(pipeline: Pipeline, features: pd.DataFrame) -> pd.DataFrame:
+    """SHAP values for serving (one or few rows) against a zero transformed baseline.
+
+    Using the input rows themselves as the SHAP background gives all-zero
+    attributions for a single row, so serving uses a fixed zero reference instead.
+    """
+    preprocess = pipeline.named_steps["preprocess"]
+    classifier = pipeline.named_steps["classifier"]
+    transformed = preprocess.transform(features)
+    background = np.zeros((1, transformed.shape[1]))
+    explainer = shap.LinearExplainer(classifier, background)
+    values = np.asarray(explainer.shap_values(transformed))
+    return _aggregate_shap(pipeline, features, values)
 
 
 def global_importance(contributions: pd.DataFrame, top_n: int = 10) -> list[dict[str, object]]:

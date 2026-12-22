@@ -8,6 +8,7 @@ import pandas as pd
 from govgraph.ml.explain import (
     decline_reason_codes,
     global_importance,
+    local_shap_contributions,
     shap_contributions,
     simple_feature_name,
 )
@@ -52,3 +53,23 @@ def test_shap_contributions_aggregate_one_hot_columns_by_input_feature() -> None
     assert len(importance) == 1
     assert importance[0]["feature"] in contributions.columns
     assert importance[0]["mean_abs_shap"] >= 0
+
+
+def test_local_shap_contributions_are_nonzero_for_single_row() -> None:
+    rng = np.random.default_rng(0)
+    credit = np.concatenate([rng.uniform(5, 45, 40), rng.uniform(55, 95, 40)])
+    df = pd.DataFrame(
+        {
+            "application_features__credit_amount": credit,
+            "behaviour_features__balance": rng.normal(3000, 500, size=80),
+        }
+    )
+    pipeline = build_pipeline(df)
+    pipeline.fit(df, (credit > 50).astype(int))
+    row = df.head(1)
+    global_values = shap_contributions(pipeline, row)
+    local_values = local_shap_contributions(pipeline, row)
+    assert local_values.shape == (1, 2)
+    assert np.isfinite(local_values.to_numpy()).all()
+    assert local_values.iloc[0].abs().sum() > 0
+    assert np.isclose(global_values.iloc[0].abs().sum(), 0)

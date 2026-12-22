@@ -797,3 +797,191 @@ Fairness metrics quick reference (positive = declined):
   demographic_parity_difference = max_g selection_rate - min_g selection_rate
   equalized_odds_difference = max(|TPR_g - TPR_h|, |FPR_g - FPR_h|)
 ```
+
+## Phase 7 — Audit trail & human oversight (2026-12-22)
+
+### What we built and why
+
+1. **Append-only hash-chained log** (`src/govgraph/audit/chain.py`): SQLite table `audit_log`
+   with `seq`, `decision_id`, `kind` (`decision`/`review`), `recorded_at`, `prev_hash`,
+   `entry_hash`, `payload` (canonical JSON). `entry_hash = sha256(canonical_json(entry incl.
+   prev_hash))`, first entry links to `GENESIS_HASH = 64 zeros`. Single-writer append uses
+   `BEGIN IMMEDIATE` so concurrent requests cannot fork the chain. SQLite triggers reject
+   `UPDATE`/`DELETE` on the table. `verify_chain(db_path)` recomputes and validates seq, links and
+   hashes; CLI `python -m govgraph.audit.chain [db]` exits non-zero on tampering.
+2. **Scoring service** (`src/govgraph/audit/service.py`): resolves the registered model version
+   from MLflow (default latest, or `v1`/`v2`/full id), fetches the model's feature service from
+   Feast's **online** store, records each feature's **value + source event timestamp** from the
+   Feast proto, computes score and local SHAP reason codes, applies the borderline policy
+   (`|score - threshold| <= 0.05` -> `outcome = pending_review`, while `model_outcome` keeps the
+   threshold result), appends the decision to the chain and writes the derived `Decision` node to
+   Neo4j (`(:Decision)-[:MADE_BY]->(:ModelVersion)`, `auditSeq`, `auditHash`).
+3. **Human review** (`/review/{id}`): only decisions routed to review and not yet reviewed can be
+   acted on. `approve` keeps `model_outcome`; `override` requires explicit `approved`/`declined`.
+   The action is appended as a second chain entry (`kind='review'`) and written to Neo4j as
+   `(:Decision)-[:REVIEWED_BY {action, outcome, timestamp, note}]->(:Person)`, updating the
+   decision's final outcome. A second review returns 409.
+4. **API** (`src/govgraph/api/app.py`): FastAPI `POST /score`, `GET /review/queue`,
+   `POST /review/{id}`, `GET /audit/{id}` with pydantic v2 request/response models.
+   `GET /audit/{id}` returns the decision inputs (feature snapshot), model version, score/threshold,
+   reason codes, chain entries, review history, current outcome and whole-chain verification.
+5. **Graph queries** (`src/govgraph/graph/cypher/phase7_oversight.cypher`): pending review queue,
+   decision detail with reviewer, reviewed/overridden decisions, outcome breakdown per model
+   version. Constraints for `Decision.id` and `Person.id` added in `graph/schema.py`.
+6. **Demo/report** (`src/govgraph/audit/demo.py`, `make audit-demo`): runs the real HTTP API against
+   the real MLflow model, Feast online store and Neo4j, then saves
+   `evals/results/phase7-<ts>.{json,md}` including a tamper check on a copy of the demo DB.
+
+### Concepts
+
+- **Art. 12 — record-keeping** (Regulation (EU) 2024/1689, ingested text): Art. 12(1) says
+  high-risk AI systems "shall technically allow for the automatic recording of events (logs) over
+  the lifetime of the system"; Art. 12(2) requires logging relevant for (a) risk/substantial
+  modification, (b) post-market monitoring and (c) monitoring of operation. Our log records
+  timestamp, inputs, model version, score, threshold, explanation and review actions, supporting
+  evidence for those traceability goals. Be careful: Art. 12(3)'s minimum content list is
+  specifically "for high-risk AI systems referred to in point 1 (a) of Annex III" (remote
+  biometric identification), not credit scoring (Annex III 5(b)); don't claim it applies here.
+- **Art. 14 — human oversight** (ingested text): Art. 14(1) requires systems designed so they can
+  be "effectively overseen by natural persons"; Art. 14(3) says measures are commensurate with
+  risk/autonomy; Art. 14(4)(b) mentions automation bias, (c) correctly interpreting output and
+  (d) deciding "to otherwise disregard, override or reverse the output". Our borderline queue,
+  recorded `model_outcome` vs human `outcome`, reason codes and override note are supporting
+  mechanisms for this oversight in the toy scenario; a 0.45–0.55 band is a simplified policy, not
+  a complete Art. 14 compliance programme.
+- **Art. 86 — right to explanation** (ingested text): Art. 86(1) gives affected persons subject to
+  certain Annex III decisions producing legal or similarly significant effects a right to obtain
+  from the deployer "clear and meaningful explanations of the role of the AI system in the
+  decision-making procedure and the main elements of the decision taken". Our `/audit/{id}`
+  reconstructs the model version, input snapshot and SHAP-based reason codes supporting that
+  explanation; reason codes are model-behaviour summaries, not the full decision procedure.
+- **GDPR Art. 22**: the GDPR text was **not ingested** in this repo, so treat this as background
+  only, not a citation from source: commonly summarised as a right not to be subject to decisions
+  based solely on automated processing with legal/similarly significant effects, with safeguards
+  such as human intervention, expressing a view and contesting the decision. Our human review
+  queue + audit log show the kind of safeguards one can implement, without claiming compliance.
+- **Hash chain / tamper-evident vs tamper-proof**: changing one byte of a past payload changes its
+  `entry_hash`; changing that hash breaks the `prev_hash` link of the next entry, so an attacker
+  must rewrite the whole suffix (and recompute all hashes). Append-only triggers block normal
+  SQL UPDATE/DELETE, but anyone with DB-file write access can drop triggers or edit the file.
+  Tamper-evident means we can **detect** changes, not that we can **prevent** them; truncating the
+  tail or rewriting from an old snapshot also needs an external anchor (published head hash /
+  WORM copy) to detect. In Phase 9 each canonical JSON entry maps to a write-once S3 object with
+  Object Lock (compliance mode) + versioning, and the head hash should be pinned outside the
+  database; access control and backups are separate controls.
+- **Append-only review events**: both decision and review actions are entries in the same chain;
+  review entries reference `decision_id`, so `/audit/{id}` can rebuild the history even if the
+  graph copy is stale. The Neo4j `Decision`/`Person` view is derived; the chain is the source of
+  truth.
+- **Serving vs training SHAP background**: `shap.LinearExplainer` uses its background dataset as
+  the reference. With a single serving row as background, SHAP returns zeros (the row is compared
+  with itself). We added `local_shap_contributions` with a fixed zero baseline in transformed
+  feature space for serving, while Phase 6 batch/global explanations keep the test-set background
+  (so Phase 6 saved numbers stay reproducible). This is a useful reminder that explanations are
+  relative to a chosen baseline.
+- **Online store vs offline point-in-time snapshot**: `/score` reads the Feast online store, which
+  holds the latest materialised feature row per entity. Offline test-set scores in Phase 6 use
+  point-in-time features as of each application timestamp, so an applicant's score at serving can
+  differ from their Phase 6 test score (e.g. A-0006 offline ~0.50 vs online 0.552). The API logs
+  the actual serving snapshot with source event timestamps, so the decision remains reconstructable.
+
+### Decisions
+
+| Decision | Why |
+|---|---|
+| SQLite table + canonical JSON payload + chain over all columns | Local, zero new service/dependency, easy to test; canonical JSON maps directly to S3 Object Lock objects later |
+| SQLite `BEFORE UPDATE/DELETE` triggers + `BEGIN IMMEDIATE` | Guard append-only use and serialize concurrent writers; tests simulate a privileged attacker dropping a trigger to tamper |
+| One `decision_id` UUID per score = request/decision id | `/review/{id}` and `/audit/{id}` use the same id; chain entries (decision + review) share it |
+| Borderline band `|score - 0.5| <= 0.05` -> `pending_review` | Concrete oversight policy; `model_outcome` is still recorded separately so audit shows model vs human outcome |
+| `approve` keeps `model_outcome`; `override` requires explicit outcome | Prevents ambiguous review records; reject second review with 409 to keep one-finished-review invariant (history still in chain) |
+| Feature snapshot stored with source event timestamp from Feast proto | Reconstruct inputs as served, not only values; Feast online response exposes event timestamps in `response.proto.results` |
+| Review + decision in one hash chain; Neo4j `Decision`/`Person` derived | Single tamper-evident audit source; graph supports questions/agent in Phase 8 |
+| `local_shap_contributions` with zero transformed baseline for serving | Fixes single-row all-zero SHAP without changing Phase 6 saved results |
+| Promoted `fastapi`/`uvicorn` to direct deps, no new test dependency | They were already installed via Feast and required by SPEC stack; API tests use a real uvicorn thread + stdlib `urllib` |
+
+### Mistakes / gotchas
+
+- **Single-row SHAP was all zeros**: `shap_contributions` with `LinearExplainer(classifier,
+  transformed)` used the single input as background. Serving reason codes were empty until we added
+  `local_shap_contributions` with a zero baseline; a unit test asserts nonzero values for one row.
+- **Offline vs online scores**: the first demo picked A-0006 from Phase 6 offline scores as the
+  borderline case, but at serving it scored 0.552 (outside 0.45–0.55) because the online store has
+  the latest materialised month. The demo now uses A-0022 (online score 0.503, declined -> human
+  override approved).
+- **Tamper test expectation**: flipping payload bytes breaks `entry_hash` of that entry; the next
+  entry's `prev_hash` still points to the stored (unchanged) hash. The `prev_hash` link breaks when
+  the attacker also rewrites the tampered entry's hash or deletes/reorders rows. Tests cover both
+  cases.
+- **Integration tests wipe the graph**: as before, rerun `make ingest && make extract && make embed
+  && make catalog && make report` after `make test-int` if you want the full graph back.
+- **Neo4j write partial state**: chain append happens before the graph write; if Neo4j is down the
+  API returns an error after the decision is already in the chain (source of truth). A production
+  design would add an outbox/retry sync; we documented instead of building a queue now.
+
+### Results (saved run `evals/results/phase7-20261222T130653Z.{json,md}`, Git SHA `5531fec-dirty`)
+
+Demo via real HTTP API (`make api` app), MLflow `govgraph_credit_scoring:v2`, threshold 0.5,
+review margin ±0.05:
+
+| applicant | score | model outcome | outcome | routed to review | chain seq |
+|---|---|---|---|---|---|
+| A-0022 | 0.503 | declined | pending_review -> approved (alice, override, note "Income documentation verified") | yes | 1 (decision) + 4 (review) |
+| A-0012 | 0.935 | declined | declined | no | 2 |
+| A-0009 | 0.025 | approved | approved | no | 3 |
+
+- `/audit/{id}` for the borderline decision reconstructed 21 features with source event timestamps
+  (e.g. `checking_account = A11`, `credit_amount = 2647` at `2025-05-16T08:11:26+00:00`), model
+  version `govgraph_credit_scoring:v2`, score 0.503, 3 reason codes (top: checking account A11
+  +0.60, housing A151 +0.54, telephone A191 +0.15 toward decline in log-odds), both chain entries
+  with hashes, one review, `current_outcome=approved`, `chain.ok=true`.
+- Whole-chain verification: 4 entries, `ok=true`, head hash
+  `24d9aa07fd45beb91d44c80d148e96071b3f2102855b4e462a0ac6d3aeafc7f6`.
+- Tamper check on a copy with applicant id flipped in seq 1: `ok=false`,
+  `first_bad_seq=1`, error `seq 1: entry_hash does not match entry content`.
+- Neo4j after demo: 3 `Decision` nodes for the run, 1 `Person` node (`alice`),
+  `REVIEWED_BY` with override/outcome/note; pending review queue empty after review.
+- Tests: `tests/test_audit_chain.py`, `tests/test_audit_service.py`, `tests/test_api.py` (real
+  uvicorn + HTTP, stubbed model/features), `tests/integration/test_oversight_graph.py` (Neo4j +
+  all Phase 7 Cypher queries).
+
+### Cheat-sheet
+
+```bash
+make api                 # uvicorn govgraph.api.app:app on 127.0.0.1:8000
+make audit-demo          # full demo -> evals/results/phase7-<ts>.{json,md}
+uv run python -m govgraph.audit.chain data/audit/phase7_demo.db   # verify chain (exit 1 if bad)
+uv run pytest tests/test_audit_chain.py tests/test_audit_service.py tests/test_api.py -q
+uv run pytest tests/integration/test_oversight_graph.py -q        # needs make up; wipes graph
+```
+
+```bash
+# score
+curl -s -X POST http://127.0.0.1:8000/score \
+  -H 'Content-Type: application/json' \
+  -d '{"applicant_id":"A-0022","model_version":"v2"}'
+# review queue and action
+curl -s http://127.0.0.1:8000/review/queue
+curl -s -X POST http://127.0.0.1:8000/review/<decision_id> \
+  -H 'Content-Type: application/json' \
+  -d '{"reviewer":"alice","action":"override","outcome":"approved","note":"Income verified"}'
+# reconstruct
+curl -s http://127.0.0.1:8000/audit/<decision_id>
+```
+
+```sql
+-- SQLite inspection (read-only)
+SELECT seq, decision_id, kind, recorded_at, substr(entry_hash, 1, 12) AS hash
+FROM audit_log ORDER BY seq;
+```
+
+```cypher
+// Pending human review queue (phase7_oversight.cypher)
+MATCH (d:Decision)
+WHERE d.routedToReview = true AND d.outcome = 'pending_review'
+  AND NOT (d)-[:REVIEWED_BY]->(:Person)
+RETURN d.id, d.applicantId, d.score, d.reasonCodes ORDER BY d.createdAt;
+
+// Who reviewed/overrode a decision
+MATCH (d:Decision)-[r:REVIEWED_BY]->(p:Person)
+RETURN d.id, d.applicantId, d.modelOutcome, r.action, r.outcome, p.name, r.note;
+```

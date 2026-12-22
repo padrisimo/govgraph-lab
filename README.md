@@ -23,7 +23,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 4 | Tabular ML + Feast feature store (point-in-time, MLflow, leakage demo) | **done** |
 | 5 | Catalog & lineage in the graph | **done** |
 | 6 | Fairness, SHAP, model card, Evidence nodes | **done** |
-| 7 | Hash-chained audit trail & human oversight | pending |
+| 7 | Hash-chained audit trail & human oversight | **done** |
 | 8 | LangGraph agent | pending |
 | 9 | AWS deployment (optional) | pending |
 
@@ -100,6 +100,33 @@ cards. Graph evidence: 6 `Evidence` nodes, 56 `SATISFIES` edges, covering all 14
 obligations of Arts. 10, 13, 15; the gap query now returns the remaining 34 obligations as
 "without evidence". Full explanation in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
 
+## Audit trail & human oversight (Phase 7)
+
+`make api` serves the scoring API (`POST /score`, `GET /review/queue`, `POST /review/{id}`,
+`GET /audit/{id}`). Every score records a feature snapshot with source event timestamps, model
+version, score, threshold, top SHAP reason codes and routing to human review in an append-only,
+hash-chained SQLite log (`data/audit/`); each entry includes the previous entry's SHA-256 hash and
+SQLite triggers block UPDATE/DELETE. Borderline scores within ±0.05 of the threshold become
+`pending_review`; a reviewer approves or overrides and the action is appended as a review entry and
+a `(:Decision)-[:REVIEWED_BY]->(:Person)` edge (`(:Decision)-[:MADE_BY]->(:ModelVersion)` is written
+when scoring). `verify_chain` recomputes the chain and `make audit-demo` saves a run to
+`evals/results/`.
+
+Last demo run (`phase7-20261222T130653Z`, model `govgraph_credit_scoring:v2`, threshold 0.5):
+
+| applicant | score | model outcome | outcome | routed to review | seq |
+|---|---|---|---|---|---|
+| A-0022 | 0.503 | declined | pending_review -> approved (reviewer alice, override) | yes | 1 -> 4 |
+| A-0012 | 0.935 | declined | declined | no | 2 |
+| A-0009 | 0.025 | approved | approved | no | 3 |
+
+`GET /audit/{id}` returns the 21-feature snapshot with source timestamps, model version, top
+reason codes, chain hashes and review history; `verify_chain` accepts the original 4-entry log and
+reports `ok=False`, `first_bad_seq=1` (`entry_hash does not match entry content`) on a copy with one
+byte flipped in entry 1. This supports evidence for logging/human-oversight/explanation obligations
+(Arts. 12, 14, 86 of Regulation (EU) 2024/1689 as ingested); it is educational, not a compliance
+determination. Full explanation in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
+
 ## Quick start
 
 Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), Docker + Docker Compose.
@@ -116,6 +143,8 @@ make data                 # UCI German Credit + synthetic parquet tables
 make train                # Feast PIT training, MLflow registry, skew check, leakage demo
 make catalog              # export Feast + metadata + MLflow lineage into Neo4j
 make report               # fairness + SHAP + model cards per version + Evidence nodes
+make api                  # FastAPI scoring API on 127.0.0.1:8000
+make audit-demo           # score + review + audit + tamper check -> evals/results/phase7-*
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

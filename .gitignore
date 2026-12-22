@@ -25,6 +25,9 @@ mlflow.db-*
 # Feast local registry and online store
 data/feast/
 
+# Local audit log database
+data/audit/
+
 # LLM response cache (derived; re-created on demand)
 data/cache/
 
