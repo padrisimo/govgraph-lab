@@ -35,8 +35,16 @@ class CachedLLMClient(LLMClient):
         key = self._key(messages, system, kwargs)
         path = self._cache_dir / f"{key}.json"
         if path.exists():
-            return str(json.loads(path.read_text(encoding="utf-8"))["response"])
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.last_usage = data.get("usage") or {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "cached": 1,
+            }
+            return str(data["response"])
         response = self._inner.complete(messages, system=system, **kwargs)
+        usage = self._inner.last_usage or {"input_tokens": 0, "output_tokens": 0}
+        self.last_usage = usage
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         path.write_text(
             json.dumps(
@@ -46,6 +54,7 @@ class CachedLLMClient(LLMClient):
                     "system": system,
                     "messages": messages,
                     "kwargs": kwargs,
+                    "usage": usage,
                 },
                 ensure_ascii=False,
                 indent=2,

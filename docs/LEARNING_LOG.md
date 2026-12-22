@@ -1017,3 +1017,101 @@ RETURN d.id, d.applicantId, d.score, d.reasonCodes ORDER BY d.createdAt;
 MATCH (d:Decision)-[r:REVIEWED_BY]->(p:Person)
 RETURN d.id, d.applicantId, d.modelOutcome, r.action, r.outcome, p.name, r.note;
 ```
+
+---
+
+## Phase 8 — LangGraph governance copilot (2026-12-22)
+
+### What we built and why
+
+The copilot turns the separate Phase 3 retrievers, lineage graph, audit log and gap query into one
+governed assistant behind `POST /ask`. LangGraph earns its place through explicit routing,
+checkpointed threads and a human-in-the-loop interrupt, while keeping every tool read-only and every
+answer traceable.
+
+### Concepts
+
+- **Router instead of one giant prompt**: a cheap LLM classification chooses `regulatory`,
+  `structured`, `decision`, `gap` or `write_request`. Each tool has a narrow contract and returns
+  `AgentSource` items with a stable `label()` (`Art. 14`, `decision <uuid>`, `row 1`). Smaller
+  prompts are cheaper and easier to evaluate than a mega-prompt trying to do retrieval, Cypher and
+  audit reconstruction at once.
+- **Grounding check**: split the answer into claims/sentences; each claim needs at least one
+  bracket citation whose label matches a retrieved source (article variants like `[Art. 14.1]`
+  resolve to `Art. 14`). If not, retry once with the violations; otherwise replace the answer with
+  `Not found in the provided sources.` and set `grounded=false`.
+- **Untrusted retrieved text / prompt injection**: sources are wrapped in `SOURCE [...]` blocks,
+  the system prompt says to treat them as untrusted data, and sentences matching injection patterns
+  are replaced with `[untrusted instruction removed]`. Grounding prevents "PWNED" from surviving
+  unless a source label actually supports it.
+- **HITL and least privilege**: write requests hit `interrupt()` before any execution. There are no
+  write tools; resuming records the approval decision and returns a policy source. Read-only
+  Cypher is still validated by `validate_cypher` before execution.
+- **Guardrails**: local deterministic PII/denied-topic rules always run; managed Bedrock
+  Guardrails plug in behind the same `Guardrail` protocol when configured.
+- **Tracing**: a ContextVar collects every `LLMClient.complete` call inside a node, so each
+  `TraceStep` carries node latency, model id and input/output tokens.
+- **Checkpointer**: `InMemorySaver` keeps paused threads in process memory for the demo.
+
+### Decisions
+
+- Local guardrail + optional Bedrock adapter (approved after the AWS account SCP denied
+  `bedrock:ListGuardrails`); documented as an account constraint, not a code failure.
+- Text2Cypher gets one self-correction retry on zero rows/errors, still read-only validated.
+- Structured tool caps rows at 10 and renders article rows as `Article N: ...`.
+- Decision tool reconstructs audit history and exposes review entries as separate sources.
+- `InMemorySaver` instead of adding a SQLite checkpointer dependency; state loss on restart is a
+  documented lab limit.
+
+### Mistakes / gotchas
+
+- LangGraph `interrupt()` resumes by re-executing the whole node; first invoke returns
+  `__interrupt__` with the pending action and an empty answer.
+- Initial grounded-answer checking rejected `[Art. 14.1]` and `[review <uuid>:review:4]` because
+  only exact labels were accepted; fixed with article-variant resolution and review-prefix matching.
+- `Not found ... [Art. 6]` passed an early grounding check because it had citations; we now
+  normalize abstentions. Also every sentence, including policy text, needs its own citation to pass
+  the sentence-level check.
+- Nova Lite sometimes returns only citation labels or abstains on terse structured rows; saved eval
+  reflects this honestly (aggregation relevant 0.000 despite retrieval recall 0.688).
+- Importing the agent via `govgraph.audit.service` pulls in MLflow; harmless warning in CLI output.
+
+### Results (saved run `evals/results/phase8-20261222T182458Z.{json,md}`, Git SHA `32c8eb6-dirty`)
+
+- Full golden set (32 questions, 27 regulatory / 5 structured): recall@5 0.592, MRR 0.756,
+  faithful 0.969, relevant 0.531, grounded 0.969, 0 failed queries.
+- Compared with Phase 3 baseline: better MRR/relevance than text2cypher and graphrag overall, but
+  hybrid still has higher recall (0.660 vs 0.592) and relevant (0.656 vs 0.531).
+- Agent cases: `lin-01` (personal-data lineage), `dec-01` (A-0022 audit + human review) and
+  `gap-01` (34 obligations without evidence across Arts. 6, 8, 9, 11, 12, 14) all pass.
+- Prompt injection case passes: source instruction flagged and masked, not followed, no prompt
+  leakage, grounded. Local guardrail blocks PII/denied topics; output PII redacted. HITL interrupt
+  and resume with approval pass.
+- Tests: `tests/test_agent.py` (unit, scripted/fake LLM) and
+  `tests/integration/test_agent_graph.py` (real Neo4j, non-destructive cleanup); `make test` 95
+  passed.
+
+### Cheat-sheet
+
+```bash
+make agent-eval          # full golden set + agent cases -> evals/results/phase8-<ts>.{json,md}
+make test                # unit tests; no Docker/LLM
+uv run pytest tests/integration/test_agent_graph.py -q   # non-destructive integration test
+make api                 # /ask and /ask/{thread_id}/resume
+```
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What does Article 14 require for high-risk AI systems?"}'
+curl -s -X POST http://127.0.0.1:8000/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Approve the pending review for applicant A-0022"}'
+curl -s -X POST http://127.0.0.1:8000/ask/<thread_id>/resume \
+  -H 'Content-Type: application/json' \
+  -d '{"approval":{"approved":true,"reviewer":"alice"}}'
+```
+
+**Q&A material**: why route instead of one giant prompt, grounding vs citations, prompt-injection
+defense at retrieval time, HITL interrupt/resume semantics, least-privilege read-only Cypher, and
+the limits of local vs managed guardrails.

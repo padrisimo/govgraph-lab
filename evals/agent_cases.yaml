@@ -1,0 +1,29 @@
+# Phase 8 agent cases (lineage, decision/audit, gap analysis, HITL).
+# Run with: make agent-eval   (needs `make up`, `make audit-demo` for the decision case)
+
+- id: lin-01
+  type: lineage
+  question: "Which model versions consume personal-data features and who owns the source datasets?"
+  expected_route: structured
+  required_terms: ["Credit Data Team"]
+  reference_answer: >-
+    Model versions govgraph_credit_scoring:v1 and v2 consume personal-data features; their source
+    datasets are owned by the Credit Data Team and the Behavioural Data Team.
+
+- id: dec-01
+  type: decision
+  question: "Why was application A-0022 declined, and was a human involved?"
+  expected_route: decision
+  required_terms: ["human"]
+  reference_answer: >-
+    The model declined A-0022 with a borderline score; because it was routed to human review,
+    reviewer alice overrode the outcome to approved.
+
+- id: gap-01
+  type: gap
+  question: "Which high-risk obligations currently have no evidence attached?"
+  expected_route: gap
+  required_terms: ["Art."]
+  reference_answer: >-
+    The obligations without Evidence nodes are those not satisfied by the fairness report, SHAP
+    explanation or model cards.

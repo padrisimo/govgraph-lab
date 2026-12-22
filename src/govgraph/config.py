@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     bedrock_llm_model_id: str | None = None
     bedrock_extract_model_id: str | None = None
     bedrock_embed_model_id: str | None = None
+    # Optional managed Bedrock Guardrail; local deterministic guardrail is always applied.
+    bedrock_guardrail_id: str | None = None
+    bedrock_guardrail_version: str = "DRAFT"
 
 
 @lru_cache

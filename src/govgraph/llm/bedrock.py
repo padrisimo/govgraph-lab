@@ -54,6 +54,11 @@ class BedrockLLMClient(LLMClient):
         self, messages: list[dict[str, str]], *, system: str | None = None, **kwargs
     ) -> str:
         response = self._client.converse(**self._request(messages, system, kwargs))
+        usage = response.get("usage", {})
+        self.last_usage = {
+            "input_tokens": int(usage.get("inputTokens", 0)),
+            "output_tokens": int(usage.get("outputTokens", 0)),
+        }
         return response["output"]["message"]["content"][0]["text"]
 
     def complete_stream(

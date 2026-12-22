@@ -24,7 +24,7 @@ Full plan, architecture and acceptance criteria: [`SPEC.md`](SPEC.md). Working r
 | 5 | Catalog & lineage in the graph | **done** |
 | 6 | Fairness, SHAP, model card, Evidence nodes | **done** |
 | 7 | Hash-chained audit trail & human oversight | **done** |
-| 8 | LangGraph agent | pending |
+| 8 | LangGraph governance copilot agent: router, citations, guardrails, HITL, tracing | **done** |
 | 9 | AWS deployment (optional) | pending |
 
 AWS deployment is not wired up yet. Bedrock is used by `make extract` (cached), `make embed` (cached), `make eval` and `make smoke`; tests never call Bedrock. MLflow runs locally from `make train` (SQLite `mlflow.db` + `./mlruns` artifacts).
@@ -135,6 +135,53 @@ byte flipped in entry 1. This supports evidence for logging/human-oversight/expl
 (Arts. 12, 14, 86 of Regulation (EU) 2024/1689 as ingested); it is educational, not a compliance
 determination. Full explanation in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md).
 
+## Governance copilot agent (Phase 8)
+
+`make api` also serves the LangGraph copilot: `POST /ask` (`{"question": "...", "thread_id": "..."}`)
+and `POST /ask/{thread_id}/resume` (`{"approval": {...}}`). The graph routes each question with an
+LLM router to one of four read-only tools, then answers with mandatory citations:
+
+| route | tool | what it does |
+|---|---|---|
+| `regulatory` | `RegulatoryTool` | Phase 3 GraphRAG over the EU AI Act graph |
+| `structured` | `StructuredTool` | validated read-only Text2Cypher for counts, references and lineage |
+| `decision` | `DecisionTool` | explain + audit a credit decision from the hash-chained log |
+| `gap` | `GapTool` | curated Cypher: obligations with no `Evidence` node |
+| `write_request` | human-approval node | `interrupt()` gate; no write tools exist in the lab |
+
+Flow: `input_guardrail -> router -> tool -> answer -> grounding -> output_guardrail`. Retrieved
+sources are untrusted data: regex-detected prompt-injection sentences are masked before reaching
+the LLM (`injection_flagged=true`), every answer sentence must cite an exact retrieved label
+(`[Art. 14]`, `[decision <id>]`, `[row 1]`), and the grounding check retries once then replaces
+ungrounded output with an explicit abstention. Each node emits a trace step with latency, model
+id and token usage (real Converse usage tokens, cached hits marked).
+
+Guardrails: deterministic local PII (input block, output redaction) and denied-topic checks always
+run; an optional `BedrockGuardrail` adapter calls `bedrock-runtime.apply_guardrail` when
+`BEDROCK_GUARDRAIL_ID` is set, falling back to local with a warning if unavailable. In this AWS
+account, creating/listing managed guardrails is currently blocked by an SCP
+(`bedrock:ListGuardrails` AccessDenied), so the saved run uses the local guardrail. Non-read state
+changes interrupt for human approval and resume with the decision recorded; no state is ever
+mutated by the agent. Checkpointer is `InMemorySaver` (thread state is lost on restart; durable
+checkpointer is a Phase 9+ upgrade).
+
+Saved eval run `phase8-20261222T182458Z` on the full 32-question golden set (Nova Lite / Titan V2,
+k=5; routing: 27 regulatory, 5 structured):
+
+| system | recall@5 | MRR | faithful | relevant | grounded |
+|---|---|---|---|---|---|
+| **agent (LangGraph)** | 0.592 | 0.756 | 0.969 | 0.531 | 0.969 |
+| hybrid (Phase 3) | 0.660 | 0.698 | 0.938 | 0.656 | n/a |
+| vector (Phase 3) | 0.554 | 0.706 | 0.969 | 0.656 | n/a |
+| graphrag (Phase 3) | 0.479 | 0.628 | 0.969 | 0.562 | n/a |
+| text2cypher (Phase 3) | 0.322 | 0.469 | 0.938 | 0.094 | n/a |
+
+Agent cases (lineage, decision/audit, gap) all pass, as do injected-instruction masking,
+guardrail blocks/redaction and the HITL interrupt/resume case in the same report. Honest caveat:
+Nova Lite often abstains on terse computed aggregation rows, so aggregation relevance is 0.000 in
+this run despite retrieval recall 0.688; the saved JSON keeps every row and trace. Full explanation
+in [`docs/LEARNING_LOG.md`](docs/LEARNING_LOG.md); run `make agent-eval` to reproduce.
+
 ## Quick start
 
 Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), Docker + Docker Compose.
@@ -153,6 +200,7 @@ make catalog              # export Feast + metadata + MLflow lineage into Neo4j
 make report               # fairness + SHAP + model cards per version + Evidence nodes
 make api                  # FastAPI scoring API on 127.0.0.1:8000
 make audit-demo           # score + review + audit + tamper check -> evals/results/phase7-*
+make agent-eval           # LangGraph agent on full golden set + cases -> evals/results/phase8-*
 make sync-graph           # replay verified audit chain into Neo4j (repair derived view)
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j

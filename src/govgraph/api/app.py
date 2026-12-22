@@ -10,6 +10,7 @@ from typing import Any, Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
+from govgraph.agent.models import AgentAnswer
 from govgraph.audit.service import (
     ApplicantNotFoundError,
     DataPolicyError,
@@ -136,8 +137,37 @@ class PendingReview(BaseModel):
     recorded_at: str
 
 
-def create_app(service: DecisionService | None = None) -> FastAPI:
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1)
+    thread_id: str | None = None
+
+
+class ResumeRequest(BaseModel):
+    approval: dict[str, Any] | bool | str
+
+
+def _default_agent():
+    from neo4j import GraphDatabase
+
+    from govgraph.agent.service import build_default_agent
+    from govgraph.config import get_settings
+    from govgraph.llm import BedrockEmbedder, BedrockLLMClient
+
+    settings = get_settings()
+    driver = GraphDatabase.driver(
+        settings.neo4j_uri, auth=(settings.neo4j_username, settings.neo4j_password)
+    )
+    return build_default_agent(
+        llm=BedrockLLMClient(),
+        embedder=BedrockEmbedder(),
+        driver=driver,
+        database=settings.neo4j_database,
+    )
+
+
+def create_app(service: DecisionService | None = None, agent=None) -> FastAPI:
     svc = service or DecisionService()
+    agent_holder: dict[str, Any] = {"agent": agent}
     app = FastAPI(
         title="GovGraph scoring API",
         version="0.1.0",
@@ -183,6 +213,25 @@ def create_app(service: DecisionService | None = None) -> FastAPI:
             return svc.audit(decision_id)
         except DecisionNotFoundError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    def _agent():
+        if agent_holder["agent"] is None:
+            agent_holder["agent"] = _default_agent()
+        return agent_holder["agent"]
+
+    @app.post("/ask", response_model=AgentAnswer)
+    def ask(request: AskRequest):
+        try:
+            return _agent().ask(request.question, thread_id=request.thread_id)
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail=f"Agent unavailable: {exc}") from exc
+
+    @app.post("/ask/{thread_id}/resume", response_model=AgentAnswer)
+    def resume(thread_id: str, request: ResumeRequest):
+        try:
+            return _agent().resume(thread_id, request.approval)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Resume failed: {exc}") from exc
 
     return app
 

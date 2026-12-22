@@ -5,6 +5,8 @@ from typing import Any
 class LLMClient(ABC):
     """Minimal interface for chat completion. Implementations can be Bedrock, Ollama, fake, etc."""
 
+    last_usage: dict[str, int] | None = None
+
     @property
     @abstractmethod
     def model_id(self) -> str:

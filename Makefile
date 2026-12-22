@@ -1,4 +1,4 @@
-.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog report api audit-demo sync-graph
+.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog report api audit-demo agent-eval sync-graph
 
 up:  ## start local services (Neo4j) and wait until healthy
 	docker compose up -d --wait
@@ -47,6 +47,9 @@ api:  ## run the scoring API (/score, /review/{id}, /audit/{id}); needs make up/
 
 audit-demo:  ## score, review, audit and tamper-check demo -> evals/results/phase7-*
 	uv run python -m govgraph.audit.demo
+
+agent-eval: embed  ## run LangGraph agent eval on full golden set + agent cases -> phase8 results
+	uv run python evals/run_agent_eval.py
 
 AUDIT_DB ?= data/audit/audit_log.db
 
