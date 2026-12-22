@@ -1,0 +1,769 @@
+{
+  "meta": {
+    "timestamp": "20261222T170030Z",
+    "git_sha": "fa5ca00-dirty"
+  },
+  "config": {
+    "model_name": "govgraph_credit_scoring",
+    "threshold": 0.5,
+    "review_margin": 0.05,
+    "mlflow_tracking_uri": "sqlite:////Users/adrian/Documents/Projects/govgraph-lab/mlflow.db",
+    "audit_db": "data/audit/phase7_demo.db"
+  },
+  "decisions": [
+    {
+      "decision_id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+      "applicant_id": "A-0022",
+      "model_version": "govgraph_credit_scoring:v2",
+      "score": 0.5030727545339535,
+      "threshold": 0.5,
+      "review_margin": 0.05,
+      "model_outcome": "declined",
+      "outcome": "pending_review",
+      "routed_to_review": true,
+      "feature_snapshot": {
+        "application_features__checking_account": {
+          "value": "A11",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__duration_months": {
+          "value": 6,
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__credit_history": {
+          "value": "A32",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__purpose": {
+          "value": "A43",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__credit_amount": {
+          "value": 2647,
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__savings_account": {
+          "value": "A63",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__employment_since": {
+          "value": "A73",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__installment_rate": {
+          "value": 2,
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__other_debtors": {
+          "value": "A101",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__residence_since": {
+          "value": 3,
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__property": {
+          "value": "A121",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__other_installment_plans": {
+          "value": "A143",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__housing": {
+          "value": "A151",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__existing_credits": {
+          "value": 1,
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__job": {
+          "value": "A173",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__num_dependents": {
+          "value": 2,
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "application_features__telephone": {
+          "value": "A191",
+          "timestamp": "2025-05-16T08:11:26+00:00"
+        },
+        "behaviour_features__balance": {
+          "value": 2166.05,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__num_transactions": {
+          "value": 20,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__days_past_due": {
+          "value": 0,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__credit_utilization": {
+          "value": 0.55,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        }
+      },
+      "reason_codes": [
+        {
+          "feature": "checking_account",
+          "label": "Checking account status",
+          "value": "A11",
+          "contribution": 0.5994357384601644,
+          "text": "Checking account status = A11 (+0.60 toward decline)"
+        },
+        {
+          "feature": "housing",
+          "label": "Housing status",
+          "value": "A151",
+          "contribution": 0.538261487390578,
+          "text": "Housing status = A151 (+0.54 toward decline)"
+        },
+        {
+          "feature": "telephone",
+          "label": "Telephone registered",
+          "value": "A191",
+          "contribution": 0.1498662765626691,
+          "text": "Telephone registered = A191 (+0.15 toward decline)"
+        }
+      ],
+      "recorded_at": "2026-12-22T17:00:31.522848+00:00",
+      "seq": 1,
+      "entry_hash": "de55fc05449ede6ba91a7f7eb44eb977a62b8d9fb979f9ea5cd9f752c98967c9",
+      "graph_synced": true
+    },
+    {
+      "decision_id": "b9859382-3fe6-4982-b2d4-eca429a1b13c",
+      "applicant_id": "A-0012",
+      "model_version": "govgraph_credit_scoring:v2",
+      "score": 0.9354686198465905,
+      "threshold": 0.5,
+      "review_margin": 0.05,
+      "model_outcome": "declined",
+      "outcome": "declined",
+      "routed_to_review": false,
+      "feature_snapshot": {
+        "application_features__checking_account": {
+          "value": "A11",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__duration_months": {
+          "value": 48,
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__credit_history": {
+          "value": "A32",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__purpose": {
+          "value": "A49",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__credit_amount": {
+          "value": 4308,
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__savings_account": {
+          "value": "A61",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__employment_since": {
+          "value": "A72",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__installment_rate": {
+          "value": 3,
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__other_debtors": {
+          "value": "A101",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__residence_since": {
+          "value": 4,
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__property": {
+          "value": "A122",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__other_installment_plans": {
+          "value": "A143",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__housing": {
+          "value": "A151",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__existing_credits": {
+          "value": 1,
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__job": {
+          "value": "A173",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__num_dependents": {
+          "value": 1,
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "application_features__telephone": {
+          "value": "A191",
+          "timestamp": "2025-12-23T02:27:06+00:00"
+        },
+        "behaviour_features__balance": {
+          "value": 2216.22,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__num_transactions": {
+          "value": 25,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__days_past_due": {
+          "value": 1,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__credit_utilization": {
+          "value": 0.43,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        }
+      },
+      "reason_codes": [
+        {
+          "feature": "duration_months",
+          "label": "Credit duration (months)",
+          "value": "48",
+          "contribution": 0.8169690247691673,
+          "text": "Credit duration (months) = 48 (+0.82 toward decline)"
+        },
+        {
+          "feature": "checking_account",
+          "label": "Checking account status",
+          "value": "A11",
+          "contribution": 0.5994357384601644,
+          "text": "Checking account status = A11 (+0.60 toward decline)"
+        },
+        {
+          "feature": "savings_account",
+          "label": "Savings account balance",
+          "value": "A61",
+          "contribution": 0.5913516556665696,
+          "text": "Savings account balance = A61 (+0.59 toward decline)"
+        }
+      ],
+      "recorded_at": "2026-12-22T17:00:31.601027+00:00",
+      "seq": 2,
+      "entry_hash": "fddaeb9e81c7588b3be408733f60f11069bf8793d63df97b4be498b824d519d5",
+      "graph_synced": true
+    },
+    {
+      "decision_id": "599df98c-51ce-42b7-942b-0850409637c7",
+      "applicant_id": "A-0009",
+      "model_version": "govgraph_credit_scoring:v2",
+      "score": 0.02543626486993364,
+      "threshold": 0.5,
+      "review_margin": 0.05,
+      "model_outcome": "approved",
+      "outcome": "approved",
+      "routed_to_review": false,
+      "feature_snapshot": {
+        "application_features__checking_account": {
+          "value": "A14",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__duration_months": {
+          "value": 12,
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__credit_history": {
+          "value": "A32",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__purpose": {
+          "value": "A43",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__credit_amount": {
+          "value": 3059,
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__savings_account": {
+          "value": "A64",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__employment_since": {
+          "value": "A74",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__installment_rate": {
+          "value": 2,
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__other_debtors": {
+          "value": "A101",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__residence_since": {
+          "value": 4,
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__property": {
+          "value": "A121",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__other_installment_plans": {
+          "value": "A143",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__housing": {
+          "value": "A152",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__existing_credits": {
+          "value": 1,
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__job": {
+          "value": "A172",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__num_dependents": {
+          "value": 1,
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "application_features__telephone": {
+          "value": "A191",
+          "timestamp": "2025-03-15T12:52:23+00:00"
+        },
+        "behaviour_features__balance": {
+          "value": 3068.11,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__num_transactions": {
+          "value": 21,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__days_past_due": {
+          "value": 1,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        },
+        "behaviour_features__credit_utilization": {
+          "value": 0.47,
+          "timestamp": "2025-12-01T00:00:00+00:00"
+        }
+      },
+      "reason_codes": [
+        {
+          "feature": "telephone",
+          "label": "Telephone registered",
+          "value": "A191",
+          "contribution": 0.1498662765626691,
+          "text": "Telephone registered = A191 (+0.15 toward decline)"
+        },
+        {
+          "feature": "other_debtors",
+          "label": "Other debtors",
+          "value": "A101",
+          "contribution": 0.09661184901581477,
+          "text": "Other debtors = A101 (+0.10 toward decline)"
+        },
+        {
+          "feature": "job",
+          "label": "Job category",
+          "value": "A172",
+          "contribution": 0.0854298252717509,
+          "text": "Job category = A172 (+0.09 toward decline)"
+        }
+      ],
+      "recorded_at": "2026-12-22T17:00:31.650323+00:00",
+      "seq": 3,
+      "entry_hash": "0f7bc89fb1b9b3733fc5d43363cc1c8e9f1976b333cd2522f897ad759de6ee68",
+      "graph_synced": true
+    }
+  ],
+  "queue_before": [
+    {
+      "decision_id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+      "applicant_id": "A-0022",
+      "model_version": "govgraph_credit_scoring:v2",
+      "score": 0.5030727545339535,
+      "threshold": 0.5,
+      "review_margin": 0.05,
+      "model_outcome": "declined",
+      "outcome": "pending_review",
+      "routed_to_review": true,
+      "recorded_at": "2026-12-22T17:00:31.522848+00:00"
+    }
+  ],
+  "review": {
+    "decision_id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+    "reviewer": "alice",
+    "action": "override",
+    "model_outcome": "declined",
+    "outcome": "approved",
+    "note": "Income documentation verified",
+    "recorded_at": "2026-12-22T17:00:31.682302+00:00",
+    "seq": 4,
+    "entry_hash": "a7befe1f47544f11c96fabd19aab9bb7498b77b7b0bfdb518a43ef9faacdd0dc",
+    "graph_synced": true
+  },
+  "audits": {
+    "border": {
+      "decision_id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+      "decision": {
+        "decision_id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+        "applicant_id": "A-0022",
+        "model_version": "govgraph_credit_scoring:v2",
+        "score": 0.5030727545339535,
+        "threshold": 0.5,
+        "review_margin": 0.05,
+        "model_outcome": "declined",
+        "outcome": "pending_review",
+        "routed_to_review": true,
+        "feature_snapshot": {
+          "application_features__checking_account": {
+            "value": "A11",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__credit_amount": {
+            "value": 2647,
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__credit_history": {
+            "value": "A32",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__duration_months": {
+            "value": 6,
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__employment_since": {
+            "value": "A73",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__existing_credits": {
+            "value": 1,
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__housing": {
+            "value": "A151",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__installment_rate": {
+            "value": 2,
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__job": {
+            "value": "A173",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__num_dependents": {
+            "value": 2,
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__other_debtors": {
+            "value": "A101",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__other_installment_plans": {
+            "value": "A143",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__property": {
+            "value": "A121",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__purpose": {
+            "value": "A43",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__residence_since": {
+            "value": 3,
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__savings_account": {
+            "value": "A63",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "application_features__telephone": {
+            "value": "A191",
+            "timestamp": "2025-05-16T08:11:26+00:00"
+          },
+          "behaviour_features__balance": {
+            "value": 2166.05,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          },
+          "behaviour_features__credit_utilization": {
+            "value": 0.55,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          },
+          "behaviour_features__days_past_due": {
+            "value": 0,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          },
+          "behaviour_features__num_transactions": {
+            "value": 20,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          }
+        },
+        "reason_codes": [
+          {
+            "feature": "checking_account",
+            "label": "Checking account status",
+            "value": "A11",
+            "contribution": 0.5994357384601644,
+            "text": "Checking account status = A11 (+0.60 toward decline)"
+          },
+          {
+            "feature": "housing",
+            "label": "Housing status",
+            "value": "A151",
+            "contribution": 0.538261487390578,
+            "text": "Housing status = A151 (+0.54 toward decline)"
+          },
+          {
+            "feature": "telephone",
+            "label": "Telephone registered",
+            "value": "A191",
+            "contribution": 0.1498662765626691,
+            "text": "Telephone registered = A191 (+0.15 toward decline)"
+          }
+        ]
+      },
+      "recorded_at": "2026-12-22T17:00:31.522848+00:00",
+      "reviews": [
+        {
+          "seq": 4,
+          "recorded_at": "2026-12-22T17:00:31.682302+00:00",
+          "decision_id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+          "reviewer": "alice",
+          "action": "override",
+          "model_outcome": "declined",
+          "outcome": "approved",
+          "note": "Income documentation verified"
+        }
+      ],
+      "current_outcome": "approved",
+      "review_status": "reviewed",
+      "entries": [
+        {
+          "seq": 1,
+          "kind": "decision",
+          "recorded_at": "2026-12-22T17:00:31.522848+00:00",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry_hash": "de55fc05449ede6ba91a7f7eb44eb977a62b8d9fb979f9ea5cd9f752c98967c9"
+        },
+        {
+          "seq": 4,
+          "kind": "review",
+          "recorded_at": "2026-12-22T17:00:31.682302+00:00",
+          "prev_hash": "0f7bc89fb1b9b3733fc5d43363cc1c8e9f1976b333cd2522f897ad759de6ee68",
+          "entry_hash": "a7befe1f47544f11c96fabd19aab9bb7498b77b7b0bfdb518a43ef9faacdd0dc"
+        }
+      ],
+      "chain": {
+        "ok": true,
+        "entries": 4,
+        "errors": [],
+        "first_bad_seq": null,
+        "head_hash": "a7befe1f47544f11c96fabd19aab9bb7498b77b7b0bfdb518a43ef9faacdd0dc"
+      }
+    },
+    "auto": {
+      "decision_id": "b9859382-3fe6-4982-b2d4-eca429a1b13c",
+      "decision": {
+        "decision_id": "b9859382-3fe6-4982-b2d4-eca429a1b13c",
+        "applicant_id": "A-0012",
+        "model_version": "govgraph_credit_scoring:v2",
+        "score": 0.9354686198465905,
+        "threshold": 0.5,
+        "review_margin": 0.05,
+        "model_outcome": "declined",
+        "outcome": "declined",
+        "routed_to_review": false,
+        "feature_snapshot": {
+          "application_features__checking_account": {
+            "value": "A11",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__credit_amount": {
+            "value": 4308,
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__credit_history": {
+            "value": "A32",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__duration_months": {
+            "value": 48,
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__employment_since": {
+            "value": "A72",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__existing_credits": {
+            "value": 1,
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__housing": {
+            "value": "A151",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__installment_rate": {
+            "value": 3,
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__job": {
+            "value": "A173",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__num_dependents": {
+            "value": 1,
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__other_debtors": {
+            "value": "A101",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__other_installment_plans": {
+            "value": "A143",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__property": {
+            "value": "A122",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__purpose": {
+            "value": "A49",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__residence_since": {
+            "value": 4,
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__savings_account": {
+            "value": "A61",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "application_features__telephone": {
+            "value": "A191",
+            "timestamp": "2025-12-23T02:27:06+00:00"
+          },
+          "behaviour_features__balance": {
+            "value": 2216.22,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          },
+          "behaviour_features__credit_utilization": {
+            "value": 0.43,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          },
+          "behaviour_features__days_past_due": {
+            "value": 1,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          },
+          "behaviour_features__num_transactions": {
+            "value": 25,
+            "timestamp": "2025-12-01T00:00:00+00:00"
+          }
+        },
+        "reason_codes": [
+          {
+            "feature": "duration_months",
+            "label": "Credit duration (months)",
+            "value": "48",
+            "contribution": 0.8169690247691673,
+            "text": "Credit duration (months) = 48 (+0.82 toward decline)"
+          },
+          {
+            "feature": "checking_account",
+            "label": "Checking account status",
+            "value": "A11",
+            "contribution": 0.5994357384601644,
+            "text": "Checking account status = A11 (+0.60 toward decline)"
+          },
+          {
+            "feature": "savings_account",
+            "label": "Savings account balance",
+            "value": "A61",
+            "contribution": 0.5913516556665696,
+            "text": "Savings account balance = A61 (+0.59 toward decline)"
+          }
+        ]
+      },
+      "recorded_at": "2026-12-22T17:00:31.601027+00:00",
+      "reviews": [],
+      "current_outcome": "declined",
+      "review_status": null,
+      "entries": [
+        {
+          "seq": 2,
+          "kind": "decision",
+          "recorded_at": "2026-12-22T17:00:31.601027+00:00",
+          "prev_hash": "de55fc05449ede6ba91a7f7eb44eb977a62b8d9fb979f9ea5cd9f752c98967c9",
+          "entry_hash": "fddaeb9e81c7588b3be408733f60f11069bf8793d63df97b4be498b824d519d5"
+        }
+      ],
+      "chain": {
+        "ok": true,
+        "entries": 4,
+        "errors": [],
+        "first_bad_seq": null,
+        "head_hash": "a7befe1f47544f11c96fabd19aab9bb7498b77b7b0bfdb518a43ef9faacdd0dc"
+      }
+    }
+  },
+  "chain": {
+    "ok": true,
+    "entries": 4,
+    "errors": [],
+    "first_bad_seq": null,
+    "head_hash": "a7befe1f47544f11c96fabd19aab9bb7498b77b7b0bfdb518a43ef9faacdd0dc"
+  },
+  "tamper_check": {
+    "ok": false,
+    "entries": 4,
+    "errors": [
+      "seq 1: entry_hash does not match entry content"
+    ],
+    "first_bad_seq": 1,
+    "head_hash": "a7befe1f47544f11c96fabd19aab9bb7498b77b7b0bfdb518a43ef9faacdd0dc"
+  },
+  "graph": {
+    "decision_count": 3,
+    "border_detail": {
+      "decision": {
+        "modelVersionId": "govgraph_credit_scoring:v2",
+        "reviewedAt": "2026-12-22T17:00:31.682302+00:00",
+        "reviewMargin": 0.05,
+        "modelOutcome": "declined",
+        "auditSeq": 1,
+        "threshold": 0.5,
+        "routedToReview": true,
+        "score": 0.5030727545339535,
+        "auditHash": "de55fc05449ede6ba91a7f7eb44eb977a62b8d9fb979f9ea5cd9f752c98967c9",
+        "createdAt": "2026-12-22T17:00:31.522848+00:00",
+        "reasonCodes": "[{\"contribution\": 0.5994357384601644, \"feature\": \"checking_account\", \"label\": \"Checking account status\", \"text\": \"Checking account status = A11 (+0.60 toward decline)\", \"value\": \"A11\"}, {\"contribution\": 0.538261487390578, \"feature\": \"housing\", \"label\": \"Housing status\", \"text\": \"Housing status = A151 (+0.54 toward decline)\", \"value\": \"A151\"}, {\"contribution\": 0.1498662765626691, \"feature\": \"telephone\", \"label\": \"Telephone registered\", \"text\": \"Telephone registered = A191 (+0.15 toward decline)\", \"value\": \"A191\"}]",
+        "featureSnapshot": "{\"application_features__checking_account\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A11\"}, \"application_features__credit_amount\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": 2647}, \"application_features__credit_history\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A32\"}, \"application_features__duration_months\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": 6}, \"application_features__employment_since\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A73\"}, \"application_features__existing_credits\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": 1}, \"application_features__housing\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A151\"}, \"application_features__installment_rate\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": 2}, \"application_features__job\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A173\"}, \"application_features__num_dependents\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": 2}, \"application_features__other_debtors\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A101\"}, \"application_features__other_installment_plans\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A143\"}, \"application_features__property\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A121\"}, \"application_features__purpose\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A43\"}, \"application_features__residence_since\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": 3}, \"application_features__savings_account\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A63\"}, \"application_features__telephone\": {\"timestamp\": \"2025-05-16T08:11:26+00:00\", \"value\": \"A191\"}, \"behaviour_features__balance\": {\"timestamp\": \"2025-12-01T00:00:00+00:00\", \"value\": 2166.05}, \"behaviour_features__credit_utilization\": {\"timestamp\": \"2025-12-01T00:00:00+00:00\", \"value\": 0.55}, \"behaviour_features__days_past_due\": {\"timestamp\": \"2025-12-01T00:00:00+00:00\", \"value\": 0}, \"behaviour_features__num_transactions\": {\"timestamp\": \"2025-12-01T00:00:00+00:00\", \"value\": 20}}",
+        "id": "497643dc-8431-468a-9fbc-d0d44a1f722a",
+        "reviewAction": "override",
+        "applicantId": "A-0022",
+        "outcome": "approved"
+      },
+      "model_version": "govgraph_credit_scoring:v2",
+      "reviews": [
+        {
+          "note": "Income documentation verified",
+          "action": "override",
+          "reviewer": "alice",
+          "outcome": "approved",
+          "timestamp": "2026-12-22T17:00:31.682302+00:00"
+        }
+      ]
+    },
+    "pending_after": []
+  }
+}

@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from neo4j import Driver
 
+from govgraph.audit.chain import DEFAULT_DB_PATH, AuditLog, verify_chain
+from govgraph.config import get_settings
+from govgraph.graph.neo4j import get_driver
 from govgraph.graph.schema import apply_schema
 
 _RECORD_DECISION = """
@@ -111,3 +115,67 @@ def record_review(
         reviewed_at=reviewed_at,
         database_=database,
     )
+
+
+def sync_graph_from_audit(
+    db_path: Path | str = DEFAULT_DB_PATH,
+    database: str | None = None,
+) -> dict[str, int]:
+    """Replay the verified audit chain into Neo4j (idempotent projection)."""
+    path = Path(db_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Audit log not found: {path}")
+    chain = verify_chain(path)
+    if not chain["ok"]:
+        raise RuntimeError(
+            f"Audit chain failed verification; refusing to project: {chain['errors']}"
+        )
+    db = database or get_settings().neo4j_database
+    counts = {"decisions": 0, "reviews": 0}
+    with get_driver() as driver:
+        apply_schema(driver, db)
+        for entry in AuditLog(path).entries():
+            payload = entry["payload"]
+            if not isinstance(payload, dict):
+                raise ValueError(f"Invalid audit payload at seq {entry['seq']}")
+            if entry["kind"] == "decision":
+                record_decision(
+                    driver,
+                    decision_id=str(payload["decision_id"]),
+                    applicant_id=str(payload["applicant_id"]),
+                    model_version=str(payload["model_version"]),
+                    score=float(payload["score"]),
+                    threshold=float(payload["threshold"]),
+                    review_margin=float(payload["review_margin"]),
+                    model_outcome=str(payload["model_outcome"]),
+                    outcome=str(payload["outcome"]),
+                    routed_to_review=bool(payload["routed_to_review"]),
+                    recorded_at=str(entry["recorded_at"]),
+                    feature_snapshot=dict(payload["feature_snapshot"]),
+                    reason_codes=list(payload["reason_codes"]),
+                    audit_seq=int(entry["seq"]),
+                    entry_hash=str(entry["entry_hash"]),
+                    database=db,
+                )
+                counts["decisions"] += 1
+            elif entry["kind"] == "review":
+                note = payload.get("note")
+                record_review(
+                    driver,
+                    decision_id=str(payload["decision_id"]),
+                    reviewer=str(payload["reviewer"]),
+                    action=str(payload["action"]),
+                    outcome=str(payload["outcome"]),
+                    note=str(note) if note is not None else None,
+                    reviewed_at=str(entry["recorded_at"]),
+                    database=db,
+                )
+                counts["reviews"] += 1
+    return counts
+
+
+if __name__ == "__main__":
+    import sys
+
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DB_PATH
+    print(json.dumps(sync_graph_from_audit(target), indent=2))

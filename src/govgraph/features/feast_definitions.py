@@ -21,6 +21,8 @@ from govgraph.features.credit_data import (
 )
 
 DEFAULT_DATA_DIR = ROOT / "data" / "processed"
+DATA_PROVENANCE_TAG = "govgraph.data_provenance"
+DATA_PROVENANCE_VALUE = "public-or-synthetic"
 
 # 10 years: the teaching data lives in 2025 while tests run later, so a short TTL
 # would expire every online lookup. Real systems would use weeks/months.
@@ -79,6 +81,7 @@ def build_definitions(data_path: Path | None = None) -> list[object]:
         name="credit_scoring_v1",
         features=[application_features, behaviour_features],
         description="All features used by the Phase 4 credit model",
+        tags={DATA_PROVENANCE_TAG: DATA_PROVENANCE_VALUE},
     )
     return [
         applicant,

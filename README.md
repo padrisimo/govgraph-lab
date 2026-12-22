@@ -112,6 +112,14 @@ a `(:Decision)-[:REVIEWED_BY]->(:Person)` edge (`(:Decision)-[:MADE_BY]->(:Model
 when scoring). `verify_chain` recomputes the chain and `make audit-demo` saves a run to
 `evals/results/`.
 
+The SQLite chain is the source of truth; Neo4j is a derived projection. `/score` and `/review/{id}`
+report `graph_synced` (`false` if the Neo4j write failed while the audit entry was safely recorded);
+`make sync-graph` replays the verified chain into Neo4j idempotently to repair the derived view.
+Serving also checks the Feast feature-service provenance tag
+(`govgraph.data_provenance=public-or-synthetic`) and refuses to log snapshots from undeclared or real
+data. The logged snapshot contains raw credit attributes, so `/audit/{id}` is an unauthenticated demo
+endpoint: never use this project with real personal data.
+
 Last demo run (`phase7-20261222T130653Z`, model `govgraph_credit_scoring:v2`, threshold 0.5):
 
 | applicant | score | model outcome | outcome | routed to review | seq |
@@ -145,6 +153,7 @@ make catalog              # export Feast + metadata + MLflow lineage into Neo4j
 make report               # fairness + SHAP + model cards per version + Evidence nodes
 make api                  # FastAPI scoring API on 127.0.0.1:8000
 make audit-demo           # score + review + audit + tamper check -> evals/results/phase7-*
+make sync-graph           # replay verified audit chain into Neo4j (repair derived view)
 make test                 # unit tests, no Docker or LLM needed
 make test-int             # integration tests against local Neo4j
 make lint                 # ruff check + format check

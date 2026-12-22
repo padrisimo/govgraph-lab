@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from govgraph.audit.service import (
     ApplicantNotFoundError,
+    DataPolicyError,
     DecisionNotFoundError,
     DecisionService,
     ModelVersionNotFoundError,
@@ -55,6 +56,7 @@ class ScoreResponse(DecisionRecord):
     recorded_at: str
     seq: int
     entry_hash: str
+    graph_synced: bool
 
 
 class ReviewRequest(BaseModel):
@@ -80,6 +82,7 @@ class ReviewResponse(BaseModel):
     recorded_at: str
     seq: int
     entry_hash: str
+    graph_synced: bool
 
 
 class ReviewRecord(BaseModel):
@@ -148,6 +151,8 @@ def create_app(service: DecisionService | None = None) -> FastAPI:
             return svc.score(request.applicant_id, request.model_version)
         except (ApplicantNotFoundError, ModelVersionNotFoundError) as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except DataPolicyError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 

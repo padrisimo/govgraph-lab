@@ -915,8 +915,9 @@ Fairness metrics quick reference (positive = declined):
 - **Integration tests wipe the graph**: as before, rerun `make ingest && make extract && make embed
   && make catalog && make report` after `make test-int` if you want the full graph back.
 - **Neo4j write partial state**: chain append happens before the graph write; if Neo4j is down the
-  API returns an error after the decision is already in the chain (source of truth). A production
-  design would add an outbox/retry sync; we documented instead of building a queue now.
+  decision/review is already in the chain (source of truth) while the derived graph is stale. We
+  follow up with `graph_synced=false` + idempotent `sync_graph_from_audit` replay (`make sync-graph`);
+  a transactional outbox is the production next step.
 
 ### Results (saved run `evals/results/phase7-20261222T130653Z.{json,md}`, Git SHA `5531fec-dirty`)
 
@@ -944,11 +945,42 @@ review margin ±0.05:
   uvicorn + HTTP, stubbed model/features), `tests/integration/test_oversight_graph.py` (Neo4j +
   all Phase 7 Cypher queries).
 
+### Follow-up hardening: graph reconciliation and data provenance
+
+Two known risks were addressed after the Phase 7 demo while keeping the chain as the single source
+of truth:
+
+1. **Derived graph can lag the audit log.** `DecisionService` now projects to Neo4j through
+   `_graph_write`, which catches Neo4j driver/server errors, logs a warning, and returns
+   `graph_synced=false` instead of failing the request after the chain commit. `/score` and
+   `/review/{id}` expose that boolean. `sync_graph_from_audit()` verifies the hash chain first,
+   then replays decision and review entries in `seq` order using the existing idempotent `MERGE`
+   statements (`make sync-graph`). It is safe to run repeatedly; review replay restores both the
+   final outcome and the `REVIEWED_BY` edge. Limit: the graph stays stale until replay runs; a
+   transactional outbox/worker is the AWS/production upgrade.
+2. **Snapshots contain raw credit attributes.** Only public or synthetic data is allowed in this
+   lab. `build_definitions` tags the `credit_scoring_v1` feature service with
+   `govgraph.data_provenance=public-or-synthetic`, and `load_model_bundle` calls
+   `require_allowed_data_provenance` before serving: a missing/unknown/real tag raises
+   `DataPolicyError` (HTTP 503 via `/score`). This is a policy tripwire, not technical detection of
+   real data; it must be paired with process controls. `/audit/{id}` stays an unauthenticated demo
+   endpoint and exposes the raw snapshot, so real personal data is never permitted here. For a real
+   deployment: pseudonymous ids, role-based access, encryption/KMS, retention policy and
+   crypto-shredding are Phase 9+ concerns.
+
+Tests for the follow-up: guard unit test + Neo4j-outage unit test in `tests/test_audit_service.py`,
+and idempotent replay integration test `test_sync_graph_from_audit_replays_chain_idempotently`.
+`make test` passes with 83 tests, `make lint` passes. Re-ran `make audit-demo` after hardening
+(`evals/results/phase7-20261222T170030Z.{json,md}`): same scores/outcomes, `graph_synced=true` on all
+responses, chain verified, tamper copy failed at seq 1.
+
 ### Cheat-sheet
 
 ```bash
 make api                 # uvicorn govgraph.api.app:app on 127.0.0.1:8000
 make audit-demo          # full demo -> evals/results/phase7-<ts>.{json,md}
+make sync-graph          # replay verified audit chain into Neo4j (idempotent repair)
+make sync-graph AUDIT_DB=data/audit/phase7_demo.db   # same for the demo database
 uv run python -m govgraph.audit.chain data/audit/phase7_demo.db   # verify chain (exit 1 if bad)
 uv run pytest tests/test_audit_chain.py tests/test_audit_service.py tests/test_api.py -q
 uv run pytest tests/integration/test_oversight_graph.py -q        # needs make up; wipes graph

@@ -137,6 +137,7 @@ def test_score_review_audit_flow(api: str) -> None:
     assert border["model_version"] == "govgraph_credit_scoring:v9"
     assert border["seq"] == 1
     assert len(border["entry_hash"]) == 64
+    assert border["graph_synced"] is True
     assert border["feature_snapshot"]["application_features__credit_amount"] == {
         "value": 50.0,
         "timestamp": TIMESTAMP,
@@ -191,6 +192,7 @@ def test_score_review_audit_flow(api: str) -> None:
     assert review["outcome"] == "approved"
     assert review["model_outcome"] == "declined"
     assert review["seq"] == 4
+    assert review["graph_synced"] is True
 
     status, conflict = _call(
         api, "POST", f"/review/{decision_id}", {"reviewer": "bob", "action": "approve"}

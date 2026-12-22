@@ -1,4 +1,4 @@
-.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog report api audit-demo
+.PHONY: up down test test-int lint smoke ingest extract embed eval data train catalog report api audit-demo sync-graph
 
 up:  ## start local services (Neo4j) and wait until healthy
 	docker compose up -d --wait
@@ -47,3 +47,8 @@ api:  ## run the scoring API (/score, /review/{id}, /audit/{id}); needs make up/
 
 audit-demo:  ## score, review, audit and tamper-check demo -> evals/results/phase7-*
 	uv run python -m govgraph.audit.demo
+
+AUDIT_DB ?= data/audit/audit_log.db
+
+sync-graph:  ## replay the verified audit chain into Neo4j (AUDIT_DB=path; repairs derived view)
+	uv run python -m govgraph.audit.graph $(AUDIT_DB)

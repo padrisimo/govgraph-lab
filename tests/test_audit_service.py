@@ -2,21 +2,27 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import pytest
 from feast import FeatureStore
+from neo4j.exceptions import ServiceUnavailable
 
+import govgraph.audit.service as service_module
 from govgraph.audit.service import (
     ApplicantNotFoundError,
+    DataPolicyError,
     DecisionNotFoundError,
     DecisionService,
     ModelBundle,
     ReviewConflictError,
     decide,
     online_feature_snapshot,
+    require_allowed_data_provenance,
 )
 from govgraph.features.credit_data import (
     CREDIT_RAW_DIR,
@@ -24,7 +30,11 @@ from govgraph.features.credit_data import (
     generate_behaviour_history,
     parse_german_data,
 )
-from govgraph.features.feast_definitions import build_definitions
+from govgraph.features.feast_definitions import (
+    DATA_PROVENANCE_TAG,
+    DATA_PROVENANCE_VALUE,
+    build_definitions,
+)
 from govgraph.ml.train import build_pipeline
 
 RAW_DATA = CREDIT_RAW_DIR / "german.data"
@@ -219,3 +229,53 @@ def test_review_approve_keeps_model_outcome(tmp_path: Path) -> None:
     audit = service.audit("d1")
     assert audit["current_outcome"] == "declined"
     assert audit["reviews"][0]["action"] == "approve"
+
+
+def test_data_provenance_guard_requires_declared_public_or_synthetic() -> None:
+    class _Store:
+        def __init__(self, tags: dict[str, str]) -> None:
+            self.tags = tags
+
+        def get_feature_service(self, name: str) -> SimpleNamespace:
+            return SimpleNamespace(tags=self.tags)
+
+    require_allowed_data_provenance(
+        _Store({DATA_PROVENANCE_TAG: DATA_PROVENANCE_VALUE}), "credit_scoring_v1"
+    )
+    with pytest.raises(DataPolicyError, match="must declare"):
+        require_allowed_data_provenance(_Store({}), "credit_scoring_v1")
+    with pytest.raises(DataPolicyError, match="never real personal data"):
+        require_allowed_data_provenance(_Store({DATA_PROVENANCE_TAG: "real"}), "credit_scoring_v1")
+
+
+def test_graph_failure_keeps_decision_and_review_in_audit_chain(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    service = DecisionService(
+        db_path=tmp_path / "audit.db",
+        graph_driver_factory=lambda: nullcontext(object()),
+    )
+    bundle = _bundle()
+    monkeypatch.setattr(service, "_bundle", lambda model_version: bundle)
+    monkeypatch.setattr(service, "_feature_store", lambda: object())
+    monkeypatch.setattr(
+        service_module,
+        "online_feature_snapshot",
+        lambda *args: _snapshot(2500.0, 2800.0),
+    )
+
+    def boom(driver: object, **kwargs: object) -> None:
+        raise ServiceUnavailable("neo4j down")
+
+    monkeypatch.setattr(service_module, "record_decision", boom)
+    result = service.score("A-0001")
+    assert result["graph_synced"] is False
+    audit = service.audit(str(result["decision_id"]))
+    assert audit["chain"]["ok"] is True
+    assert audit["decision"]["applicant_id"] == "A-0001"
+
+    service.log.append("d-review", "decision", _pending_payload("d-review"))
+    monkeypatch.setattr(service_module, "record_review", boom)
+    review = service.review("d-review", "alice", "approve")
+    assert review["graph_synced"] is False
+    assert service.audit("d-review")["reviews"][0]["reviewer"] == "alice"

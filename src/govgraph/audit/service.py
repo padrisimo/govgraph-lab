@@ -6,10 +6,11 @@ view for graph queries and the Phase 8 agent.
 
 from __future__ import annotations
 
+import logging
 import os
 import uuid
 from collections.abc import Callable
-from contextlib import AbstractContextManager, nullcontext
+from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,12 +21,15 @@ import pandas as pd
 from feast import FeatureStore
 from mlflow.entities.model_registry import ModelVersion
 from mlflow.tracking import MlflowClient
+from neo4j import Driver
+from neo4j.exceptions import DriverError, Neo4jError
 from sklearn.pipeline import Pipeline
 
 from govgraph.audit.chain import DEFAULT_DB_PATH, AuditLog, verify_chain
 from govgraph.audit.graph import record_decision, record_review
 from govgraph.catalog.export import model_feature_ids, service_feature_ids
 from govgraph.features.credit_data import ROOT
+from govgraph.features.feast_definitions import DATA_PROVENANCE_TAG, DATA_PROVENANCE_VALUE
 from govgraph.graph.neo4j import get_driver
 from govgraph.ml.explain import (
     decline_reason_codes,
@@ -40,8 +44,14 @@ REASON_COUNT = 3
 FIELD_PRESENT = 1  # Feast ServingService_pb2.FieldStatus.PRESENT
 DECISION_OUTCOMES = ("approved", "declined")
 
+logger = logging.getLogger(__name__)
+
 
 class ModelVersionNotFoundError(LookupError):
+    pass
+
+
+class DataPolicyError(RuntimeError):
     pass
 
 
@@ -93,6 +103,19 @@ def resolve_model_version(client: MlflowClient, requested: str | None) -> ModelV
     raise ModelVersionNotFoundError(f"Unknown model version: {requested!r}")
 
 
+def require_allowed_data_provenance(store: FeatureStore, feature_service: str) -> None:
+    """Refuse to log feature snapshots from a service not declared public/synthetic."""
+    service = store.get_feature_service(feature_service)
+    tags = getattr(service, "tags", None) or {}
+    provenance = tags.get(DATA_PROVENANCE_TAG)
+    if provenance != DATA_PROVENANCE_VALUE:
+        raise DataPolicyError(
+            f"Feature service {feature_service!r} must declare "
+            f"{DATA_PROVENANCE_TAG}={DATA_PROVENANCE_VALUE!r} (got {provenance!r}); "
+            "this lab only allows public or synthetic data, never real personal data."
+        )
+
+
 def load_model_bundle(
     store: FeatureStore,
     mv: ModelVersion,
@@ -103,6 +126,7 @@ def load_model_bundle(
     mlflow.set_tracking_uri(uri)
     run = client.get_run(mv.run_id)
     feature_service = run.data.params.get("feature_service", "credit_scoring_v1")
+    require_allowed_data_provenance(store, feature_service)
     feature_ids = model_feature_ids(run, feature_service, service_feature_ids(store))
     columns = [feature_id.replace(".", "__", 1) for feature_id in feature_ids]
     pipeline = mlflow.sklearn.load_model(f"runs:/{mv.run_id}/model")
@@ -229,10 +253,21 @@ class DecisionService:
             self._bundles[version_id] = load_model_bundle(store, mv, client, self.tracking)
         return self._bundles[version_id]
 
-    def _graph_context(self) -> AbstractContextManager:
+    def _graph_write(self, action: Callable[[Driver], None]) -> bool:
         if self._graph_driver_factory is None:
-            return nullcontext(None)
-        return self._graph_driver_factory()
+            return True
+        try:
+            with self._graph_driver_factory() as driver:
+                if driver is not None:
+                    action(driver)
+        except (DriverError, Neo4jError, OSError) as exc:
+            logger.warning(
+                "Neo4j projection failed (%s); the audit chain is the source of truth. "
+                "Run `make sync-graph` to reconcile.",
+                exc,
+            )
+            return False
+        return True
 
     def score(self, applicant_id: str, model_version: str | None = None) -> dict[str, object]:
         bundle = self._bundle(model_version)
@@ -246,30 +281,31 @@ class DecisionService:
         decision_id = str(uuid.uuid4())
         payload = {"decision_id": decision_id, "applicant_id": applicant_id, **decision}
         entry = self.log.append(decision_id, "decision", payload)
-        with self._graph_context() as driver:
-            if driver is not None:
-                record_decision(
-                    driver,
-                    decision_id=decision_id,
-                    applicant_id=applicant_id,
-                    model_version=str(decision["model_version"]),
-                    score=float(decision["score"]),
-                    threshold=self.threshold,
-                    review_margin=self.review_margin,
-                    model_outcome=str(decision["model_outcome"]),
-                    outcome=str(decision["outcome"]),
-                    routed_to_review=bool(decision["routed_to_review"]),
-                    recorded_at=str(entry["recorded_at"]),
-                    feature_snapshot=snapshot,
-                    reason_codes=decision["reason_codes"],  # type: ignore[arg-type]
-                    audit_seq=int(entry["seq"]),
-                    entry_hash=str(entry["entry_hash"]),
-                )
+        graph_synced = self._graph_write(
+            lambda driver: record_decision(
+                driver,
+                decision_id=decision_id,
+                applicant_id=applicant_id,
+                model_version=str(decision["model_version"]),
+                score=float(decision["score"]),
+                threshold=self.threshold,
+                review_margin=self.review_margin,
+                model_outcome=str(decision["model_outcome"]),
+                outcome=str(decision["outcome"]),
+                routed_to_review=bool(decision["routed_to_review"]),
+                recorded_at=str(entry["recorded_at"]),
+                feature_snapshot=snapshot,
+                reason_codes=decision["reason_codes"],  # type: ignore[arg-type]
+                audit_seq=int(entry["seq"]),
+                entry_hash=str(entry["entry_hash"]),
+            )
+        )
         return {
             **payload,
             "recorded_at": entry["recorded_at"],
             "seq": entry["seq"],
             "entry_hash": entry["entry_hash"],
+            "graph_synced": graph_synced,
         }
 
     def review(
@@ -311,22 +347,23 @@ class DecisionService:
             "note": note,
         }
         entry = self.log.append(decision_id, "review", review_payload)
-        with self._graph_context() as driver:
-            if driver is not None:
-                record_review(
-                    driver,
-                    decision_id=decision_id,
-                    reviewer=reviewer_clean,
-                    action=action,
-                    outcome=final_outcome,
-                    note=note,
-                    reviewed_at=str(entry["recorded_at"]),
-                )
+        graph_synced = self._graph_write(
+            lambda driver: record_review(
+                driver,
+                decision_id=decision_id,
+                reviewer=reviewer_clean,
+                action=action,
+                outcome=final_outcome,
+                note=note,
+                reviewed_at=str(entry["recorded_at"]),
+            )
+        )
         return {
             **review_payload,
             "recorded_at": entry["recorded_at"],
             "seq": entry["seq"],
             "entry_hash": entry["entry_hash"],
+            "graph_synced": graph_synced,
         }
 
     def pending_reviews(self) -> list[dict[str, object]]:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from govgraph.audit.graph import record_decision
+from govgraph.audit.graph import record_decision, sync_graph_from_audit
 from govgraph.audit.service import DecisionService
 from govgraph.config import get_settings
 from govgraph.graph.neo4j import get_driver
@@ -172,3 +172,51 @@ def test_decision_review_graph_and_phase7_queries(tmp_path: Path) -> None:
             "pending_review": 1,
         }
         driver.execute_query("MATCH (n) DETACH DELETE n", database_=database)
+
+
+def test_sync_graph_from_audit_replays_chain_idempotently(tmp_path: Path) -> None:
+    database = get_settings().neo4j_database
+    decision_id = "decision-sync-1"
+    db_path = tmp_path / "audit.db"
+    service = DecisionService(db_path, graph_driver_factory=None)
+    service.log.append(decision_id, "decision", _decision_payload(decision_id, 0.512))
+    service.review(decision_id, "alice", "override", outcome="approved", note="Documents verified")
+
+    try:
+        with get_driver() as driver:
+            driver.execute_query("MATCH (n) DETACH DELETE n", database_=database)
+            driver.execute_query(
+                "CREATE (:ModelVersion {id: $model_version})",
+                model_version=MODEL_VERSION,
+                database_=database,
+            )
+
+        counts = sync_graph_from_audit(db_path, database=database)
+        assert counts == {"decisions": 1, "reviews": 1}
+        assert sync_graph_from_audit(db_path, database=database) == counts
+
+        with get_driver() as driver:
+            records, _, _ = driver.execute_query(
+                "MATCH (d:Decision {id: $decision_id})-[:MADE_BY]->(m:ModelVersion) "
+                "MATCH (d)-[r:REVIEWED_BY]->(p:Person) "
+                "RETURN count(d) AS decisions, count(m) AS models, "
+                "d.outcome AS outcome, d.auditSeq AS audit_seq, "
+                "r.action AS action, r.note AS note, p.name AS reviewer",
+                decision_id=decision_id,
+                database_=database,
+            )
+            row = dict(records[0])
+            assert row == {
+                "decisions": 1,
+                "models": 1,
+                "outcome": "approved",
+                "audit_seq": 1,
+                "action": "override",
+                "note": "Documents verified",
+                "reviewer": "alice",
+            }
+            records, _, _ = driver.execute_query(_query("pending_review_queue"), database_=database)
+            assert list(records) == []
+    finally:
+        with get_driver() as driver:
+            driver.execute_query("MATCH (n) DETACH DELETE n", database_=database)
