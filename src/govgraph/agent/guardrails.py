@@ -99,14 +99,21 @@ class BedrockGuardrail:
         profile: str | None = None,
         client=None,
     ) -> None:
-        settings = get_settings()
-        self._guardrail_id = guardrail_id or settings.bedrock_guardrail_id
+        settings = (
+            get_settings() if guardrail_id is None or version is None or client is None else None
+        )
+        self._guardrail_id = guardrail_id or (
+            settings.bedrock_guardrail_id if settings is not None else None
+        )
         if not self._guardrail_id:
             raise ValueError("BEDROCK_GUARDRAIL_ID not set in env/config")
-        self._version = version or settings.bedrock_guardrail_version
+        self._version = version or (
+            settings.bedrock_guardrail_version if settings is not None else "DRAFT"
+        )
         if client is not None:
             self._client = client
         else:
+            assert settings is not None
             import boto3
             from botocore.config import Config
 
